@@ -1,0 +1,12 @@
+[submodule "ai-smart-glasses-e09-reverse"]
+	path = ai-smart-glasses-e09-reverse
+	url = git@github.com:sctg-development/ai-smart-glasses-e09-reverse.git
+[submodule "app/--help"]
+	path = app/--help
+	url = git@github.com:sctg-development/ai-smart-glasses-e09-flutter.git
+[submodule "app/eyevue_app"]
+	path = app/eyevue_app
+	url = git@github.com:sctg-development/ai-smart-glasses-e09-flutter.git
+[submodule "app/tools/ble_probe"]
+	path = app/tools/ble_probe
+	url = git@github.com:sctg-development/ai-smart-glasses-e09-reverse.git

@@ -1,0 +1,2451 @@
+{
+	"data": [{
+			"langKey": "zh",
+			"iatLanguage": "zh-CN",
+			"voiceName": "x4_lingxiaoying_assis",
+			"transId": 1,
+			"isUseMicTTS": true,
+			"defaultName": "中文",
+			"keyName": "zh_name",
+			"langLau": {
+				"zh": "中文",
+				"en": "Chinese"
+			}
+		},
+
+		{
+			"langKey": "en",
+			"iatLanguage": "en-US",
+			"voiceName": "x4_enus_catherine_profnews",
+			"transId": 2,
+			"isUseMicTTS": true,
+			"defaultName": "English",
+			"keyName": "en_name",
+			"langLau": {
+				"zh": "英语",
+				"en": "English"
+			}
+		},
+		 {
+                             "langKey": "zh-TW",
+                             "iatLanguage": "zh-TW",
+                             "voiceName": "x4_lingxiaoying_assis",
+                             "transId": 99,
+                             "isUseMicTTS": true,
+                             "defaultName": "中文繁体",
+                             "keyName": "eyevue_language_traditional",
+                             "langLau": {
+                                 "zh": "中文繁体",
+                                 "en": "Traditional"
+                             }
+                            },
+		{
+			"langKey": "ja",
+			"iatLanguage": "ja-JP",
+			"voiceName": "x2_JaJp_ZhongCun",
+			"transId": 3,
+			"isUseMicTTS": true,
+			"defaultName": "日本語",
+			"keyName": "ja_name",
+			"langLau": {
+				"zh": "日语",
+				"en": "Japanese"
+			}
+		},
+		{
+			"langKey": "ko",
+			"iatLanguage": "ko-KR",
+			"voiceName": "x2_KoKr_Miya",
+			"transId": 4,
+			"isUseMicTTS": true,
+			"defaultName": "한국어",
+			"keyName": "ko_name",
+			"langLau": {
+				"zh": "韩语",
+				"en": "Korean"
+			}
+		},
+		{
+			"langKey": "fr",
+			"iatLanguage": "fr-FR",
+			"voiceName": "x2_FrRgM_Lisa",
+			"transId": 5,
+			"isUseMicTTS": true,
+			"defaultName": "Français",
+			"keyName": "fr_name",
+			"langLau": {
+				"zh": "法语",
+				"en": "French"
+			}
+		},
+		{
+			"langKey": "es",
+			"iatLanguage": "es-ES",
+			"voiceName": "x2_spes_aurora",
+			"transId": 6,
+			"isUseMicTTS": true,
+			"defaultName": "Español",
+			"keyName": "es_name",
+			"langLau": {
+				"zh": "西班牙语",
+				"en": "Spanish"
+			}
+		},
+		{
+			"langKey": "de",
+			"iatLanguage": "de-DE",
+			"voiceName": "x2_DeDe_Christiane",
+			"transId": 7,
+			"isUseMicTTS": true,
+			"defaultName": "Deutsch",
+			"keyName": "de_name",
+			"langLau": {
+				"zh": "德语",
+				"en": "German"
+			}
+		},
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-SA",
+			"voiceName": "x2_ArEn_Rania",
+			"transId": 8,
+			"isUseMicTTS": true,
+			"defaultName": "اَلْعَرَبِيَّةُ",
+			"keyName": "ar_name",
+			"langLau": {
+				"zh": "阿拉伯语",
+				"en": "Arabic"
+			}
+		},
+		{
+			"langKey": "ru",
+			"iatLanguage": "ru-RU",
+			"voiceName": "x2_RuRu_Keshu",
+			"transId": 9,
+			"isUseMicTTS": true,
+			"defaultName": "Русский",
+			"keyName": "ru_name",
+			"langLau": {
+				"zh": "俄语",
+				"en": "Russian"
+			}
+		},
+		{
+			"langKey": "th",
+			"iatLanguage": "th-TH",
+			"voiceName": "x2_ThTh_Suparut",
+			"transId": 10,
+			"isUseMicTTS": true,
+			"defaultName": "ภาษาไทย",
+			"keyName": "th_name",
+			"langLau": {
+				"zh": "泰语",
+				"en": "Thai"
+			}
+		},
+		{
+			"langKey": "vi",
+			"iatLanguage": "vi-VN",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 11,
+			"isUseMicTTS": true,
+			"defaultName": "tiếng Việt",
+			"keyName": "vi_name",
+			"langLau": {
+				"zh": "越南语",
+				"en": "Vietnamese"
+			}
+
+		},
+		{
+			"langKey": "af",
+			"iatLanguage": "af-ZA",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 12,
+			"isUseMicTTS": true,
+			"defaultName": "Afrikaans",
+			"keyName": "af_name",
+			"langLau": {
+				"zh": "南非语",
+				"en": "Afrikaans"
+			}
+
+		},
+		{
+			"langKey": "hy",
+			"iatLanguage": "hy-AM",
+			"voiceName": "x2_ViVn_ThuHien",
+			"defaultName": "Հայերէն",
+			"transId": 13,
+			"isUseMicTTS": true,
+			"keyName": "hy_name",
+			"langLau": {
+				"zh": "亚美尼亚语",
+				"en": "Armenian"
+			}
+
+		},
+
+		{
+			"langKey": "az",
+			"iatLanguage": "az-AZ",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 14,
+			"isUseMicTTS": true,
+			"defaultName": "azərbaycanca",
+			"keyName": "az_name",
+			"langLau": {
+				"zh": "阿塞拜疆语",
+				"en": "Azerbaijani"
+			}
+
+		},
+
+		{
+			"langKey": "bs",
+			"iatLanguage": "bs-BA",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 15,
+			"isUseMicTTS": true,
+			"defaultName": "Босански",
+			"keyName": "bs_name",
+			"langLau": {
+				"zh": "波斯尼亚语",
+				"en": "Bosnian"
+			}
+
+		},
+
+		{
+			"langKey": "bg",
+			"iatLanguage": "bg-BG",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 17,
+			"isUseMicTTS": true,
+			"defaultName": "Български",
+			"keyName": "bg_name",
+			"langLau": {
+				"zh": "保加利亚语",
+				"en": "Bulgarian"
+			}
+
+		},
+		{
+			"langKey": "ca",
+			"iatLanguage": "ca-ES",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 18,
+			"isUseMicTTS": true,
+			"defaultName": "Català",
+			"keyName": "ca_name",
+			"langLau": {
+				"zh": "加泰罗尼亚语",
+				"en": "Catalan"
+			}
+
+		},
+
+		{
+			"langKey": "hr",
+			"iatLanguage": "hr-HR",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 19,
+			"isUseMicTTS": true,
+			"defaultName": "Hrvatski",
+			"keyName": "hr_name",
+			"langLau": {
+				"zh": "克罗地亚语",
+				"en": "Croatian"
+			}
+
+		},
+		{
+			"langKey": "cs",
+			"iatLanguage": "cs-CZ",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 20,
+			"isUseMicTTS": true,
+			"defaultName": "Čeština",
+			"keyName": "cs_name",
+			"langLau": {
+				"zh": "捷克语",
+				"en": "Czech"
+			}
+
+		},
+		{
+			"langKey": "da",
+			"iatLanguage": "da-DK",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 21,
+			"isUseMicTTS": true,
+			"defaultName": "Dansk",
+			"keyName": "da_name",
+			"langLau": {
+				"zh": "丹麦语",
+				"en": "Danish"
+			}
+
+		},
+		{
+			"langKey": "nl",
+			"iatLanguage": "nl-NL",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 22,
+			"isUseMicTTS": true,
+			"defaultName": "Nederlands",
+			"keyName": "nl_name",
+			"langLau": {
+				"zh": "荷兰语",
+				"en": "Dutch"
+			}
+
+		},
+
+		{
+			"langKey": "et",
+			"iatLanguage": "et-EE",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 23,
+			"isUseMicTTS": true,
+			"defaultName": "Eesti",
+			"keyName": "et_name",
+			"langLau": {
+				"zh": "爱沙尼亚语",
+				"en": "Estonian"
+			}
+
+		},
+
+		{
+			"langKey": "fi",
+			"iatLanguage": "fi-FI",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 24,
+			"isUseMicTTS": true,
+			"defaultName": "Suomi",
+			"keyName": "fi_name",
+			"langLau": {
+				"zh": "芬兰语",
+				"en": "FINNISH"
+			}
+
+		},
+
+		{
+			"langKey": "gl",
+			"iatLanguage": "gl-ES",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 25,
+			"isUseMicTTS": true,
+			"defaultName": "Galego",
+			"keyName": "gl_name",
+			"langLau": {
+				"zh": "加利西亚语",
+				"en": "Galician"
+			}
+
+		},
+
+		{
+			"langKey": "el",
+			"iatLanguage": "el-GR",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 26,
+			"isUseMicTTS": true,
+			"defaultName": "Ελληνικά",
+			"keyName": "el_name",
+			"langLau": {
+				"zh": "希腊语",
+				"en": "Greek"
+			}
+
+		},
+
+		{
+			"langKey": "he",
+			"iatLanguage": "he-IL",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 27,
+			"isUseMicTTS": true,
+			"defaultName": "עברית",
+			"keyName": "he_name",
+			"langLau": {
+				"zh": "希伯来语",
+				"en": "Hebrew"
+			}
+
+		},
+		{
+			"langKey": "hi",
+			"iatLanguage": "hi-IN",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 28,
+			"isUseMicTTS": true,
+			"defaultName": "हिंदी",
+			"keyName": "hi_name",
+			"langLau": {
+				"zh": "印地语",
+				"en": "Hindi"
+			}
+
+		},
+		{
+			"langKey": "hu",
+			"iatLanguage": "hu-HU",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 29,
+			"isUseMicTTS": true,
+			"defaultName": "Magyar",
+			"keyName": "hu_name",
+			"langLau": {
+				"zh": "匈牙利语",
+				"en": "Hungarian"
+			}
+
+		},
+		{
+			"langKey": "is",
+			"iatLanguage": "is-IS",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 30,
+			"isUseMicTTS": true,
+			"defaultName": "Íslenska",
+			"keyName": "is_name",
+			"langLau": {
+				"zh": "冰岛语",
+				"en": "Icelandic"
+			}
+
+		},
+		{
+			"langKey": "id",
+			"iatLanguage": "id-ID",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 31,
+			"isUseMicTTS": true,
+			"defaultName": "Indonesia",
+			"keyName": "id_name",
+			"langLau": {
+				"zh": "印尼语",
+				"en": "Indonesian"
+			}
+
+		},
+		{
+			"langKey": "it",
+			"iatLanguage": "it-IT",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 32,
+			"isUseMicTTS": true,
+			"defaultName": "Italiano",
+			"keyName": "it_name",
+			"langLau": {
+				"zh": "意大利语",
+				"en": "Italian"
+			}
+
+		},
+		{
+			"langKey": "kn",
+			"iatLanguage": "kn-IN",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 33,
+			"isUseMicTTS": true,
+			"defaultName": "ಕನ್ನಡ",
+			"keyName": "kn_name",
+			"langLau": {
+				"zh": "卡纳达语",
+				"en": "Kannada"
+			}
+
+		},
+		{
+			"langKey": "kk",
+			"iatLanguage": "kk-KZ",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 34,
+			"isUseMicTTS": true,
+			"defaultName": "Қазақша",
+			"keyName": "kk_name",
+			"langLau": {
+				"zh": "哈萨克语",
+				"en": "Kazakh"
+			}
+
+		},
+
+		{
+			"langKey": "lv",
+			"iatLanguage": "lv-LV",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 35,
+			"isUseMicTTS": true,
+			"defaultName": "Latviski",
+			"keyName": "lv_name",
+			"langLau": {
+				"zh": "拉脱维亚语",
+				"en": "Latvian"
+			}
+
+		},
+
+		{
+			"langKey": "lt",
+			"iatLanguage": "lt-LT",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 36,
+			"isUseMicTTS": true,
+			"defaultName": "Lietuviška",
+		    "keyName": "lt_name",
+			"langLau": {
+				"zh": "立陶宛语",
+				"en": "Lithuanian"
+			}
+
+		},
+
+		{
+			"langKey": "mk",
+			"iatLanguage": "mk-MK",
+			"voiceName": "x2_ViVn_ThuHien",
+			"defaultName": "Македонски",
+			"transId": 37,
+			"isUseMicTTS": true,
+			 "keyName": "mk_name",
+			"langLau": {
+				"zh": "马其顿语",
+				"en": "Macedonian"
+			}
+
+		},
+
+		{
+			"langKey": "ms",
+			"iatLanguage": "ms-MY",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 38,
+			"isUseMicTTS": true,
+			"defaultName": "Bahasa Melayu",
+		    "keyName": "ms_name",
+			"langLau": {
+				"zh": "马来语",
+				"en": "Malay"
+			}
+
+		},
+
+		{
+			"langKey": "mr",
+			"iatLanguage": "mr-IN",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 39,
+			"isUseMicTTS": true,
+			"defaultName": "मराठी",
+			 "keyName": "mr_name",
+			"langLau": {
+				"zh": "马拉地语",
+				"en": "Marathi"
+			}
+
+		},
+
+		{
+			"langKey": "ne",
+			"iatLanguage": "ne-NP",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 41,
+			"isUseMicTTS": true,
+			"defaultName": "नेपाली",
+			 "keyName": "ne_name",
+			"langLau": {
+				"zh": "尼泊尔语",
+				"en": "Nepali"
+			}
+
+		},
+		{
+			"langKey": "fa",
+			"iatLanguage": "fa-IR",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 43,
+			"isUseMicTTS": true,
+			"defaultName": "فارسی",
+			 "keyName": "fa_name",
+			"langLau": {
+				"zh": "波斯语",
+				"en": "Persian"
+			}
+
+		},
+
+		{
+			"langKey": "pl",
+			"iatLanguage": "pl-PL",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 44,
+			"isUseMicTTS": true,
+			"defaultName": "Polski",
+			 "keyName": "pl_name",
+			"langLau": {
+				"zh": "波兰语",
+				"en": "Polish"
+			}
+
+		},
+		{
+			"langKey": "pt",
+			"iatLanguage": "pt-PT",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 45,
+			"isUseMicTTS": true,
+			"defaultName": "Português",
+			"keyName": "pt_name",
+			"langLau": {
+				"zh": "葡萄牙语",
+				"en": "Portuguese"
+			}
+
+		},
+
+		{
+			"langKey": "ro",
+			"iatLanguage": "ro-RO",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 46,
+			"isUseMicTTS": true,
+			"defaultName": "Românește",
+		    "keyName": "ro_name",
+			"langLau": {
+				"zh": "罗马尼亚语",
+				"en": "Romanian"
+			}
+
+		},
+		{
+			"langKey": "sr",
+			"iatLanguage": "sr-RS",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 47,
+			"isUseMicTTS": true,
+			"defaultName": "Српски",
+			 "keyName": "sr_name",
+			"langLau": {
+				"zh": "塞尔维亚语",
+				"en": "Serbian"
+			}
+
+		},
+
+		{
+			"langKey": "sk",
+			"iatLanguage": "sk-SK",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 48,
+			"isUseMicTTS": true,
+			"defaultName": "Slovenčina",
+			 "keyName": "sk_name",
+			"langLau": {
+				"zh": "斯洛伐克语",
+				"en": "Slovak"
+			}
+
+		},
+		{
+			"langKey": "sl",
+			"iatLanguage": "sl-SI",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 49,
+			"isUseMicTTS": true,
+			"defaultName": "Slovenščina",
+			 "keyName": "sl_name",
+			"langLau": {
+				"zh": "斯洛文尼亚语",
+				"en": "Slovenian"
+			}
+
+		},
+		{
+			"langKey": "sw",
+			"iatLanguage": "sw-KE",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 50,
+			"isUseMicTTS": true,
+			"defaultName": "Kiswahili",
+			"keyName": "sw_name",
+			"langLau": {
+				"zh": "斯瓦希里语",
+				"en": "Swahili"
+			}
+
+		},
+		{
+			"langKey": "sv",
+			"iatLanguage": "sv-SE",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 51,
+			"isUseMicTTS": true,
+			"defaultName": "Svenska",
+			"keyName": "sv_name",
+			"langLau": {
+				"zh": "瑞典语",
+				"en": "Swedish"
+			}
+
+
+		},
+		{
+			"langKey": "ta",
+			"iatLanguage": "ta-IN",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 53,
+			"isUseMicTTS": true,
+			"defaultName": "தமிழ்",
+			"keyName": "ta_name",
+			"langLau": {
+				"zh": "泰米尔语",
+				"en": "Tamil"
+			}
+
+
+		},
+		{
+			"langKey": "tr",
+			"iatLanguage": "tr-TR",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 54,
+			"isUseMicTTS": true,
+			"defaultName": "Türkçe",
+			"keyName": "tr_name",
+			"langLau": {
+				"zh": "土耳其语",
+				"en": "Turkish"
+			}
+
+		},
+		{
+			"langKey": "uk",
+			"iatLanguage": "uk-UA",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 55,
+			"isUseMicTTS": true,
+			"defaultName": "Українська",
+			"keyName": "uk_name",
+			"langLau": {
+				"zh": "乌克兰语",
+				"en": "Ukrainian"
+			}
+
+
+		},
+
+		{
+			"langKey": "ur",
+			"iatLanguage": "ur-IN",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 56,
+			"isUseMicTTS": true,
+			"defaultName": "ُردُو",
+			"keyName": "ur_name",
+			"langLau": {
+				"zh": "乌尔都语(印度)",
+				"en": "Urdu"
+			}
+
+
+		},
+
+
+
+		{
+			"langKey": "cy",
+			"iatLanguage": "cy-GB",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 57,
+			"isUseMicTTS": true,
+			"defaultName": "Cymraeg",
+			"keyName": "cy_name",
+			"langLau": {
+				"zh": "威尔士语",
+				"en": "Welsh"
+			}
+
+		}
+
+		,
+
+
+
+		{
+			"langKey": "am",
+			"iatLanguage": "am-ET",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 58,
+			"isUseMicTTS": true,
+			"defaultName": "አማርኛ",
+			"keyName": "am_name",
+			"langLau": {
+				"zh": "阿姆哈拉语",
+				"en": "Amharic"
+			}
+
+		}
+
+		,
+
+
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-AE",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 59,
+			"isUseMicTTS": true,
+			"defaultName": "اللغة العربية(دولة الإمارات العربية المتحدة)",
+			"keyName": "ar_ae_name",
+			"langLau": {
+				"zh": "阿拉伯语（阿拉伯联合酋长国）",
+				"en": "Arabic(United Arab Emirates)"
+			}
+
+		},
+
+
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-BH",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 60,
+			"isUseMicTTS": true,
+			"defaultName": "العربية(البحرين)",
+			"keyName": "ar_bh_name",
+			"langLau": {
+				"zh": "阿拉伯语（巴林）",
+				"en": "Arabic(Bahrain)"
+			}
+
+		},
+
+
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-DZ",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 61,
+			"isUseMicTTS": true,
+			"defaultName": "العربية(الجزائر)",
+			"keyName": "ar_dz_name",
+			"langLau": {
+				"zh": "阿拉伯语（阿尔及利亚）",
+				"en": "Arabic(Algeria)"
+			}
+
+		}
+
+		,
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-EG",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 62,
+			"isUseMicTTS": true,
+			"defaultName": "العربية(مصر)",
+			"keyName": "ar_eg_name",
+			"langLau": {
+				"zh": "阿拉伯语（埃及）",
+				"en": "Arabic(Egypt)"
+			}
+
+		},
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-IL",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 63,
+			"defaultName": "العربية(إسرائيل)",
+			"keyName": "ar_il_name",
+			"langLau": {
+				"zh": "阿拉伯语（以色列）",
+				"en": "Arabic(Israel)"
+			}
+
+		},
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-IQ",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 64,
+			"isUseMicTTS": true,
+			"defaultName": "العربية(العراق)",
+			"keyName": "ar_iq_name",
+			"langLau": {
+				"zh": "阿拉伯语（伊拉克）",
+				"en": "Arabic(Iraq)"
+			}
+
+		},
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-JO",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 65,
+			"isUseMicTTS": true,
+			"defaultName": "العربية(الأردن)",
+			"keyName": "ar_jo_name",
+			"langLau": {
+				"zh": "阿拉伯语（约旦）",
+				"en": "Arabic(Jordan)"
+			}
+
+		},
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-KW",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 66,
+			"isUseMicTTS": true,
+			"defaultName": "العربية(الكويت)",
+			"keyName": "ar_kw_name",
+			"langLau": {
+				"zh": "阿拉伯语（科威特）",
+				"en": "Arabic(Kuwait)"
+			}
+
+		},
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-LB",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 67,
+			"isUseMicTTS": true,
+			"defaultName": "العربية(لبنان)",
+			"keyName": "ar_lb_name",
+			"langLau": {
+				"zh": "阿拉伯语（黎巴嫩）",
+				"en": "Arabic(Lebanon)"
+			}
+
+		},
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-LY",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 68,
+			"isUseMicTTS": true,
+			"defaultName": "العربية(ليبيا)",
+			"keyName": "ar_ly_name",
+			"langLau": {
+				"zh": "阿拉伯语（利比亚）",
+				"en": "Arabic(Libya)"
+			}
+
+		},
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-MA",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 69,
+			"isUseMicTTS": true,
+			"defaultName": "العربية(المغرب)",
+			"keyName": "ar_ma_name",
+			"langLau": {
+				"zh": "阿拉伯语（摩洛哥）",
+				"en": "Arabic(Morocco)"
+			}
+
+		},
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-OM",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 70,
+			"isUseMicTTS": true,
+			"defaultName": "العربية(عمان)",
+			"keyName": "ar_om_name",
+			"langLau": {
+				"zh": "阿拉伯语（阿曼）",
+				"en": "Arabic(Oman)"
+			}
+
+		},
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-PS",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 71,
+			"defaultName": "العربية(سلطة شعوب فلسطين)",
+			"keyName": "ar_ps_name",
+			"langLau": {
+				"zh": "阿拉伯语（巴勒斯坦民族权利机构）",
+				"en": "Arabic(Palestinian National Authority)"
+			}
+
+		},
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-QA",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 72,
+			"isUseMicTTS": true,
+			"defaultName": "العربية(قطر)",
+			"keyName": "ar_qa_name",
+			"langLau": {
+				"zh": "阿拉伯语（卡塔尔）",
+				"en": "Arabic(Qatar)"
+			}
+
+		},
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-SY",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 73,
+			"isUseMicTTS": true,
+			"defaultName": "العربية(سوريا)",
+			"keyName": "ar_sy_name",
+			"langLau": {
+				"zh": "阿拉伯语（叙利亚）",
+				"en": "Arabic(Syria)"
+			}
+
+		},
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-TN",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 74,
+			"isUseMicTTS": true,
+			"defaultName": "العربية(تونس)",
+		    "keyName": "ar_tn_name",
+			"langLau": {
+				"zh": "阿拉伯语（突尼斯）",
+				"en": "Arabic(Tunisia)"
+			}
+
+		},
+
+		{
+			"langKey": "ar",
+			"iatLanguage": "ar-YE",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 75,
+			"isUseMicTTS": true,
+			"defaultName": "العربية(اليمن)",
+			 "keyName": "ar_ye_name",
+			"langLau": {
+				"zh": "阿拉伯语（也门）",
+				"en": "Arabic(Yemen)"
+			}
+
+		},
+
+		{
+			"langKey": "bn",
+			"iatLanguage": "bn-IN",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 76,
+			"isUseMicTTS": true,
+			"defaultName": "বাংলা ভাষা।",
+			 "keyName": "bn_name",
+			"langLau": {
+				"zh": "孟加拉语",
+				"en": "Bengali"
+			}
+
+		},
+
+		{
+			"langKey": "de",
+			"iatLanguage": "de-AT",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 77,
+			"isUseMicTTS": true,
+			"defaultName": "Deutsch(Österreich)",
+			 "keyName": "de_at_name",
+			"langLau": {
+				"zh": "德语（奥地利）",
+				"en": "German(Austria)"
+			}
+
+		},
+
+		{
+			"langKey": "de",
+			"iatLanguage": "de-CH",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 78,
+			"isUseMicTTS": true,
+			"defaultName": "Deutsch(Schweiz)",
+			"keyName": "de_ch_name",
+			"langLau": {
+				"zh": "德语（瑞士）",
+				"en": "German(Switzerland)"
+			}
+
+		},
+
+		{
+			"langKey": "en",
+			"iatLanguage": "en-AU",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 79,
+			"isUseMicTTS": true,
+			"defaultName": "English(Australia)",
+			"keyName": "en_au_name",
+			"langLau": {
+				"zh": "英语（澳大利亚）",
+				"en": "English(Australia)"
+			}
+
+		},
+
+		{
+			"langKey": "en",
+			"iatLanguage": "en-CA",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 80,
+			"isUseMicTTS": true,
+			"defaultName": "English(Canada)",
+				"keyName": "en_ca_name",
+			"langLau": {
+				"zh": "英语（加拿大）",
+				"en": "English(Canada)"
+			}
+
+		},
+
+		{
+			"langKey": "en",
+			"iatLanguage": "en-GB",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 81,
+			"isUseMicTTS": true,
+			"defaultName": "English(britain)",
+				"keyName": "en_gb_name",
+			"langLau": {
+				"zh": "英语（英国）",
+				"en": "English(britain)"
+			}
+
+		},
+
+		{
+			"langKey": "en",
+			"iatLanguage": "en-GH",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 82,
+			"defaultName": "English(Ghana)",
+			"keyName": "en_gh_name",
+			"langLau": {
+				"zh": "英语（加纳）",
+				"en": "English(Ghana)"
+			}
+
+		},
+
+		{
+			"langKey": "en",
+			"iatLanguage": "en-IE",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 84,
+			"isUseMicTTS": true,
+			"defaultName": "English(Ireland)",
+			"keyName": "en_ie_name",
+			"langLau": {
+				"zh": "英语（爱尔兰）",
+				"en": "English(Ireland)"
+			}
+
+		},
+
+		{
+			"langKey": "en",
+			"iatLanguage": "en-IN",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 85,
+			"isUseMicTTS": true,
+			"defaultName": "English(India)",
+			"keyName": "en_in_name",
+			"langLau": {
+				"zh": "英语（印度）",
+				"en": "English(India)"
+			}
+
+		},
+
+		{
+			"langKey": "en",
+			"iatLanguage": "en-KE",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 86,
+			"isUseMicTTS": true,
+			"defaultName": "English(Kenya)",
+			"keyName": "en_ke_name",
+			"langLau": {
+				"zh": "英语（肯尼亚）",
+				"en": "English(Kenya)"
+			}
+
+		},
+
+		{
+			"langKey": "en",
+			"iatLanguage": "en-NG",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 87,
+			"isUseMicTTS": true,
+			"defaultName": "English(Nigeria)",
+		    "keyName": "en_ng_name",
+			"langLau": {
+				"zh": "英语（尼日利亚）",
+				"en": "English(Nigeria)"
+			}
+
+		},
+
+		{
+			"langKey": "en",
+			"iatLanguage": "en-NZ",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 88,
+			"isUseMicTTS": true,
+			"defaultName": "English(New Zealand)",
+		   "keyName": "en_nz_name",
+			"langLau": {
+				"zh": "英语（新西兰）",
+				"en": "English(New Zealand)"
+			}
+
+		},
+
+		{
+			"langKey": "en",
+			"iatLanguage": "en-PH",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 89,
+			"isUseMicTTS": true,
+			"defaultName": "English(the Philippines)",
+		    "keyName": "en_ph_name",
+			"langLau": {
+				"zh": "英语（菲律宾）",
+				"en": "English(the Philippines)"
+			}
+
+		},
+
+		{
+			"langKey": "en",
+			"iatLanguage": "en-SG",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 90,
+			"isUseMicTTS": true,
+			"defaultName": "English(Singapore)",
+			 "keyName": "en_sg_name",
+			"langLau": {
+				"zh": "英语（新加坡）",
+				"en": "English(Singapore)"
+			}
+
+		},
+
+		{
+			"langKey": "en",
+			"iatLanguage": "en-TZ",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 91,
+			"isUseMicTTS": true,
+			"defaultName": "English(Tanzania)",
+			 "keyName": "en_tz_name",
+			"langLau": {
+				"zh": "英语（坦桑尼亚）",
+				"en": "English(Tanzania)"
+			}
+
+		},
+
+		{
+			"langKey": "en",
+			"iatLanguage": "en-ZA",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 92,
+			"isUseMicTTS": true,
+			"defaultName": "English(South Africa)",
+			 "keyName": "en_za_name",
+			"langLau": {
+				"zh": "英语（南非）",
+				"en": "English(South Africa)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-AR",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 93,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Argentina)",
+			 "keyName": "es_ar_name",
+			"langLau": {
+				"zh": "西班牙语（阿根廷）",
+				"en": "Spanish(Argentina)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-BO",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 94,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Bolivia)",
+			 "keyName": "es_bo_name",
+			"langLau": {
+				"zh": "西班牙语（玻利维亚）",
+				"en": "Spanish(bolivia)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-CL",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 95,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Chile)",
+			 "keyName": "es_cl_name",
+			"langLau": {
+				"zh": "西班牙语（智利）",
+				"en": "Spanish(Chile)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-CO",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 96,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Colombia)",
+			 "keyName": "es_co_name",
+			"langLau": {
+				"zh": "西班牙语（哥伦比亚）",
+				"en": "Spanish(Columbia)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-CR",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 97,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Costa Rica)",
+			 "keyName": "es_cr_name",
+			"langLau": {
+				"zh": "西班牙语（哥斯达黎加）",
+				"en": "Spanish(Costa Rica)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-CU",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 98,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Cuba)",
+		   "keyName": "es_cu_name",
+			"langLau": {
+				"zh": "西班牙语（古巴）",
+				"en": "Spanish(Cuba)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-DO",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 99,
+			"isUseMicTTS": true,
+			"defaultName": "Español(República Dominicana)",
+		    "keyName": "es_do_name",
+			"langLau": {
+				"zh": "西班牙语（多米尼加共和国）",
+				"en": "Spanish(dominican republic)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-EC",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 100,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Ecuador)",
+			"keyName": "es_ec_name",
+			"langLau": {
+				"zh": "西班牙语（厄瓜多尔）",
+				"en": "Spanish(Ecuador)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-GQ",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 101,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Guinea Ecuatorial)",
+			"keyName": "es_gq_name",
+			"langLau": {
+				"zh": "西班牙语（赤道几内亚）",
+				"en": "Spanish(Equatorial Guinea)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-GT",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 102,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Guatemala)",
+			"keyName": "es_gt_name",
+			"langLau": {
+				"zh": "西班牙语（危地马拉）",
+				"en": "Spanish(Guatemala)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-HN",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 103,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Honduras)",
+			"keyName": "es_hn_name",
+			"langLau": {
+				"zh": "西班牙语（洪都拉斯）",
+				"en": "Spanish(Honduras)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-MX",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 104,
+			"isUseMicTTS": true,
+			"defaultName": "Español(México)",
+			"keyName": "es_mx_name",
+			"langLau": {
+				"zh": "西班牙语（墨西哥）",
+				"en": "Spanish(Mexico)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-NI",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 105,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Nicaragua)",
+			"keyName": "es_ni_name",
+			"langLau": {
+				"zh": "西班牙语（尼加拉瓜）",
+				"en": "Spanish(Nicaragua)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-PA",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 106,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Panamá)",
+			"keyName": "es_pa_name",
+			"langLau": {
+				"zh": "西班牙语（巴拿马）",
+				"en": "Spanish(Panama)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-PE",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 107,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Perú)",
+			"keyName": "es_pe_name",
+			"langLau": {
+				"zh": "西班牙语（秘鲁）",
+				"en": "Spanish(Peru)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-PR",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 108,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Puerto Rico)",
+			"keyName": "es_pr_name",
+			"langLau": {
+				"zh": "西班牙语（波多黎各）",
+				"en": "Spanish(Puerto Rico)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-PY",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 109,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Paraguay)",
+			"keyName": "es_py_name",
+			"langLau": {
+				"zh": "西班牙语（巴拉圭）",
+				"en": "Spanish(Paraguay)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-SV",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 110,
+			"isUseMicTTS": true,
+			"defaultName": "Español(El Salvador)",
+				"keyName": "es_sv_name",
+			"langLau": {
+				"zh": "西班牙语（萨尔瓦多）",
+				"en": "Spanish(El Salvador)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-US",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 111,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Estados Unidos)",
+			"keyName": "es_us_name",
+			"langLau": {
+				"zh": "西班牙语（美国）",
+				"en": "Spanish(America)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-UY",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 112,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Estados Unidos)",
+			"keyName": "es_uy_name",
+			"langLau": {
+				"zh": "西班牙语（乌拉圭）",
+				"en": "Spanish(Uruguay)"
+			}
+
+		},
+
+		{
+			"langKey": "es",
+			"iatLanguage": "es-VE",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 113,
+			"isUseMicTTS": true,
+			"defaultName": "Español(Venezuela)",
+			"keyName": "es_ve_name",
+			"langLau": {
+				"zh": "西班牙语（委内瑞拉）",
+				"en": "Spanish(Venezuela)"
+			}
+
+		},
+
+		{
+			"langKey": "eu",
+			"iatLanguage": "eu-ES",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 114,
+			"isUseMicTTS": true,
+			"defaultName": "Euskara",
+			"keyName": "eu_name",
+			"langLau": {
+				"zh": "巴斯克语",
+				"en": "Basque"
+			}
+
+		},
+
+		{
+			"langKey": "fil",
+			"iatLanguage": "fil-PH",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 115,
+			"isUseMicTTS": true,
+			"defaultName": "Filipino",
+			"keyName": "fil_name",
+			"langLau": {
+				"zh": "菲律宾语",
+				"en": "Filipino"
+			}
+
+		},
+
+		{
+			"langKey": "fr",
+			"iatLanguage": "fr-BE",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 116,
+			"isUseMicTTS": true,
+			"defaultName": "Français(Belgique)",
+			"keyName": "fr_be_name",
+			"langLau": {
+				"zh": "法语（比利时）",
+				"en": "French(Belgium)"
+			}
+
+		},
+
+		{
+			"langKey": "fr",
+			"iatLanguage": "fr-CA",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 117,
+			"isUseMicTTS": true,
+			"defaultName": "Français(Canada)",
+			"keyName": "fr_ca_name",
+			"langLau": {
+				"zh": "法语（加拿大）",
+				"en": "French(Canada)"
+			}
+
+		},
+
+		{
+			"langKey": "fr",
+			"iatLanguage": "fr-CH",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 118,
+			"isUseMicTTS": true,
+			"defaultName": "Français(Suisse)",
+			"keyName": "fr_ch_name",
+			"langLau": {
+				"zh": "法语（瑞士）",
+				"en": "French(Switzerland)"
+			}
+
+		},
+
+		{
+			"langKey": "ga",
+			"iatLanguage": "ga-IE",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 119,
+			"isUseMicTTS": true,
+			"defaultName": "Gaeilge",
+				"keyName": "ga_name",
+			"langLau": {
+				"zh": "爱尔兰语",
+				"en": "irish"
+			}
+
+		},
+
+		{
+			"langKey": "gu",
+			"iatLanguage": "gu-IN",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 120,
+			"isUseMicTTS": true,
+			"defaultName": "ગુજરાતી",
+		    "keyName": "gu_in_name",
+			"langLau": {
+				"zh": "古吉拉特语",
+				"en": "Gujarati"
+			}
+
+		},
+
+		{
+			"langKey": "it",
+			"iatLanguage": "it-CH",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 121,
+			"defaultName": "Italiano(Svizzera)",
+			 "keyName": "it_ch_name",
+			"langLau": {
+				"zh": "意大利语（瑞士）",
+				"en": "Italian(Switzerland)"
+			}
+
+		},
+
+		{
+			"langKey": "ka",
+			"iatLanguage": "ka-GE",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 123,
+			"isUseMicTTS": true,
+			"defaultName": "ქართული",
+				 "keyName": "ka_name",
+			"langLau": {
+				"zh": "格鲁吉亚语",
+				"en": "Georgian"
+			}
+
+		},
+
+		{
+			"langKey": "km",
+			"iatLanguage": "km-KH",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 124,
+			"isUseMicTTS": true,
+			"defaultName": "ភាសាខ្មែរ",
+			 "keyName": "km_name",
+			"langLau": {
+				"zh": "高棉语",
+				"en": "Khmer"
+			}
+
+		},
+
+		{
+			"langKey": "lo",
+			"iatLanguage": "lo-LA",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 125,
+			"isUseMicTTS": true,
+			"defaultName": "ພາສາລາວ",
+			 "keyName": "lo_name",
+			"langLau": {
+				"zh": "老挝语",
+				"en": "Lao language"
+			}
+
+		},
+
+		{
+			"langKey": "ml",
+			"iatLanguage": "ml-IN",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 126,
+			"isUseMicTTS": true,
+			"defaultName": "മലയാളം",
+			 "keyName": "ml_name",
+			"langLau": {
+				"zh": "马拉雅拉姆语",
+				"en": "Malayalam language"
+			}
+
+		},
+
+		{
+			"langKey": "mn",
+			"iatLanguage": "mn-MN",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 127,
+			"isUseMicTTS": true,
+			"defaultName": "Монгол хэл",
+			"keyName": "mn_name",
+			"langLau": {
+				"zh": "蒙古语",
+				"en": "mongolian"
+			}
+
+		},
+
+		{
+			"langKey": "mt",
+			"iatLanguage": "mt-MT",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 128,
+			"isUseMicTTS": true,
+			"defaultName": "Malti",
+			"keyName": "mt_name",
+			"langLau": {
+				"zh": "马耳他语",
+				"en": "Maltese language"
+			}
+
+		},
+
+		{
+			"langKey": "my",
+			"iatLanguage": "my-MM",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 129,
+			"isUseMicTTS": true,
+			"defaultName": "မြန်မာဘာသာ",
+			"keyName": "my_name",
+			"langLau": {
+				"zh": "缅甸语",
+				"en": "Burmese"
+			}
+
+		},
+
+		{
+			"langKey": "nb",
+			"iatLanguage": "nb-NO",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 130,
+			"isUseMicTTS": true,
+			"defaultName": "Bokmål",
+			"keyName": "nb_name",
+			"langLau": {
+				"zh": "书面挪威语",
+				"en": "Written Norwegian"
+			}
+
+		},
+
+		{
+			"langKey": "nl",
+			"iatLanguage": "nl-BE",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 131,
+			"isUseMicTTS": true,
+			"defaultName": "Nederlands(België)",
+				"keyName": "nl_be_name",
+			"langLau": {
+				"zh": "荷兰语（比利时）",
+				"en": "Dutch(Belgium)"
+			}
+
+		},
+
+		{
+			"langKey": "ps",
+			"iatLanguage": "ps-AF",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 133,
+			"isUseMicTTS": true,
+			"defaultName": "پښتو",
+			"keyName": "ps_af_name",
+			"langLau": {
+				"zh": "普什图语",
+				"en": "Pashto language"
+			}
+
+		},
+
+		{
+			"langKey": "pt",
+			"iatLanguage": "pt-BR",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 134,
+			"isUseMicTTS": true,
+			"defaultName": "Português(Brasil)",
+			"keyName": "pt_br_name",
+			"langLau": {
+				"zh": "葡萄牙语（巴西）",
+				"en": "Portuguese(Brazil)"
+			}
+
+		},
+
+		{
+			"langKey": "si",
+			"iatLanguage": "si-LK",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 135,
+			"isUseMicTTS": true,
+			"defaultName": "සිංහල",
+			"keyName": "si_name",
+			"langLau": {
+				"zh": "僧伽罗语",
+				"en": "Sinhalese language"
+			}
+
+		},
+
+		{
+			"langKey": "so",
+			"iatLanguage": "so-SO",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 136,
+			"isUseMicTTS": true,
+			"defaultName": "Soomaali",
+			"keyName": "so_name",
+			"langLau": {
+				"zh": "索马里语",
+				"en": "Somali language"
+			}
+
+		},
+
+		{
+			"langKey": "sq",
+			"iatLanguage": "sq-AL",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 137,
+			"isUseMicTTS": true,
+			"defaultName": "Shqip",
+			"keyName": "sq_name",
+			"langLau": {
+				"zh": "阿尔巴尼亚语",
+				"en": "albanian"
+			}
+
+		},
+
+		{
+			"langKey": "sw",
+			"iatLanguage": "sw-TZ",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 138,
+			"isUseMicTTS": true,
+			"defaultName": "Kiswahili(Tanzania)",
+			"keyName": "sw_tz_name",
+			"langLau": {
+				"zh": "斯瓦希里语（坦桑尼亚）",
+				"en": "Swahili(Tanzania)"
+			}
+
+		},
+
+		{
+			"langKey": "te",
+			"iatLanguage": "te-IN",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 139,
+			"isUseMicTTS": true,
+			"defaultName": "తెలుగు",
+			"keyName": "te_name",
+			"langLau": {
+				"zh": "泰卢固语",
+				"en": "Telugu language"
+			}
+
+		},
+
+		{
+			"langKey": "uz",
+			"iatLanguage": "uz-UZ",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 140,
+			"isUseMicTTS": true,
+			"defaultName": "Oʻzbek tili",
+			"keyName": "uz_name",
+			"langLau": {
+				"zh": "乌兹别克语",
+				"en": "Uzbek language"
+			}
+
+		},
+
+		{
+			"langKey": "zu",
+			"iatLanguage": "zu-ZA",
+			"voiceName": "x2_ViVn_ThuHien",
+			"transId": 142,
+			"isUseMicTTS": true,
+			"defaultName": "isiZulu",
+		    "keyName": "zu_name",
+			"langLau": {
+				"zh": "祖鲁语",
+				"en": "Zulu"
+			}
+
+		},
+
+        {
+              "langKey": "et",
+                "iatLanguage": "et-EE",
+                "voiceName": "x2_ViVn_ThuHien",
+                "transId": 143,
+                "isUseMicTTS": true,
+                "defaultName": "eesti keel(Eesti)",
+                "keyName": "et_asny_name",
+                "langLau": {
+                    "zh": "爱沙尼亚语(爱沙尼亚)",
+                    "en": "Zulu"
+                }
+
+            },
+
+
+          {
+                "langKey": "kk",
+                "iatLanguage": "kk-KZ",
+                "voiceName": "x2_ViVn_ThuHien",
+                "transId": 144,
+                "isUseMicTTS": true,
+                "defaultName": "қазақ тілі(Қазақстан)",
+                "keyName": "kk_hsk_name",
+                "langLau": {
+                    "zh": "哈萨克语(哈萨克斯坦)",
+                    "en": "Kazakh"
+                }
+
+          	},
+
+           	{
+           			"langKey": "ar",
+           			"iatLanguage": "ar-SA",
+           			"voiceName": "x2_ArEn_Rania",
+           			"transId": 145,
+           			"isUseMicTTS": true,
+           			"defaultName": "اللغة العربية(موريتانيا)",
+           			"keyName": "ar_maolita_name",
+           			"langLau": {
+           				"zh": "阿拉伯语(毛里塔尼亚)",
+           				"en": "Arabic"
+           			}
+           	},
+
+            {
+                "langKey": "gl",
+                "iatLanguage": "gl-ES",
+                "voiceName": "x2_ViVn_ThuHien",
+                "transId": 146,
+                "isUseMicTTS": true,
+                "defaultName": "Galego(España)",
+                "keyName": "gl_es_name",
+                "langLau": {
+                    "zh": "加利西亚语(西班牙)",
+                    "en": "Galician"
+                }
+
+            },
+
+
+           	{
+                "langKey": "ml",
+                "iatLanguage": "ml-IN",
+                "voiceName": "x2_ViVn_ThuHien",
+                "transId": 147,
+                "isUseMicTTS": true,
+                "defaultName": "മലയാളം ഭാഷ(ഇന്ത്യ)",
+                 "keyName": "ml_yd_name",
+                "langLau": {
+                    "zh": "马拉雅拉姆语(印度)",
+                    "en": "Malayalam language"
+                }
+
+            },
+
+            {
+                "langKey": "mk",
+                "iatLanguage": "mk-MK",
+                "voiceName": "x2_ViVn_ThuHien",
+                "defaultName": "македонски јазик(Северна Македонија)",
+                "transId": 148,
+                "isUseMicTTS": true,
+                 "keyName": "mk_bmqd_name",
+                "langLau": {
+                    "zh": "马其顿语(北马其顿)",
+                    "en": "Macedonian"
+                }
+
+            },
+
+            {
+                "langKey": "si",
+                "iatLanguage": "si-LK",
+                "voiceName": "x2_ViVn_ThuHien",
+                "transId": 149,
+                "isUseMicTTS": true,
+                "defaultName": "සිංහල භාෂාව(ශ්‍රී ලංකාව)",
+                "keyName": "si_slnk_name",
+                "langLau": {
+                    "zh": "僧伽罗语(斯里兰卡)",
+                    "en": "Sinhalese language"
+                }
+
+            },
+
+            {
+                "langKey": "sw",
+                "iatLanguage": "sw-KE",
+                "voiceName": "x2_ViVn_ThuHien",
+                "transId": 150,
+                "isUseMicTTS": true,
+                "defaultName": "Kiswahili(Kenya)",
+                "keyName": "sw_kny_name",
+                "langLau": {
+                    "zh": "斯瓦希里语(肯尼亚)",
+                    "en": "Swahili"
+                }
+
+            },
+
+
+            {
+                "langKey": "ta",
+                "iatLanguage": "ta-IN",
+                "voiceName": "x2_ViVn_ThuHien",
+                "transId": 151,
+                "isUseMicTTS": true,
+                "defaultName": "தமிழ் மொழி(மலேசியா)",
+                "keyName": "ta_mlxy_name",
+                "langLau": {
+                    "zh": "泰米尔语(马来西亚)",
+                    "en": "Tamil"
+                }
+
+
+            },
+
+
+           {
+             "langKey": "ta",
+             "iatLanguage": "ta-IN",
+             "voiceName": "x2_ViVn_ThuHien",
+             "transId": 151,
+             "isUseMicTTS": true,
+             "defaultName": "தமிழ் மொழி(இலங்கை)",
+             "keyName": "ta_slnk_name",
+             "langLau": {
+                 "zh": "泰米尔语(斯里兰卡)",
+                 "en": "Tamil"
+             }
+
+
+         },
+
+
+        {
+            "langKey": "nl",
+            "iatLanguage": "nl-NL",
+            "voiceName": "x2_ViVn_ThuHien",
+            "transId": 152,
+            "isUseMicTTS": true,
+            "defaultName": "Afrikaans(Suid-Afrika)",
+            "keyName": "nl_hny_name",
+            "langLau": {
+                "zh": "南非荷兰语(南非)",
+                "en": "Dutch"
+            }
+
+        },
+
+        {
+               "langKey": "ta",
+               "iatLanguage": "ta-IN",
+               "voiceName": "x2_ViVn_ThuHien",
+               "transId": 153,
+               "isUseMicTTS": true,
+               "defaultName": "தமிழ் மொழி(சிங்கப்பூர்)",
+               "keyName": "ta_xjp_name",
+               "langLau": {
+                   "zh": "泰米尔语(新加坡)",
+                   "en": "Tamil"
+               }
+
+
+        },
+
+
+      	{
+      			"langKey": "en",
+      			"iatLanguage": "en-US",
+      			"voiceName": "x4_enus_catherine_profnews",
+      			"transId": 154,
+      			"isUseMicTTS": true,
+      			"defaultName": "English(Scotland)",
+      			"keyName": "en_sgm_name",
+      			"langLau": {
+      				"zh": "英语（苏格兰）",
+      				"en": "English"
+      			}
+      		},
+
+      {
+            "langKey": "en",
+            "iatLanguage": "en-US",
+            "voiceName": "x4_enus_catherine_profnews",
+            "transId": 155,
+            "isUseMicTTS": true,
+            "defaultName": "English(Wales)",
+            "keyName": "en_wes_name",
+            "langLau": {
+                "zh": "英语（威尔士）",
+                "en": "English"
+            }
+        },
+
+       {
+         "langKey": "en",
+         "iatLanguage": "en-US",
+         "voiceName": "x4_enus_catherine_profnews",
+         "transId": 156,
+         "isUseMicTTS": true,
+         "defaultName": "English(Jamaica)",
+         "keyName": "en_ymj_name",
+         "langLau": {
+             "zh": "英语（牙买加）",
+             "en": "English"
+         }
+     },
+
+    {
+            "langKey": "en",
+            "iatLanguage": "en-US",
+            "voiceName": "x4_enus_catherine_profnews",
+            "transId": 157,
+            "isUseMicTTS": true,
+            "defaultName": "English(Bahamas)",
+            "keyName": "en_bhm_name",
+            "langLau": {
+                "zh": "英语（巴哈马）",
+                "en": "English"
+            }
+        },
+
+       {
+          "langKey": "en",
+          "iatLanguage": "en-US",
+          "voiceName": "x4_enus_catherine_profnews",
+          "transId": 158,
+          "isUseMicTTS": true,
+          "defaultName": "English(Belize)",
+          "keyName": "en_blz_name",
+          "langLau": {
+              "zh": "英语（伯利兹）",
+              "en": "English"
+          }
+      },
+
+
+    {
+         "langKey": "en",
+         "iatLanguage": "en-US",
+         "voiceName": "x4_enus_catherine_profnews",
+         "transId": 159,
+         "isUseMicTTS": true,
+         "defaultName": "English(Fiji)",
+         "keyName": "en_fj_name",
+         "langLau": {
+             "zh": "英语（斐济）",
+             "en": "English"
+         }
+     },
+
+
+    {
+        "langKey": "fr",
+        "iatLanguage": "fr-FR",
+        "voiceName": "x2_FrRgM_Lisa",
+        "transId": 160,
+        "isUseMicTTS": true,
+        "defaultName": "Français(Luxembourg)",
+        "keyName": "fr_lsb_name",
+        "langLau": {
+            "zh": "法语（卢森堡）",
+            "en": "French"
+        }
+    },
+    {
+            "langKey": "fr",
+            "iatLanguage": "fr-FR",
+            "voiceName": "x2_FrRgM_Lisa",
+            "transId": 161,
+            "isUseMicTTS": true,
+            "defaultName": "Français(Aostan)",
+            "keyName": "fr_ast_name",
+            "langLau": {
+                "zh": "法语（奥斯坦）",
+                "en": "French"
+            }
+        },
+
+        {
+                  "langKey": "fr",
+                  "iatLanguage": "fr-FR",
+                  "voiceName": "x2_FrRgM_Lisa",
+                  "transId": 162,
+                  "isUseMicTTS": true,
+                  "defaultName": "Français(Afrique de l'Ouest)",
+                  "keyName": "fr_xf_name",
+                  "langLau": {
+                      "zh": "法语（西非）",
+                      "en": "French"
+                  }
+              },
+
+       {
+          "langKey": "fr",
+          "iatLanguage": "fr-FR",
+          "voiceName": "x2_FrRgM_Lisa",
+          "transId": 163,
+          "isUseMicTTS": true,
+          "defaultName": "Français(Afrique centrale)",
+          "keyName": "fr_zf_name",
+          "langLau": {
+              "zh": "法语（中非）",
+              "en": "French"
+          }
+      },
+
+
+           {
+              "langKey": "fr",
+              "iatLanguage": "fr-FR",
+              "voiceName": "x2_FrRgM_Lisa",
+              "transId": 164,
+              "isUseMicTTS": true,
+              "defaultName": "Français(le Maghreb)",
+              "keyName": "fr_mglb_name",
+              "langLau": {
+                  "zh": "法语（马格里布）",
+                  "en": "French"
+              }
+          },
+
+
+
+             {
+                "langKey": "fr",
+                "iatLanguage": "fr-FR",
+                "voiceName": "x2_FrRgM_Lisa",
+                "transId": 165,
+                "isUseMicTTS": true,
+                "defaultName": "Français(Québec)",
+                "keyName": "fr_kbk_name",
+                "langLau": {
+                    "zh": "法语（魁北克）",
+                    "en": "French"
+                }
+            },
+
+
+                {
+                   "langKey": "fr",
+                   "iatLanguage": "fr-FR",
+                   "voiceName": "x2_FrRgM_Lisa",
+                   "transId": 166,
+                   "isUseMicTTS": true,
+                   "defaultName": "Français(Acadie)",
+                   "keyName": "fr_akdy_name",
+                   "langLau": {
+                       "zh": "法语（阿卡迪亚）",
+                       "en": "French"
+                   }
+               },
+
+               {
+                  "langKey": "fr",
+                  "iatLanguage": "fr-FR",
+                  "voiceName": "x2_FrRgM_Lisa",
+                  "transId": 167,
+                  "isUseMicTTS": true,
+                  "defaultName": "Français(Louisiane)",
+                  "keyName": "fr_lusn_name",
+                  "langLau": {
+                      "zh": "法语（路易斯安那）",
+                      "en": "French"
+                  }
+              },
+
+
+
+              {
+                 "langKey": "fr",
+                 "iatLanguage": "fr-FR",
+                 "voiceName": "x2_FrRgM_Lisa",
+                 "transId": 168,
+                 "isUseMicTTS": true,
+                 "defaultName": "Français(Missouri)",
+                 "keyName": "fr_msl_name",
+                 "langLau": {
+                     "zh": "法语（密苏里）",
+                     "en": "French"
+                 }
+             },
+
+           {
+           "langKey": "fr",
+           "iatLanguage": "fr-FR",
+           "voiceName": "x2_FrRgM_Lisa",
+           "transId": 168,
+           "isUseMicTTS": true,
+           "defaultName": "Français(Haïti)",
+           "keyName": "fr_hd_name",
+           "langLau": {
+               "zh": "法语（海地）",
+               "en": "French"
+           }
+           },
+
+        {
+             "langKey": "fr",
+             "iatLanguage": "fr-FR",
+             "voiceName": "x2_FrRgM_Lisa",
+             "transId": 168,
+             "isUseMicTTS": true,
+             "defaultName": "Français(La Réunion)",
+             "keyName": "fr_llw_name",
+             "langLau": {
+                 "zh": "法语（留尼汪）",
+                 "en": "French"
+             }
+         }
+         ,
+
+                  {
+                       "langKey": "zh",
+                       "iatLanguage": "zh-HK",
+                       "voiceName": "x2_FrRgM_Lisa",
+                       "transId": 169,
+                       "isUseMicTTS": true,
+                       "defaultName": "粤语",
+                       "keyName": "yue_name",
+                       "langLau": {
+                         "zh": "粤语",
+                         "en": "Cantonese"
+                         }
+                  }
+
+
+	]
+
+}

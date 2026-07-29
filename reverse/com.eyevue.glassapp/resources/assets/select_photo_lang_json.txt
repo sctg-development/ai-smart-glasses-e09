@@ -1,0 +1,322 @@
+{
+	"data": [
+	{
+    		"langKey": "",
+    		"iatLanguage": "",
+    		"voiceName": "x4_lingxiaoying_assis",
+    		"transId": 1,
+    		"isUseMicTTS": true,
+    		"defaultName": "占位",
+    		"keyName": "zh_name",
+    		"langLau": {
+    			"zh": "占位",
+    			"en": "Chinese"
+    		}
+    	},
+
+	{
+		"langKey": "zh",
+		"iatLanguage": "zh",
+		"voiceName": "x4_lingxiaoying_assis",
+		"transId": 1,
+		"isUseMicTTS": true,
+		"defaultName": "中文",
+		"keyName": "zh_name",
+		"langLau": {
+			"zh": "中文",
+			"en": "Chinese"
+		}
+	},
+
+	{
+		"langKey": "en",
+		"iatLanguage": "en",
+		"voiceName": "x4_enus_catherine_profnews",
+		"transId": 2,
+		"isUseMicTTS": true,
+		"defaultName": "English",
+		"keyName": "en_name",
+		"langLau": {
+			"zh": "英语",
+			"en": "English"
+		}
+	},
+	{
+		"langKey": "jp",
+		"iatLanguage": "jp",
+		"voiceName": "x2_JaJp_ZhongCun",
+		"transId": 3,
+		"isUseMicTTS": true,
+		"defaultName": "日本語",
+		"keyName": "ja_name",
+		"langLau": {
+			"zh": "日语",
+			"en": "Japanese"
+		}
+	},
+	{
+		"langKey": "kor",
+		"iatLanguage": "kor",
+		"voiceName": "x2_KoKr_Miya",
+		"transId": 4,
+		"isUseMicTTS": true,
+		"defaultName": "한국어",
+		"keyName": "ko_name",
+		"langLau": {
+			"zh": "韩语",
+			"en": "Korean"
+		}
+	},
+
+	{
+		"langKey": "fra",
+		"iatLanguage": "fra",
+		"voiceName": "x2_FrRgM_Lisa",
+		"transId": 5,
+		"isUseMicTTS": true,
+		"defaultName": "Français",
+		"keyName": "fr_name",
+		"langLau": {
+			"zh": "法语",
+			"en": "French"
+		}
+	},
+	{
+		"langKey": "spa",
+		"iatLanguage": "spa",
+		"voiceName": "x2_spes_aurora",
+		"transId": 6,
+		"isUseMicTTS": true,
+		"defaultName": "Español",
+		"keyName": "es_name",
+		"langLau": {
+			"zh": "西班牙语",
+			"en": "Spanish"
+		}
+	},
+	{
+		"langKey": "de",
+		"iatLanguage": "de",
+		"voiceName": "x2_DeDe_Christiane",
+		"transId": 7,
+		"isUseMicTTS": true,
+		"defaultName": "Deutsch",
+		"keyName": "de_name",
+		"langLau": {
+			"zh": "德语",
+			"en": "German"
+		}
+	},
+
+	{
+		"langKey": "ru",
+		"iatLanguage": "ru",
+		"voiceName": "x2_RuRu_Keshu",
+		"transId": 9,
+		"isUseMicTTS": true,
+		"defaultName": "Русский",
+		"keyName": "ru_name",
+		"langLau": {
+			"zh": "俄语",
+			"en": "Russian"
+		}
+	},
+
+	{
+		"langKey": "pt",
+		"iatLanguage": "pt",
+		"voiceName": "x2_ViVn_ThuHien",
+		"transId": 45,
+		"isUseMicTTS": true,
+		"defaultName": "Português",
+		"keyName": "pt_name",
+		"langLau": {
+			"zh": "葡萄牙语",
+			"en": "Portuguese"
+		}
+
+	},
+
+	{
+		"langKey": "it",
+		"iatLanguage": "it",
+		"voiceName": "x2_ViVn_ThuHien",
+		"transId": 32,
+		"isUseMicTTS": true,
+		"defaultName": "Italiano",
+		"keyName": "it_name",
+		"langLau": {
+			"zh": "意大利语",
+			"en": "Italian"
+		}
+	},
+	{
+		"langKey": "dan",
+		"iatLanguage": "dan",
+		"voiceName": "x2_ViVn_ThuHien",
+		"transId": 21,
+		"isUseMicTTS": true,
+		"defaultName": "Dansk",
+		"keyName": "da_name",
+		"langLau": {
+			"zh": "丹麦语",
+			"en": "Danish"
+		}
+
+	},
+	{
+		"langKey": "nl",
+		"iatLanguage": "nl",
+		"voiceName": "x2_ViVn_ThuHien",
+		"transId": 22,
+		"isUseMicTTS": true,
+		"defaultName": "Nederlands",
+		"keyName": "nl_name",
+		"langLau": {
+			"zh": "荷兰语",
+			"en": "Dutch"
+		}
+
+	},
+	{
+		"langKey": "may",
+		"iatLanguage": "may",
+		"voiceName": "x2_ViVn_ThuHien",
+		"transId": 38,
+		"isUseMicTTS": true,
+		"defaultName": "Bahasa Melayu",
+		"keyName": "ms_name",
+		"langLau": {
+			"zh": "马来语",
+			"en": "Malay"
+		}
+
+	},
+
+	{
+		"langKey": "swe",
+		"iatLanguage": "swe",
+		"voiceName": "x2_ViVn_ThuHien",
+		"transId": 51,
+		"isUseMicTTS": true,
+		"defaultName": "Svenska",
+		"keyName": "sv_name",
+		"langLau": {
+			"zh": "瑞典语",
+			"en": "Swedish"
+		}
+
+	},
+	{
+		"langKey": "id",
+		"iatLanguage": "id",
+		"voiceName": "x2_ViVn_ThuHien",
+		"transId": 31,
+		"isUseMicTTS": true,
+		"defaultName": "Indonesia",
+		"keyName": "id_name",
+		"langLau": {
+			"zh": "印尼语",
+			"en": "Indonesian"
+		}
+
+	},
+	{
+		"langKey": "pl",
+		"iatLanguage": "pl",
+		"voiceName": "x2_ViVn_ThuHien",
+		"transId": 44,
+		"isUseMicTTS": true,
+		"defaultName": "Polski",
+		"keyName": "pl_name",
+		"langLau": {
+			"zh": "波兰语",
+			"en": "Polish"
+		}
+
+	},
+	{
+		"langKey": "rom",
+		"iatLanguage": "rom",
+		"voiceName": "x2_ViVn_ThuHien",
+		"transId": 46,
+		"isUseMicTTS": true,
+		"defaultName": "Românește",
+		"keyName": "ro_name",
+		"langLau": {
+			"zh": "罗马尼亚语",
+			"en": "Romanian"
+		}
+
+	},
+	{
+		"langKey": "tr",
+		"iatLanguage": "tr",
+		"voiceName": "x2_ViVn_ThuHien",
+		"transId": 54,
+		"isUseMicTTS": true,
+		"defaultName": "Türkçe",
+		"keyName": "tr_name",
+		"langLau": {
+			"zh": "土耳其语",
+			"en": "Turkish"
+		}
+
+	},
+	{
+		"langKey": "el",
+		"iatLanguage": "el",
+		"voiceName": "x2_ViVn_ThuHien",
+		"transId": 26,
+		"isUseMicTTS": true,
+		"defaultName": "Ελληνικά",
+		"keyName": "el_name",
+		"langLau": {
+			"zh": "希腊语",
+			"en": "Greek"
+		}
+
+	},
+	{
+		"langKey": "hu",
+		"iatLanguage": "hu",
+		"voiceName": "x2_ViVn_ThuHien",
+		"transId": 29,
+		"isUseMicTTS": true,
+		"defaultName": "Magyar",
+		"keyName": "hu_name",
+		"langLau": {
+			"zh": "匈牙利语",
+			"en": "Hungarian"
+		}
+
+	},
+                                 {
+                                     "langKey": "zh-Hant",
+                                     "iatLanguage": "zh-Hant",
+                                     "voiceName": "x2_ViVn_ThuHien",
+                                     "transId": 11,
+                                     "isUseMicTTS": true,
+                                     "defaultName": "繁體中文",
+                                     "keyName": "zh_hant_name",
+                                     "langLau": {
+                                         "zh": "中文繁体",
+                                         "en": "Traditional Chinese"
+                                     }
+                                 },
+	{
+        		"langKey": "",
+        		"iatLanguage": "",
+        		"voiceName": "x4_lingxiaoying_assis",
+        		"transId": 1,
+        		"isUseMicTTS": true,
+        		"defaultName": "占位",
+        		"keyName": "zh_name",
+        		"langLau": {
+        			"zh": "占位",
+        			"en": "Chinese"
+        		}
+        	}
+	]
+
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cv_app_name">CalendarView</string>
+    <string name="fri">五</string>
+    <string name="mon">一</string>
+    <string name="permissionx_access_background_location">后台访问位置信息</string>
+    <string name="permissionx_manage_external_storage">所有文件访问权限</string>
+    <string name="permissionx_system_alert_window">显示在其他应用的上层</string>
+    <string name="permissionx_write_settings">修改系统设置</string>
+    <string name="sat">六</string>
+    <string name="srl_component_falsify" formatted="false">%s 虚假区域\n代表运行时拖动的高度【%.1fdp】 \n而不会显示任何东西</string>
+    <string name="srl_content_empty">SmartRefreshLayout中没有找到内容视图。您是否忘记在xml布局文件中添加？</string>
+    <string name="sun">日</string>
+    <string name="thu">四</string>
+    <string name="tue">二</string>
+    <string name="wed">三</string>
+    <string name="x_recycler_click_load_more">点击加载更多</string>
+    <string name="x_recycler_data_empty">暂时没有数据</string>
+    <string name="x_recycler_load_error">加载出错啦，请稍后重试</string>
+    <string name="x_recycler_load_more_message">正在加载更多数据，请稍后</string>
+    <string name="x_recycler_more_not">没有更多数据啦</string>
+</resources>

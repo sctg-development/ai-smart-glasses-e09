@@ -1,0 +1,113 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA1-Digest: YNEwpsKMDWSIKY5YXkPWeDIpUg0=
+
+Name: lib/arm64-v8a/libAIKIT.so
+SHA1-Digest: 9w100Yg0cFumTXXH2fWsy73+H8A=
+
+Name: lib/arm64-v8a/libQnnTFLiteDelegate.so
+SHA1-Digest: z+fxKdCoqojLVADhYexZABP1Yrs=
+
+Name: lib/arm64-v8a/libZegoExpressEngine.so
+SHA1-Digest: cA3KIlE1a2dde2ShszA9TI9fI8g=
+
+Name: lib/arm64-v8a/libandroidx.graphics.path.so
+SHA1-Digest: 18F/y0SzCm7+idQ2qhAqvlLgCKY=
+
+Name: lib/arm64-v8a/libavcodec.so
+SHA1-Digest: eLAFf8g2s/Eicg6kvaau3ymPY/I=
+
+Name: lib/arm64-v8a/libavdevice.so
+SHA1-Digest: 9eaUJEu68koQlRUrlCbrG7gVT7k=
+
+Name: lib/arm64-v8a/libavfilter.so
+SHA1-Digest: rLlZhkbnuXYXFQayG15e26trM04=
+
+Name: lib/arm64-v8a/libavformat.so
+SHA1-Digest: ljeBkQe8u4X7/7CvPR9uZIj3FTY=
+
+Name: lib/arm64-v8a/libavutil.so
+SHA1-Digest: kDEtJDmgsrL+qhbQU+ftSAdZ9hg=
+
+Name: lib/arm64-v8a/libc++_shared.so
+SHA1-Digest: ygmiIpiV4sbhWoUW/tzi9ywXrb4=
+
+Name: lib/arm64-v8a/libcrashlytics-common.so
+SHA1-Digest: xU9JA4rcDgayOrNYXO2AWOzR/Po=
+
+Name: lib/arm64-v8a/libcrashlytics-handler.so
+SHA1-Digest: Ho6Rfre9QViW110FkNmtSIWS0jQ=
+
+Name: lib/arm64-v8a/libcrashlytics-trampoline.so
+SHA1-Digest: CvGEssSchhYidW7r6diAlnnvMYk=
+
+Name: lib/arm64-v8a/libcrashlytics.so
+SHA1-Digest: ipE49GWonUJynYXiydtaxI8fjCU=
+
+Name: lib/arm64-v8a/libdatastore_shared_counter.so
+SHA1-Digest: CV4WlQQMDBlkJLNYR0xKgZjKOsk=
+
+Name: lib/arm64-v8a/libdfmlp.so
+SHA1-Digest: jxIMFqleEYXckVExuzB7QvVJyvE=
+
+Name: lib/arm64-v8a/libe14b478a3_v1025_aee.so
+SHA1-Digest: hywuYZZVSqytwAwdQPq4El00bv8=
+
+Name: lib/arm64-v8a/libe48105182_v1049_aee.so
+SHA1-Digest: YrRO9m4+KI3O3KaJ7YwLL5tPSWg=
+
+Name: lib/arm64-v8a/libee59b02d1_v10092_aee.so
+SHA1-Digest: WjQTfvku7rxW0oDqmQuREV3KhPA=
+
+Name: lib/arm64-v8a/libffmpegkit.so
+SHA1-Digest: h4339ENfTl2Vo+cSZgIL7IUA3WI=
+
+Name: lib/arm64-v8a/libffmpegkit_abidetect.so
+SHA1-Digest: kRxtjvvlt/8IlcE+EmoC/dhvzmg=
+
+Name: lib/arm64-v8a/libjl_ota_auth.so
+SHA1-Digest: l37XBArIqzyc64jrrG6vMpa/9SI=
+
+Name: lib/arm64-v8a/liblog.so
+SHA1-Digest: OJkyGixQgtY1O0vNye9jgzSTCL8=
+
+Name: lib/arm64-v8a/libmmkv.so
+SHA1-Digest: JDJPiif5LrEjhVZtsyn9CAwV2KI=
+
+Name: lib/arm64-v8a/libmp3lame.so
+SHA1-Digest: /SWnLxbKFAuCgvq8a6ydsM+usis=
+
+Name: lib/arm64-v8a/libopus.so
+SHA1-Digest: GZqAiLXh7uxpBeKGL64VRP7qJMI=
+
+Name: lib/arm64-v8a/libpl_droidsonroids_gif.so
+SHA1-Digest: 3XTE73p7YPSbchVrn2dOHQgyCWg=
+
+Name: lib/arm64-v8a/libqnn_delegate_jni.so
+SHA1-Digest: qtzsuLN0PSXmOrpHUIdKc5lBUQM=
+
+Name: lib/arm64-v8a/libswresample.so
+SHA1-Digest: ZgSOXvCC0c7oAqmbv/PZUXP2its=
+
+Name: lib/arm64-v8a/libswscale.so
+SHA1-Digest: mBSX0PPk51kKp+x4ee8XWEYG1RA=
+
+Name: lib/arm64-v8a/libtensorflowlite_gpu_jni.so
+SHA1-Digest: DoIQ6x/qEBUQLiFpEAuDsbrhUpI=
+
+Name: lib/arm64-v8a/libtensorflowlite_jni.so
+SHA1-Digest: 3Vk4CAzX6350KnSzwPCklCduakg=
+
+Name: lib/arm64-v8a/libvlc.so
+SHA1-Digest: /6AC+WYrG2fbDIhz5+Ej9yOcpz4=
+
+Name: lib/arm64-v8a/libvlcjni.so
+SHA1-Digest: 71nthKvcjCF8BDlr9qaywgFaYEo=
+
+Name: lib/arm64-v8a/libz.so
+SHA1-Digest: 73NHAtUm3f61XL2mkJYcv7dtzGE=
+
+Name: stamp-cert-sha256
+SHA1-Digest: 5vTkm69vqAbusD/fho7oWwc7j+I=
+

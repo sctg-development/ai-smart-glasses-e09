@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:EYEVUE_1.0.65-gp}/app/tools/ble_probe",
+            "name": "Debug e09_reverse (app/tools/ble_probe)",
+            "target": "e09_reverse",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug e09_reverse (app/tools/ble_probe)"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:EYEVUE_1.0.65-gp}/app/tools/ble_probe",
+            "name": "Release e09_reverse (app/tools/ble_probe)",
+            "target": "e09_reverse",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release e09_reverse (app/tools/ble_probe)"
+        }
+    ]
+}

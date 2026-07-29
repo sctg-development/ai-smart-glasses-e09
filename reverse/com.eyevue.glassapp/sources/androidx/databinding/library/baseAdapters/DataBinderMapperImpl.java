@@ -1,0 +1,71 @@
+package androidx.databinding.library.baseAdapters;
+
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import android.view.View;
+import androidx.databinding.DataBindingComponent;
+import defpackage.fgh;
+import defpackage.ue3;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
+/* JADX INFO: loaded from: classes3.dex */
+public class DataBinderMapperImpl extends ue3 {
+    public static final SparseIntArray a = new SparseIntArray(0);
+
+    public static class a {
+        public static final SparseArray<String> a;
+
+        static {
+            SparseArray<String> sparseArray = new SparseArray<>(1);
+            a = sparseArray;
+            sparseArray.put(0, "_all");
+        }
+
+        private a() {
+        }
+    }
+
+    public static class b {
+        public static final HashMap<String, Integer> a = new HashMap<>(0);
+
+        private b() {
+        }
+    }
+
+    @Override // defpackage.ue3
+    public List<ue3> collectDependencies() {
+        return new ArrayList(0);
+    }
+
+    @Override // defpackage.ue3
+    public String convertBrIdToString(int i) {
+        return a.a.get(i);
+    }
+
+    @Override // defpackage.ue3
+    public fgh getDataBinder(DataBindingComponent dataBindingComponent, View view, int i) {
+        if (a.get(i) <= 0 || view.getTag() != null) {
+            return null;
+        }
+        throw new RuntimeException("view must have a tag");
+    }
+
+    @Override // defpackage.ue3
+    public int getLayoutId(String str) {
+        Integer num;
+        if (str == null || (num = b.a.get(str)) == null) {
+            return 0;
+        }
+        return num.intValue();
+    }
+
+    @Override // defpackage.ue3
+    public fgh getDataBinder(DataBindingComponent dataBindingComponent, View[] viewArr, int i) {
+        if (viewArr == null || viewArr.length == 0 || a.get(i) <= 0 || viewArr[0].getTag() != null) {
+            return null;
+        }
+        throw new RuntimeException("view must have a tag");
+    }
+}

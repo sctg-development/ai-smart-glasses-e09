@@ -1,0 +1,16 @@
+package defpackage;
+
+/* JADX INFO: loaded from: classes6.dex */
+public final class doc {
+    private doc() {
+        throw new IllegalStateException("No instances!");
+    }
+
+    public static boolean isPowerOfTwo(int i) {
+        return (i & (i + (-1))) == 0;
+    }
+
+    public static int roundToPowerOfTwo(int i) {
+        return 1 << (32 - Integer.numberOfLeadingZeros(i - 1));
+    }
+}

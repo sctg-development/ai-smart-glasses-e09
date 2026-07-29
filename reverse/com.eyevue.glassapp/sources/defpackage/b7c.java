@@ -1,0 +1,56 @@
+package defpackage;
+
+import android.content.Context;
+import android.os.Binder;
+import android.os.Process;
+import androidx.core.app.AppOpsManagerCompat;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class b7c {
+    public static final int a = 0;
+    public static final int b = -1;
+    public static final int c = -2;
+
+    @fpd({fpd.a.LIBRARY_GROUP_PREFIX})
+    @Retention(RetentionPolicy.SOURCE)
+    public @interface a {
+    }
+
+    private b7c() {
+    }
+
+    public static int checkCallingOrSelfPermission(@kya Context context, @kya String str) {
+        return checkPermission(context, str, Binder.getCallingPid(), Binder.getCallingUid(), Binder.getCallingPid() == Process.myPid() ? context.getPackageName() : null);
+    }
+
+    public static int checkCallingPermission(@kya Context context, @kya String str, @l1b String str2) {
+        if (Binder.getCallingPid() == Process.myPid()) {
+            return -1;
+        }
+        return checkPermission(context, str, Binder.getCallingPid(), Binder.getCallingUid(), str2);
+    }
+
+    public static int checkPermission(@kya Context context, @kya String str, int i, int i2, @l1b String str2) {
+        if (context.checkPermission(str, i, i2) == -1) {
+            return -1;
+        }
+        String strPermissionToOp = AppOpsManagerCompat.permissionToOp(str);
+        if (strPermissionToOp == null) {
+            return 0;
+        }
+        if (str2 == null) {
+            String[] packagesForUid = context.getPackageManager().getPackagesForUid(i2);
+            if (packagesForUid == null || packagesForUid.length <= 0) {
+                return -1;
+            }
+            str2 = packagesForUid[0];
+        }
+        return ((Process.myUid() != i2 || !w3b.equals(context.getPackageName(), str2)) ? AppOpsManagerCompat.noteProxyOpNoThrow(context, strPermissionToOp, str2) : AppOpsManagerCompat.checkOrNoteProxyOp(context, i2, strPermissionToOp, str2)) == 0 ? 0 : -2;
+    }
+
+    public static int checkSelfPermission(@kya Context context, @kya String str) {
+        return checkPermission(context, str, Process.myPid(), Process.myUid(), context.getPackageName());
+    }
+}

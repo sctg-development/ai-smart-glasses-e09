@@ -1,0 +1,195 @@
+[
+  {
+    "id": 15,
+    "abbr": "base",
+    "locale_key": "基础包",
+    "size": "329.29 MB",
+    "download_url": "https://offline.watchfun.cn/resource/base.zip",
+    "status": 1,
+    "create_by": "admin",
+    "create_time": "2025-06-23 14:25:37",
+    "update_by": "admin",
+    "update_time": "2025-06-23 14:25:37",
+    "deleted": 0
+  },
+  {
+    "id": 2,
+    "abbr": "cn",
+    "locale_key": "中文",
+    "size": "47.19 MB",
+    "download_url": "https://offline.watchfun.cn/resource/language/cn.zip",
+    "status": 1,
+    "create_by": "admin",
+    "create_time": "2025-06-23 14:01:29",
+    "update_by": "admin",
+    "update_time": "2025-06-23 14:01:29",
+    "deleted": 0
+  },
+  {
+    "id": 4,
+    "abbr": "en",
+    "locale_key": "英语",
+    "size": "165.22 MB",
+    "download_url": "https://offline.watchfun.cn/resource/language/en.zip",
+    "status": 1,
+    "create_by": "admin",
+    "create_time": "2025-06-23 14:03:03",
+    "update_by": "admin",
+    "update_time": "2025-06-23 14:03:03",
+    "deleted": 0
+  },
+  {
+    "id": 9,
+    "abbr": "ja",
+    "locale_key": "日语",
+    "size": "160.31 MB",
+    "download_url": "https://offline.watchfun.cn/resource/language/ja.zip",
+    "status": 1,
+    "create_by": "admin",
+    "create_time": "2025-06-23 14:16:58",
+    "update_by": "admin",
+    "update_time": "2025-06-23 14:16:58",
+    "deleted": 0
+  },
+  {
+    "id": 10,
+    "abbr": "ko",
+    "locale_key": "韩语",
+    "size": "185.25 MB",
+    "download_url": "https://offline.watchfun.cn/resource/language/ko.zip",
+    "status": 1,
+    "create_by": "admin",
+    "create_time": "2025-06-23 14:17:35",
+    "update_by": "admin",
+    "update_time": "2025-06-23 14:17:35",
+    "deleted": 0
+  },
+  {
+    "id": 6,
+    "abbr": "fr",
+    "locale_key": "法语",
+    "size": "190.85 MB",
+    "download_url": "https://offline.watchfun.cn/resource/language/fr.zip",
+    "status": 1,
+    "create_by": "admin",
+    "create_time": "2025-06-23 14:04:38",
+    "update_by": "admin",
+    "update_time": "2025-06-23 14:04:38",
+    "deleted": 0
+  },
+  {
+    "id": 5,
+    "abbr": "es",
+    "locale_key": "西班牙语",
+    "size": "191.52 MB",
+    "download_url": "https://offline.watchfun.cn/resource/language/es.zip",
+    "status": 1,
+    "create_by": "admin",
+    "create_time": "2025-06-23 14:03:43",
+    "update_by": "admin",
+    "update_time": "2025-06-23 14:03:43",
+    "deleted": 0
+  },
+  {
+    "id": 12,
+    "abbr": "ru",
+    "locale_key": "俄语",
+    "size": "194.21 MB",
+    "download_url": "https://offline.watchfun.cn/resource/language/ru.zip",
+    "status": 1,
+    "create_by": "admin",
+    "create_time": "2025-06-23 14:21:14",
+    "update_by": "admin",
+    "update_time": "2025-06-23 14:21:14",
+    "deleted": 0
+  },
+
+
+  {
+    "id": 3,
+    "abbr": "de",
+    "locale_key": "德语",
+    "size": "363.08 MB",
+    "download_url": "https://offline.watchfun.cn/resource/language/de.zip",
+    "status": 1,
+    "create_by": "admin",
+    "create_time": "2025-06-23 14:02:10",
+    "update_by": "admin",
+    "update_time": "2025-06-23 14:03:57",
+    "deleted": 0
+  },
+
+  {
+    "id": 14,
+    "abbr": "vi",
+    "locale_key": "越南语",
+    "size": "217.372MB",
+    "download_url": "https://offline.watchfun.cn/resource/language/vi.zip",
+    "status": 1,
+    "create_by": "admin",
+    "create_time": "2025-06-23 14:25:37",
+    "update_by": "admin",
+    "update_time": "2025-06-23 14:25:37",
+    "deleted": 0
+  },
+  {
+    "id": 13,
+    "abbr": "th",
+    "locale_key": "泰语",
+    "size": "233.32 MB",
+    "download_url": "https://offline.watchfun.cn/resource/language/th.zip",
+    "status": 1,
+    "create_by": "admin",
+    "create_time": "2025-06-23 14:22:01",
+    "update_by": "admin",
+    "update_time": "2025-06-23 14:22:01",
+    "deleted": 0
+  },
+
+  {
+    "id": 11,
+    "abbr": "pt",
+    "locale_key": "葡萄牙语",
+    "size": "275.68 MB",
+    "download_url": "https://offline.watchfun.cn/resource/language/pt.zip",
+    "status": 1,
+    "create_by": "admin",
+    "create_time": "2025-06-23 14:18:41",
+    "update_by": "admin",
+    "update_time": "2025-06-23 14:18:41",
+    "deleted": 0
+  },
+
+  {
+    "id": 1,
+    "abbr": "ar",
+    "locale_key": "阿拉伯语",
+    "size": "191.75 MB",
+    "download_url": "https://offline.watchfun.cn/resource/language/ar.zip",
+    "status": 1,
+    "create_by": "admin",
+    "create_time": "2025-06-21 18:02:49",
+    "update_by": "admin",
+    "update_time": "2025-06-23 14:00:36",
+    "deleted": 0
+  },
+  {
+    "id": 7,
+    "abbr": "hi",
+    "locale_key": "印地语",
+    "size": "189.61 MB",
+    "download_url": "https://offline.watchfun.cn/resource/language/hi.zip",
+    "status": 1,
+    "create_by": "admin",
+    "create_time": "2025-06-23 14:05:39",
+    "update_by": "admin",
+    "update_time": "2025-06-23 14:05:39",
+    "deleted": 0
+  }
+
+
+
+
+
+
+]

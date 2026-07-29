@@ -1,0 +1,482 @@
+package defpackage;
+
+import java.lang.reflect.Method;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+import java.util.AbstractList;
+import java.util.AbstractMap;
+import java.util.AbstractSet;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.RandomAccess;
+import java.util.Set;
+import org.apache.commons.compress.utils.CharsetNames;
+
+/* JADX INFO: loaded from: classes5.dex */
+public final class cx7 {
+    public static final Charset a = Charset.forName("US-ASCII");
+    public static final Charset b = Charset.forName("UTF-8");
+    public static final Charset c = Charset.forName(CharsetNames.ISO_8859_1);
+    public static final int d = 4096;
+    public static final byte[] e;
+    public static final ByteBuffer f;
+    public static final o42 g;
+
+    public static class a<K, V, RealValue> extends AbstractMap<K, V> {
+        public final Map<K, RealValue> a;
+        public final b<RealValue, V> b;
+
+        /* JADX INFO: Add missing generic type declarations: [T] */
+        /* JADX INFO: renamed from: cx7$a$a, reason: collision with other inner class name */
+        public class C0312a<T> implements b<Integer, T> {
+            public final /* synthetic */ e a;
+            public final /* synthetic */ d b;
+
+            public C0312a(final e val$enumMap, final d val$unrecognizedValue) {
+                this.a = val$enumMap;
+                this.b = val$unrecognizedValue;
+            }
+
+            /* JADX WARN: Incorrect types in method signature: (TT;)Ljava/lang/Integer; */
+            @Override // cx7.a.b
+            public Integer doBackward(d value) {
+                return Integer.valueOf(value.getNumber());
+            }
+
+            /* JADX WARN: Incorrect return type in method signature: (Ljava/lang/Integer;)TT; */
+            @Override // cx7.a.b
+            public d doForward(Integer value) {
+                d dVarFindValueByNumber = this.a.findValueByNumber(value.intValue());
+                return dVarFindValueByNumber == null ? this.b : dVarFindValueByNumber;
+            }
+        }
+
+        public interface b<A, B> {
+            A doBackward(B object);
+
+            B doForward(A object);
+        }
+
+        public class c implements Map.Entry<K, V> {
+            public final Map.Entry<K, RealValue> a;
+
+            public c(Map.Entry<K, RealValue> realEntry) {
+                this.a = realEntry;
+            }
+
+            @Override // java.util.Map.Entry
+            public boolean equals(Object o) {
+                if (o == this) {
+                    return true;
+                }
+                if (o instanceof Map.Entry) {
+                    return getKey().equals(((Map.Entry) o).getKey()) && getValue().equals(getValue());
+                }
+                return false;
+            }
+
+            @Override // java.util.Map.Entry
+            public K getKey() {
+                return this.a.getKey();
+            }
+
+            @Override // java.util.Map.Entry
+            public V getValue() {
+                return (V) a.this.b.doForward(this.a.getValue());
+            }
+
+            @Override // java.util.Map.Entry
+            public int hashCode() {
+                return this.a.hashCode();
+            }
+
+            @Override // java.util.Map.Entry
+            public V setValue(V v) {
+                RealValue value = this.a.setValue((RealValue) a.this.b.doBackward(v));
+                if (value == null) {
+                    return null;
+                }
+                return (V) a.this.b.doForward(value);
+            }
+        }
+
+        public class d implements Iterator<Map.Entry<K, V>> {
+            public final Iterator<Map.Entry<K, RealValue>> a;
+
+            public d(Iterator<Map.Entry<K, RealValue>> realIterator) {
+                this.a = realIterator;
+            }
+
+            @Override // java.util.Iterator
+            public boolean hasNext() {
+                return this.a.hasNext();
+            }
+
+            @Override // java.util.Iterator
+            public void remove() {
+                this.a.remove();
+            }
+
+            @Override // java.util.Iterator
+            public Map.Entry<K, V> next() {
+                return new c(this.a.next());
+            }
+        }
+
+        public class e extends AbstractSet<Map.Entry<K, V>> {
+            public final Set<Map.Entry<K, RealValue>> a;
+
+            public e(Set<Map.Entry<K, RealValue>> realSet) {
+                this.a = realSet;
+            }
+
+            @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+            public Iterator<Map.Entry<K, V>> iterator() {
+                return new d(this.a.iterator());
+            }
+
+            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            public int size() {
+                return this.a.size();
+            }
+        }
+
+        public a(Map<K, RealValue> realMap, b<RealValue, V> valueConverter) {
+            this.a = realMap;
+            this.b = valueConverter;
+        }
+
+        public static <T extends d> b<Integer, T> newEnumConverter(final e<T> enumMap, final T unrecognizedValue) {
+            return new C0312a(enumMap, unrecognizedValue);
+        }
+
+        @Override // java.util.AbstractMap, java.util.Map
+        public Set<Map.Entry<K, V>> entrySet() {
+            return new e(this.a.entrySet());
+        }
+
+        @Override // java.util.AbstractMap, java.util.Map
+        public V get(Object key) {
+            RealValue realvalue = this.a.get(key);
+            if (realvalue == null) {
+                return null;
+            }
+            return this.b.doForward(realvalue);
+        }
+
+        /* JADX WARN: Type inference incomplete: some casts might be missing */
+        @Override // java.util.AbstractMap, java.util.Map
+        public V put(K k, V v) {
+            RealValue realvaluePut = this.a.put(k, this.b.doBackward(v));
+            if (realvaluePut == null) {
+                return null;
+            }
+            return this.b.doForward(realvaluePut);
+        }
+    }
+
+    public interface b extends k<Boolean> {
+        void addBoolean(boolean element);
+
+        boolean getBoolean(int index);
+
+        @Override // cx7.k, cx7.c
+        /* JADX INFO: renamed from: mutableCopyWithCapacity, reason: merged with bridge method [inline-methods] */
+        k<Boolean> mutableCopyWithCapacity2(int capacity);
+
+        @wn1
+        boolean setBoolean(int index, boolean element);
+    }
+
+    public interface c extends k<Double> {
+        void addDouble(double element);
+
+        double getDouble(int index);
+
+        @Override // cx7.k, cx7.c
+        /* JADX INFO: renamed from: mutableCopyWithCapacity */
+        k<Double> mutableCopyWithCapacity2(int capacity);
+
+        @wn1
+        double setDouble(int index, double element);
+    }
+
+    public interface d {
+        int getNumber();
+    }
+
+    public interface e<T extends d> {
+        T findValueByNumber(int number);
+    }
+
+    public interface f {
+        boolean isInRange(int number);
+    }
+
+    public interface g extends k<Float> {
+        void addFloat(float element);
+
+        float getFloat(int index);
+
+        @Override // cx7.k, cx7.c
+        /* JADX INFO: renamed from: mutableCopyWithCapacity */
+        k<Float> mutableCopyWithCapacity2(int capacity);
+
+        @wn1
+        float setFloat(int index, float element);
+    }
+
+    public interface h extends k<Integer> {
+        void addInt(int element);
+
+        int getInt(int index);
+
+        @Override // cx7.k, cx7.c
+        /* JADX INFO: renamed from: mutableCopyWithCapacity */
+        k<Integer> mutableCopyWithCapacity2(int capacity);
+
+        @wn1
+        int setInt(int index, int element);
+    }
+
+    public static class i<F, T> extends AbstractList<T> {
+        public final List<F> a;
+        public final a<F, T> b;
+
+        public interface a<F, T> {
+            T convert(F from);
+        }
+
+        public i(List<F> fromList, a<F, T> converter) {
+            this.a = fromList;
+            this.b = converter;
+        }
+
+        @Override // java.util.AbstractList, java.util.List
+        public T get(int i) {
+            return (T) this.b.convert(this.a.get(i));
+        }
+
+        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        public int size() {
+            return this.a.size();
+        }
+    }
+
+    public interface j extends k<Long> {
+        void addLong(long element);
+
+        long getLong(int index);
+
+        @Override // cx7.k, cx7.c
+        /* JADX INFO: renamed from: mutableCopyWithCapacity */
+        k<Long> mutableCopyWithCapacity2(int capacity);
+
+        @wn1
+        long setLong(int index, long element);
+    }
+
+    public interface k<E> extends List<E>, RandomAccess {
+        boolean isModifiable();
+
+        void makeImmutable();
+
+        /* JADX INFO: renamed from: mutableCopyWithCapacity */
+        k<E> mutableCopyWithCapacity2(int capacity);
+    }
+
+    static {
+        byte[] bArr = new byte[0];
+        e = bArr;
+        f = ByteBuffer.wrap(bArr);
+        g = o42.newInstance(bArr);
+    }
+
+    private cx7() {
+    }
+
+    public static <T> T a(T obj) {
+        obj.getClass();
+        return obj;
+    }
+
+    public static <T> T b(T obj, String message) {
+        if (obj != null) {
+            return obj;
+        }
+        throw new NullPointerException(message);
+    }
+
+    public static byte[] byteArrayDefaultValue(String bytes) {
+        return bytes.getBytes(c);
+    }
+
+    public static ByteBuffer byteBufferDefaultValue(String bytes) {
+        return ByteBuffer.wrap(byteArrayDefaultValue(bytes));
+    }
+
+    public static ui1 bytesDefaultValue(String bytes) {
+        return ui1.copyFrom(bytes.getBytes(c));
+    }
+
+    public static int c(byte[] bytes, int offset, int length) {
+        int iE = e(length, bytes, offset, length);
+        if (iE == 0) {
+            return 1;
+        }
+        return iE;
+    }
+
+    public static ByteBuffer copyByteBuffer(ByteBuffer source) {
+        ByteBuffer byteBufferDuplicate = source.duplicate();
+        byteBufferDuplicate.clear();
+        ByteBuffer byteBufferAllocate = ByteBuffer.allocate(byteBufferDuplicate.capacity());
+        byteBufferAllocate.put(byteBufferDuplicate);
+        byteBufferAllocate.clear();
+        return byteBufferAllocate;
+    }
+
+    public static Object d(Object destination, Object source) {
+        return ((mca) destination).toBuilder().mergeFrom((mca) source).buildPartial();
+    }
+
+    public static int e(int h2, byte[] bytes, int offset, int length) {
+        for (int i2 = offset; i2 < offset + length; i2++) {
+            h2 = (h2 * 31) + bytes[i2];
+        }
+        return h2;
+    }
+
+    public static boolean equals(List<byte[]> a2, List<byte[]> b2) {
+        if (a2.size() != b2.size()) {
+            return false;
+        }
+        for (int i2 = 0; i2 < a2.size(); i2++) {
+            if (!Arrays.equals(a2.get(i2), b2.get(i2))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static boolean equalsByteBuffer(ByteBuffer a2, ByteBuffer b2) {
+        if (a2.capacity() != b2.capacity()) {
+            return false;
+        }
+        ByteBuffer byteBufferDuplicate = a2.duplicate();
+        v58.a(byteBufferDuplicate);
+        ByteBuffer byteBufferDuplicate2 = b2.duplicate();
+        v58.a(byteBufferDuplicate2);
+        return byteBufferDuplicate.equals(byteBufferDuplicate2);
+    }
+
+    public static <T extends mca> T getDefaultInstance(Class<T> clazz) {
+        try {
+            Method method = clazz.getMethod("getDefaultInstance", null);
+            return (T) method.invoke(method, null);
+        } catch (Exception e2) {
+            throw new RuntimeException("Failed to get default instance for " + clazz, e2);
+        }
+    }
+
+    public static int hashBoolean(boolean b2) {
+        return b2 ? 1231 : 1237;
+    }
+
+    public static int hashCode(List<byte[]> list) {
+        Iterator<byte[]> it = list.iterator();
+        int iHashCode = 1;
+        while (it.hasNext()) {
+            iHashCode = (iHashCode * 31) + hashCode(it.next());
+        }
+        return iHashCode;
+    }
+
+    public static int hashCodeByteBuffer(List<ByteBuffer> list) {
+        Iterator<ByteBuffer> it = list.iterator();
+        int iHashCodeByteBuffer = 1;
+        while (it.hasNext()) {
+            iHashCodeByteBuffer = (iHashCodeByteBuffer * 31) + hashCodeByteBuffer(it.next());
+        }
+        return iHashCodeByteBuffer;
+    }
+
+    public static int hashEnum(d e2) {
+        return e2.getNumber();
+    }
+
+    public static int hashEnumList(List<? extends d> list) {
+        Iterator<? extends d> it = list.iterator();
+        int iHashEnum = 1;
+        while (it.hasNext()) {
+            iHashEnum = (iHashEnum * 31) + hashEnum(it.next());
+        }
+        return iHashEnum;
+    }
+
+    public static int hashLong(long n) {
+        return (int) (n ^ (n >>> 32));
+    }
+
+    public static boolean isValidUtf8(ui1 byteString) {
+        return byteString.isValidUtf8();
+    }
+
+    public static String stringDefaultValue(String bytes) {
+        return new String(bytes.getBytes(c), b);
+    }
+
+    public static byte[] toByteArray(String value) {
+        return value.getBytes(b);
+    }
+
+    public static String toStringUtf8(byte[] bytes) {
+        return new String(bytes, b);
+    }
+
+    public static boolean isValidUtf8(byte[] byteArray) {
+        return y7h.m(byteArray);
+    }
+
+    public static int hashCode(byte[] bytes) {
+        return c(bytes, 0, bytes.length);
+    }
+
+    public static int hashCodeByteBuffer(ByteBuffer bytes) {
+        if (bytes.hasArray()) {
+            int iE = e(bytes.capacity(), bytes.array(), bytes.arrayOffset(), bytes.capacity());
+            if (iE == 0) {
+                return 1;
+            }
+            return iE;
+        }
+        int iCapacity = bytes.capacity() <= 4096 ? bytes.capacity() : 4096;
+        byte[] bArr = new byte[iCapacity];
+        ByteBuffer byteBufferDuplicate = bytes.duplicate();
+        v58.a(byteBufferDuplicate);
+        int iCapacity2 = bytes.capacity();
+        while (byteBufferDuplicate.remaining() > 0) {
+            int iRemaining = byteBufferDuplicate.remaining() <= iCapacity ? byteBufferDuplicate.remaining() : iCapacity;
+            byteBufferDuplicate.get(bArr, 0, iRemaining);
+            iCapacity2 = e(iCapacity2, bArr, 0, iRemaining);
+        }
+        if (iCapacity2 == 0) {
+            return 1;
+        }
+        return iCapacity2;
+    }
+
+    public static boolean equalsByteBuffer(List<ByteBuffer> a2, List<ByteBuffer> b2) {
+        if (a2.size() != b2.size()) {
+            return false;
+        }
+        for (int i2 = 0; i2 < a2.size(); i2++) {
+            if (!equalsByteBuffer(a2.get(i2), b2.get(i2))) {
+                return false;
+            }
+        }
+        return true;
+    }
+}

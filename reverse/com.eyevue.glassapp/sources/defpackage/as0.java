@@ -1,0 +1,36 @@
+package defpackage;
+
+import android.widget.LinearLayout;
+
+/* JADX INFO: loaded from: classes4.dex */
+public final /* synthetic */ class as0 extends tpa {
+    public as0(nr0 nr0Var) {
+        super(nr0Var);
+    }
+
+    @Override // defpackage.qc8
+    @k1b
+    public Object get() {
+        return nr0.access$getMHeaderLayout$p((nr0) this.receiver);
+    }
+
+    @Override // defpackage.hm1, defpackage.vb8
+    public String getName() {
+        return "mHeaderLayout";
+    }
+
+    @Override // defpackage.hm1
+    public ac8 getOwner() {
+        return sdd.getOrCreateKotlinClass(nr0.class);
+    }
+
+    @Override // defpackage.hm1
+    public String getSignature() {
+        return "getMHeaderLayout()Landroid/widget/LinearLayout;";
+    }
+
+    @Override // defpackage.kc8
+    public void set(@k1b Object obj) {
+        ((nr0) this.receiver).k = (LinearLayout) obj;
+    }
+}

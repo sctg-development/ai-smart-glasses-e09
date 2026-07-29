@@ -1,0 +1,299 @@
+package defpackage;
+
+import java.util.Objects;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicReference;
+
+/* JADX INFO: loaded from: classes6.dex */
+public final class l16<T, R> extends m1<T, R> {
+    public final im6<? super T, ? extends n2f<? extends R>> c;
+    public final boolean d;
+    public final int e;
+
+    public static final class a<T, R> extends AtomicInteger implements u76<T>, vof {
+        private static final long serialVersionUID = 8600231336733376951L;
+        public final im6<? super T, ? extends n2f<? extends R>> C;
+        public vof H;
+        public volatile boolean L;
+        public final oof<? super R> a;
+        public final boolean b;
+        public final int c;
+        public final AtomicLong d = new AtomicLong();
+        public final wm2 e = new wm2();
+        public final mb0 m = new mb0();
+        public final AtomicInteger f = new AtomicInteger(1);
+        public final AtomicReference<tcf<R>> F = new AtomicReference<>();
+
+        /* JADX INFO: renamed from: l16$a$a, reason: collision with other inner class name */
+        public final class C0496a extends AtomicReference<o84> implements l1f<R>, o84 {
+            private static final long serialVersionUID = -502562646270949838L;
+
+            public C0496a() {
+            }
+
+            @Override // defpackage.o84
+            public void dispose() {
+                c94.dispose(this);
+            }
+
+            @Override // defpackage.o84
+            public boolean isDisposed() {
+                return c94.isDisposed(get());
+            }
+
+            @Override // defpackage.l1f
+            public void onError(Throwable e) {
+                a.this.e(this, e);
+            }
+
+            @Override // defpackage.l1f
+            public void onSubscribe(o84 d) {
+                c94.setOnce(this, d);
+            }
+
+            @Override // defpackage.l1f
+            public void onSuccess(R value) {
+                a.this.f(this, value);
+            }
+        }
+
+        public a(oof<? super R> actual, im6<? super T, ? extends n2f<? extends R>> mapper, boolean delayErrors, int maxConcurrency) {
+            this.a = actual;
+            this.C = mapper;
+            this.b = delayErrors;
+            this.c = maxConcurrency;
+        }
+
+        public void a() {
+            tcf<R> tcfVar = this.F.get();
+            if (tcfVar != null) {
+                tcfVar.clear();
+            }
+        }
+
+        public void b() {
+            if (getAndIncrement() == 0) {
+                c();
+            }
+        }
+
+        public void c() {
+            oof<? super R> oofVar = this.a;
+            AtomicInteger atomicInteger = this.f;
+            AtomicReference<tcf<R>> atomicReference = this.F;
+            int iAddAndGet = 1;
+            do {
+                long j = this.d.get();
+                long j2 = 0;
+                while (true) {
+                    if (j2 == j) {
+                        break;
+                    }
+                    if (this.L) {
+                        a();
+                        return;
+                    }
+                    if (!this.b && this.m.get() != null) {
+                        a();
+                        this.m.tryTerminateConsumer(this.a);
+                        return;
+                    }
+                    boolean z = atomicInteger.get() == 0;
+                    tcf<R> tcfVar = atomicReference.get();
+                    a06 a06VarPoll = tcfVar != null ? tcfVar.poll() : null;
+                    boolean z2 = a06VarPoll == null;
+                    if (z && z2) {
+                        this.m.tryTerminateConsumer(oofVar);
+                        return;
+                    } else {
+                        if (z2) {
+                            break;
+                        }
+                        oofVar.onNext(a06VarPoll);
+                        j2++;
+                    }
+                }
+                if (j2 == j) {
+                    if (this.L) {
+                        a();
+                        return;
+                    }
+                    if (!this.b && this.m.get() != null) {
+                        a();
+                        this.m.tryTerminateConsumer(oofVar);
+                        return;
+                    }
+                    boolean z3 = atomicInteger.get() == 0;
+                    tcf<R> tcfVar2 = atomicReference.get();
+                    boolean z4 = tcfVar2 == null || tcfVar2.isEmpty();
+                    if (z3 && z4) {
+                        this.m.tryTerminateConsumer(oofVar);
+                        return;
+                    }
+                }
+                if (j2 != 0) {
+                    wm0.produced(this.d, j2);
+                    if (this.c != Integer.MAX_VALUE) {
+                        this.H.request(j2);
+                    }
+                }
+                iAddAndGet = addAndGet(-iAddAndGet);
+            } while (iAddAndGet != 0);
+        }
+
+        @Override // defpackage.vof
+        public void cancel() {
+            this.L = true;
+            this.H.cancel();
+            this.e.dispose();
+            this.m.tryTerminateAndReport();
+        }
+
+        public tcf<R> d() {
+            tcf<R> tcfVar = this.F.get();
+            if (tcfVar != null) {
+                return tcfVar;
+            }
+            tcf<R> tcfVar2 = new tcf<>(vw5.bufferSize());
+            return fra.a(this.F, null, tcfVar2) ? tcfVar2 : this.F.get();
+        }
+
+        public void e(a<T, R>.C0496a inner, Throwable e) {
+            this.e.delete(inner);
+            if (this.m.tryAddThrowableOrReport(e)) {
+                if (!this.b) {
+                    this.H.cancel();
+                    this.e.dispose();
+                } else if (this.c != Integer.MAX_VALUE) {
+                    this.H.request(1L);
+                }
+                this.f.decrementAndGet();
+                b();
+            }
+        }
+
+        /* JADX WARN: Code duplicated, block: B:31:0x006e  */
+        /* JADX WARN: Code duplicated, block: B:37:0x0082 A[RETURN] */
+        /* JADX WARN: Code duplicated, block: B:43:0x0073 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+        public void f(a<T, R>.C0496a inner, R value) {
+            tcf<R> tcfVarD;
+            this.e.delete(inner);
+            if (get() == 0) {
+                if (compareAndSet(0, 1)) {
+                    boolean z = this.f.decrementAndGet() == 0;
+                    if (this.d.get() != 0) {
+                        this.a.onNext(value);
+                        tcf<R> tcfVar = this.F.get();
+                        if (z && (tcfVar == null || tcfVar.isEmpty())) {
+                            this.m.tryTerminateConsumer(this.a);
+                            return;
+                        } else {
+                            wm0.produced(this.d, 1L);
+                            if (this.c != Integer.MAX_VALUE) {
+                                this.H.request(1L);
+                            }
+                        }
+                    } else {
+                        tcf<R> tcfVarD2 = d();
+                        synchronized (tcfVarD2) {
+                            tcfVarD2.offer(value);
+                        }
+                    }
+                    if (decrementAndGet() == 0) {
+                        return;
+                    }
+                } else {
+                    tcfVarD = d();
+                    synchronized (tcfVarD) {
+                        tcfVarD.offer(value);
+                    }
+                    this.f.decrementAndGet();
+                    if (getAndIncrement() != 0) {
+                        return;
+                    }
+                }
+            } else {
+                tcfVarD = d();
+                synchronized (tcfVarD) {
+                    tcfVarD.offer(value);
+                    this.f.decrementAndGet();
+                    if (getAndIncrement() != 0) {
+                        return;
+                    }
+                }
+            }
+            c();
+        }
+
+        @Override // defpackage.oof
+        public void onComplete() {
+            this.f.decrementAndGet();
+            b();
+        }
+
+        @Override // defpackage.oof
+        public void onError(Throwable t) {
+            this.f.decrementAndGet();
+            if (this.m.tryAddThrowableOrReport(t)) {
+                if (!this.b) {
+                    this.e.dispose();
+                }
+                b();
+            }
+        }
+
+        @Override // defpackage.oof
+        public void onNext(T t) {
+            try {
+                n2f<? extends R> n2fVarApply = this.C.apply(t);
+                Objects.requireNonNull(n2fVarApply, "The mapper returned a null SingleSource");
+                n2f<? extends R> n2fVar = n2fVarApply;
+                this.f.getAndIncrement();
+                C0496a c0496a = new C0496a();
+                if (this.L || !this.e.add(c0496a)) {
+                    return;
+                }
+                n2fVar.subscribe(c0496a);
+            } catch (Throwable th) {
+                fz4.throwIfFatal(th);
+                this.H.cancel();
+                onError(th);
+            }
+        }
+
+        @Override // defpackage.u76, defpackage.oof
+        public void onSubscribe(vof s) {
+            if (bpf.validate(this.H, s)) {
+                this.H = s;
+                this.a.onSubscribe(this);
+                int i = this.c;
+                if (i == Integer.MAX_VALUE) {
+                    s.request(Long.MAX_VALUE);
+                } else {
+                    s.request(i);
+                }
+            }
+        }
+
+        @Override // defpackage.vof
+        public void request(long n) {
+            if (bpf.validate(n)) {
+                wm0.add(this.d, n);
+                b();
+            }
+        }
+    }
+
+    public l16(vw5<T> source, im6<? super T, ? extends n2f<? extends R>> mapper, boolean delayError, int maxConcurrency) {
+        super(source);
+        this.c = mapper;
+        this.d = delayError;
+        this.e = maxConcurrency;
+    }
+
+    @Override // defpackage.vw5
+    public void subscribeActual(oof<? super R> s) {
+        this.b.subscribe((u76) new a(s, this.c, this.d, this.e));
+    }
+}

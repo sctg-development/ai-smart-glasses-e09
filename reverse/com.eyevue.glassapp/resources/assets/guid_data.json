@@ -1,0 +1,128 @@
+{
+  "code": 200,
+  "msg": "查询成功",
+  "data": {
+    "pageNum": 1,
+    "pageSize": 10,
+    "total": 1,
+    "page": 1,
+    "hasNextPage": false,
+    "list": [
+      {
+        "id": 1,
+        "description": "Glasses Pair",
+        "video": "connect_guide",
+        "text": "glasses_pair_text",
+        "method": "earphone_pair_method",
+        "jump": "earphone_pair_jump",
+        "image": ""
+      },
+      {
+        "id": 2,
+        "description": "Ai chat",
+        "video": "ai_chat_video",
+        "text": "ai_chat_text",
+        "method": "ai_chat_method",
+        "jump": "ai_mode_tip",
+        "image": ""
+      },
+      {
+        "id": 3,
+        "description": "Free talk",
+        "video": "free_talk_video",
+        "text": "free_talk_text",
+        "method": "free_talk_method",
+        "jump": "trans_freedom_talk_tip",
+        "image": "free_talk_image",
+        "isTransTip": true
+      },
+      {
+        "id": 4,
+        "description": "Translation machine",
+        "video": "translation_machine_video",
+        "text": "translation_machine_text",
+        "method": "translation_machine_method",
+        "jump": "trans_phone_tip",
+        "image": "ic_trans_phone_model",
+        "isTransTip": true
+      },
+      {
+        "id": 5,
+        "description": "headphone+phone",
+        "video": "headphone_phone_video",
+        "text": "headphone_phone_text",
+        "method": "headphone_phone_method",
+        "jump": "trans_ear_tip",
+        "image": "ic_trans_ear_model",
+        "isTransTip": true
+      },
+      {
+        "id": 6,
+        "description": "Glasses+phone",
+        "video": "black_glasses_phone_video",
+        "text": "glasses_phone_text",
+        "method": "glasses_phone_method",
+        "jump": "trans_ear_glasses_tip",
+        "image": "ic_trans_glasses_dialog",
+        "isTransTip": true
+      },
+      {
+        "id": 7,
+        "description": "Dual-Ear Click",
+        "video": "free_talk_video",
+        "text": "dual_ear_text",
+        "method": "dual_ear_method",
+        "jump": "trans_tow_ear_tip",
+        "image": "dual_ear_image",
+        "isTransTip": true
+      },
+      {
+        "id": 8,
+        "description": "Voice Notes",
+        "video": "voice_notes_video",
+        "text": "voice_notes_text",
+        "method": "voice_notes_method",
+        "jump": "trans_voice_notes_tip",
+        "image": "",
+        "isVoiceNoteTip": true
+      },
+      {
+        "id": 9,
+        "description": "Photo translation",
+        "video": "picture_video",
+        "text": "photo_translation_guide_text",
+        "method": "photo_translation_method",
+        "jump": "trans_photo_tip",
+        "image": ""
+      },
+      {
+        "id": 10,
+        "description": "Audio&video translation",
+        "video": "audio_video",
+        "text": "audio_video_text",
+        "method": "audio_video_method",
+        "jump": "trans_video_or_audio_tip",
+        "image": ""
+      },
+      {
+        "id": 11,
+        "description": "Simultaneous Interpretation",
+        "video": "simultaneous_video",
+        "text": "simultaneous_interpretation_text",
+        "method": "simultaneous_interpretation_method",
+        "jump": "string_realtime_trans_tip",
+        "image": ""
+      },
+      {
+        "id": 12,
+        "description": "text translation",
+        "video": "text_translation_video",
+        "text": "text_translation_text",
+        "method": "text_translation_method",
+        "jump": "trans_text_tip",
+        "image": "",
+        "isTransTip": true
+      }
+    ]
+  }
+}

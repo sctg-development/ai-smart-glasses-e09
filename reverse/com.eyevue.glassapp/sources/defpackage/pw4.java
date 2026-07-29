@@ -1,0 +1,49 @@
+package defpackage;
+
+/* JADX INFO: loaded from: classes5.dex */
+public class pw4 {
+    public static final int A = 16393;
+    public static final int B = 16394;
+    public static final int C = 16395;
+    public static final int D = 16396;
+    public static final int E = 16397;
+    public static final int F = 16398;
+    public static final int G = 16399;
+    public static final int H = 16400;
+    public static final int I = 16401;
+    public static final int J = 16402;
+    public static final int K = 16403;
+    public static final int L = 16404;
+    public static final int M = 20478;
+    public static final int N = 20481;
+    public static final int O = 20484;
+    public static final int P = 20485;
+    public static final int Q = 20486;
+    public static final int R = 20487;
+    public static final int a = 1048575;
+    public static final int b = 0;
+    public static final int c = 4097;
+    public static final int d = 4098;
+    public static final int e = 4099;
+    public static final int f = 4100;
+    public static final int g = 4113;
+    public static final int h = 4114;
+    public static final int i = 4115;
+    public static final int j = 8194;
+    public static final int k = 12290;
+    public static final int l = 12291;
+    public static final int m = 12292;
+    public static final int n = 12293;
+    public static final int o = 12295;
+    public static final int p = 12296;
+    public static final int q = 12298;
+    public static final int r = 12299;
+    public static final int s = 16385;
+    public static final int t = 16386;
+    public static final int u = 16387;
+    public static final int v = 16388;
+    public static final int w = 16389;
+    public static final int x = 16390;
+    public static final int y = 16391;
+    public static final int z = 16392;
+}

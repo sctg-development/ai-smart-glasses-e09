@@ -1,0 +1,23 @@
+# Package Whitelist for WQ Image Upscaler SDK
+# Only apps with package names listed here can use this SDK
+# Supports wildcard patterns using * (e.g., cn.watchfun.*)
+# Lines starting with # are comments
+
+# Demo app
+# cn.watchfun.android_use_cpp_demo1
+
+# Company domain wildcard
+cn.watchfun.*
+
+# Other authorized apps
+com.eyevue.glassapp
+com.genimiro.aiapp
+com.jingyun.app
+com.starglasses.app
+com.jingyun.*
+com.glassx.app
+com.chmu.app
+com.dpai.app
+com.atlasglass.app
+com.wheatpro.app
+com.owglasses.app

@@ -1,0 +1,16 @@
+package defpackage;
+
+/* JADX INFO: loaded from: classes6.dex */
+public interface sf2 {
+    boolean isDisposed();
+
+    void onComplete();
+
+    void onError(@iya Throwable t);
+
+    void setCancellable(@h1b io1 c);
+
+    void setDisposable(@h1b o84 d);
+
+    boolean tryOnError(@iya Throwable t);
+}

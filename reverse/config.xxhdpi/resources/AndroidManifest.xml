@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="65"
+    android:splitTypes="base__density"
+    package="com.eyevue.glassapp"
+    split="config.xxhdpi">
+    <application
+        android:hasCode="false"
+        android:extractNativeLibs="true">
+        <meta-data
+            android:name="com.android.vending.derived.apk.id"
+            android:value="3"/>
+    </application>
+</manifest>
