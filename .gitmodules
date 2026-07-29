@@ -10,3 +10,6 @@
 [submodule "app/tools/ble_probe"]
 	path = app/tools/ble_probe
 	url = git@github.com:sctg-development/ai-smart-glasses-e09-reverse.git
+[submodule "app/tools/firmware_downloader"]
+	path = app/tools/firmware_downloader
+	url = git@github.com:sctg-development/ai-smart-glasses-e09-firmware-downloader.git
