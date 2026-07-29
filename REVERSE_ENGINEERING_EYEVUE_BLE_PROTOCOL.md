@@ -2113,6 +2113,30 @@ Ce tableau constitue la table de référence de ce document ; toutes les autres 
 | **Total constantes déclarées** | **65** | 0x01–0x99 |
 | **Total valeurs hexadécimales distinctes** | **61** | (3 valeurs partagées par 2-3 noms chacune) |
 
+### 14.4 Audit de complétude : toutes les commandes de `SendCommandViaBle.java`
+
+📌 **Méthodologie** : `SendCommandViaBle.java` (357 lignes, lu intégralement) est la classe qui implémente **chaque** méthode d'envoi de commande côté app (`FunctionCore`) — c'est la source la plus fiable pour vérifier qu'aucun commandId réellement envoyé par l'app n'a été oublié dans le tableau du §14.1. Les 53 commandId distincts qu'elle envoie (une soixantaine de méthodes, certaines partageant un commandId avec paramètre différent, ex. `apWifiOta`/`p2pWifiOta` → tous deux `WIFI_OTA`/0x63) ont été vérifiés un par un contre le tableau §14.1.
+
+✅ **Résultat** : **tous** les commandId envoyés par `SendCommandViaBle.java` figurent dans le tableau §14.1 — aucune commande manquante.
+
+🔍 **Mais deux imprécisions relevées, corrigées ici** :
+
+**1. Au moins 8 commandes classées « RSP »/« NTF » (unidirectionnelles) dans le tableau sont en réalité envoyées par l'app elle-même :**
+
+| Hex | Nom (tableau §14.1) | Type déclaré | Réalité |
+|---|---|---|---|
+| 0x07/0x08/0x09/0x10/0x11 | GESTURE_SWIPE_FRONT/BACK, GESTURE_CLICK, GESTURE_DOUBLE/TRIPLE_CLICK | NTF | Également envoyées **app→lunettes** par `gestureFrontSwipe()`/`gestureBackSwipe()`/`gestureClick()`/`gestureDoubleClick()`/`gestureTripleClick()`, appelées depuis `EyevueDeviceGestureActivity.java` (écran de personnalisation des gestes, confirmé par les points d'appel réels) |
+| 0x43 | GESTURE_RECOVER | NTF | Également envoyée par `gestureRecover()`, même écran (bouton « réinitialiser ») |
+| 0x55 | APP_RECEIVE_DEVICE_INFO | RSP | Également envoyée en tant que **requête** par `appGetDevicdInfo()` (confirmé : 4 points d'appel réels, `EyevueDeviceAboutActivity`/`HomeFragment`/`EyevueDeviceSettingActivity`) |
+| 0x64 | CUSTOMER_PID_VID | RSP | Également envoyée en tant que requête par `getCustomer()` (7 points d'appel réels) |
+| 0x69 | APP_RECEIVE_SOUND | RSP | Également envoyée en tant que requête par `getVolume()` (confirmé : `EyevueQuickVolumeActivity`) |
+
+🔍 **Analyse** : pour `APP_RECEIVE_DEVICE_INFO`/`CUSTOMER_PID_VID`/`APP_RECEIVE_SOUND`, ceci confirme un motif déjà observé ailleurs dans ce protocole (ex. `GET_BATTERY`/0x17) — un même commandId sert à la fois de requête (payload vide/factice envoyé par l'app) et de réponse (payload réel renvoyé par les lunettes), le tableau §14.1 ne capturant que la direction de la charge utile réellement intéressante.
+
+Plus notable : les commandId de gestes (0x07-0x11, 0x43) révèlent une **fonctionnalité de personnalisation des gestes non documentée jusqu'ici** — `EyevueDeviceGestureActivity` permet à l'utilisateur d'assigner, pour chaque geste physique (balayage avant/arrière, simple/double/triple clic), quelle action déclencher (`showSettingDialog(gestureIndex, label, currentAction)` → un sélecteur d'action → `gestureXxx(actionCode)` envoie l'assignation aux lunettes). Le même commandId sert donc à la fois à **signaler qu'un geste physique vient de se produire** (notification lunettes→app, sens déjà documenté) et à **configurer quelle action ce geste doit déclencher** (commande app→lunettes, non documentée auparavant) — un troisième cas de commandId à sens variable selon le contexte, similaire dans l'esprit aux alias triples/doubles du §6.1/§9.3, mais ici sans changer de valeur : c'est le **paramètre**, pas le commandId, qui distingue les deux usages.
+
+**2. `sendVoiceData()` est une méthode complètement morte** — corps de fonction vide (`{}`), et une recherche exhaustive de ses points d'appel dans `com/eyevue/**` et `com/watchfun/**` ne retourne **aucun résultat**. Contrairement aux commandes ci-dessus qui sont réellement utilisées, celle-ci n'est ni implémentée ni appelée — un vestige d'une fonctionnalité de transmission vocale montante jamais achevée ou abandonnée, cohérent avec les autres cas de code mort déjà répertoriés au §10.12 (SDK iFlytek, sélecteur Microsoft/Ali, etc.).
+
 ## 15. 🔬 Validation Terrain (Capture sur Matériel Réel)
 
 Toutes les sections précédentes s'appuient sur la lecture du code décompilé. Cette section est différente : elle documente des observations faites en connectant réellement une paire de lunettes (« E09-5DD9 ») via l'outil de diagnostic natif [app/tools/ble_probe/main.swift](./app/tools/ble_probe/main.swift) (CoreBluetooth sur macOS 15.7.7, capture du 17/07/2026). Chaque point ci-dessous est donc une **confirmation, une précision ou une correction empirique** des hypothèses tirées du code — à ce titre, il prime sur toute affirmation contraire basée sur la seule lecture du code.
@@ -2359,6 +2383,20 @@ Ceci n'a pas encore été vérifié directement en observant les trames BLE elle
 - Le firmware n'expose donc probablement PAS les deux formats en parallèle (pas de négociation de type de contenu observée) — soit le parseur XML du décompilé sert une variante matérielle différente, soit il s'agit de code mort/legacy conservé côté app pour compatibilité descendante avec d'anciennes unités.
 
 `ble_probe` (`WifiMediaFileListParser` dans `WifiMediaManager.swift`) essaie maintenant JSON en priorité, avec repli sur le parseur XML `FileListParser`-compatible en cas d'échec du décodage JSON — pour rester compatible avec les deux variantes possibles sans supposer laquelle est présente.
+
+### 15.24 ⭐ Sur cette unité, le paramètre P2P d'`OPEN_WIFI` ouvre le même réseau que le paramètre AP — pas un vrai Wi-Fi Direct
+
+📌 **Observation de terrain** : `probeWifiP2PMode` a envoyé `OPEN_WIFI` avec le paramètre P2P (`GET_WIFI_P2P`/0x31) plutôt que AP (§9.5), sur la même unité de test que tous les autres essais WiFi de ce document (identifiée « T »/AP via son SSID `DH-TwI-593BB8`, §9.4/§9.5). Résultat :
+- Les lunettes ont répondu avec le **même SSID** `DH-TwI-593BB8` que le mode AP (pas un identifiant/nom de pair Wi-Fi Direct différent).
+- La jonction automatique (`WifiAutoJoiner`, CoreWLAN) a réussi avec le mot de passe **`"12345678"`** — le même mot de passe fixe utilisé pour l'AP, alors que l'analyse de code (§9.7) avait établi que la vraie app Android n'utilise **aucun** mot de passe en P2P (négociation WPS Push-Button à la place).
+- Une fois joint, le Mac a reçu l'adresse **`192.168.169.100`** — le même sous-réseau `/24` que le mode AP (passerelle `192.168.169.1`), **pas** `192.168.49.x` (l'adresse P2P attendue d'après `f00.d0` dans le code décompilé, §9.6/§9.7).
+- Le flux RTSP de live-preview et `app/getfilelist` répondent tous les deux sur `192.168.169.1`, avec un contenu identique à celui déjà observé en mode AP (§15.23) — et **aucune réponse** sur `192.168.49.207`.
+
+🔍 **Analyse** : ces quatre observations concordent parfaitement — sur cette unité matérielle précise, demander le mode P2P via `OPEN_WIFI` ouvre en réalité **le réseau AP standard**, identique en tout point (SSID, mot de passe, sous-réseau, services HTTP/RTSP) à ce qu'ouvre le paramètre AP. Deux explications possibles, non exclusives :
+1. **Le firmware des lunettes ignore purement et simplement le paramètre AP/P2P d'`OPEN_WIFI`** et ouvre toujours le même point d'accès WPA2 fixe, quel que soit le byte envoyé — la distinction AP/P2P n'existerait alors qu'au niveau de la configuration serveur (`iv6.r`, §9.4/§9.5) qui dit à l'app Android **quelle API de connexion utiliser** (`WifiApConnector` vs `WifiP2pConnector`, §9.7), sans que cela change quoi que ce soit côté lunettes.
+2. **Le vrai mode Wi-Fi Direct (avec négociation WPS, adressage `192.168.49.x`) n'existe que sur les unités matérielles réellement configurées comme variante P2P côté serveur** — cette unité, provisionnée comme variante « T »/AP, n'implémenterait tout simplement pas cette capacité, et répondrait par défaut avec son seul mode réel (AP) même si on le lui demande explicitement en P2P.
+
+Il est impossible de trancher entre ces deux hypothèses sans accès à une unité provisionnée en variante P2P — mais dans les deux cas, la conclusion pratique est la même : **pour cette unité, `WifiAutoJoiner` peut ignorer la distinction AP/P2P et toujours cibler `192.168.169.1` avec le mot de passe `12345678`**, y compris quand le paramètre P2P est utilisé. `probeWifiP2PMode` a été mis à jour pour essayer les deux adresses IP possibles (`192.168.49.207` puis `192.168.169.1`) plutôt que de supposer laquelle s'applique.
 
 ---
 
