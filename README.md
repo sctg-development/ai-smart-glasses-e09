@@ -1,4 +1,4 @@
-# 👁️ EYEVUE Smart Glasses Research & Reverse Engineering
+# 👁️ EYEVUE AI Smart Glasses Research & Reverse Engineering
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)[![GitHub Issues](https://img.shields.io/badge/github-issues-brightgreen.svg)](https://github.com/sctg-development/ai-smart-glasses-e09/issues)[![GitHub Stars](https://img.shields.io/github/stars/sctg-development/ai-smart-glasses-e09.svg?style=social)](https://github.com/sctg-development/ai-smart-glasses-e09)
 
