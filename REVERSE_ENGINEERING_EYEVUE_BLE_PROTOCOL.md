@@ -1286,6 +1286,51 @@ Il existe par ailleurs une pile de mise à jour entièrement différente pour le
 
 ⚠️ **Constat de sécurité** : le mot de passe WiFi fixe (`"12345678"`), identique pour toutes les unités et codé en dur côté application plutôt que négocié dynamiquement avec les lunettes, signifie que quiconque connaît le SSID (diffusé en clair) peut rejoindre ce réseau et, potentiellement, accéder aux mêmes endpoints HTTP (`app/getfilelist`, téléchargement de fichiers) sans passer par l'application ni par une association BLE préalable — à vérifier en conditions réelles avant toute conclusion définitive sur la surface d'exposition.
 
+### 9.6 Live Preview — un quatrième mécanisme : streaming vidéo temps réel en RTSP, pas en RTMP
+
+📌 **Affirmation** : les lunettes exposent une fonction de prévisualisation vidéo **en direct** (caméra des lunettes → écran du téléphone, en quasi temps réel), entièrement distincte des trois mécanismes déjà documentés (aperçu photo BLE §9.1-9.3, OTA §9.4, import média WiFi §9.5) — bien qu'elle en réutilise l'infrastructure WiFi P2P/AP. Le transport vidéo est du **RTSP** lu par **libVLC**, pas du RTMP : la chaîne `rtmp://` repérée dans l'arborescence décompilée n'appartient qu'à la documentation interne du SDK tiers ZEGOCLOUD (voir ci-dessous), jamais au code propre d'Eyevue.
+
+📄 **Source** : [EyevueLiveActivity.java](./reverse/com.eyevue.glassapp/sources/com/eyevue/glassapp/view/live/EyevueLiveActivity.java) (variante P2P, 406 lignes, lue intégralement), [EyevueTLiveActivity.java](./reverse/com.eyevue.glassapp/sources/com/eyevue/glassapp/view/live/EyevueTLiveActivity.java) (variante AP/« T », 397 lignes, lue intégralement), [Command.java:10,44,111-112](./reverse/com.eyevue.glassapp/sources/com/eyevue/glassapp/bluetooth/protocol/Command.java), [SendCommandViaBle.java:323-325](./reverse/com.eyevue.glassapp/sources/com/eyevue/glassapp/bluetooth/manager/SendCommandViaBle.java), [HomeFragment.java:303,607](./reverse/com.eyevue.glassapp/sources/com/eyevue/glassapp/view/home/HomeFragment.java)
+
+💻 **Extrait de Code** (verbatim) :
+```java
+// Command.java
+public static final int GET_SUPPORT_LIVE = 102;  // 0x66 — requête de capacité
+public static final int APP_LIVE = 103;           // 0x67 — déclenche le live (malgré le préfixe APP_, envoyée PAR l'app)
+public static int LIVE_TYPE_AP = 48;              // 0x30
+public static int LIVE_TYPE_P2P = 49;             // 0x31
+
+// SendCommandViaBle.java:323-325
+public void startLive(int liveType) {
+    configSendCommand(103, liveType);
+}
+
+// EyevueLiveActivity.java:243 (variante P2P)
+Media media = new Media(this.e, Uri.parse("rtsp://192.168.49.207/xxx.mov"));
+
+// EyevueTLiveActivity.java:36 (variante AP/« T »)
+public static final String H = "rtsp://192.168.169.1/h264";
+```
+
+🔍 **Analyse du flux complet** :
+1. Au démarrage de l'écran « Live Preview » (bouton dédié dans `HomeFragment`, visible seulement si une requête de capacité préalable `GET_SUPPORT_LIVE` (0x66) répond `supportLive=true` via le callback `onSupport()`), l'app choisit la variante matérielle P2P ou AP selon le même indicateur `iv6.r` que pour l'OTA/l'import média (§9.4/§9.5) et lance `EyevueLiveActivity` ou `EyevueTLiveActivity` en conséquence (`HomeFragment.java:303`).
+2. La même mécanique WiFi que le §9.5 est réutilisée telle quelle : `startLive(LIVE_TYPE_AP=48 ou LIVE_TYPE_P2P=49)` envoie le commandId **103** (`APP_LIVE`) pour demander aux lunettes d'ouvrir leur réseau ; le SSID revient par `APP_RECEIVE_WIFI_INFO` (commandId 37, `ModBleResponse.OnWifiDataListener`), le mot de passe restant le même codé en dur `"12345678"` ; le téléphone rejoint ensuite ce réseau via `WifiApConnector`/`WifiP2pConnector`.
+3. **Une fois le WiFi rejoint, plus aucune trame BLE n'intervient** : l'app instancie directement `LibVLC`/`MediaPlayer` (bibliothèque `org.videolan.libvlc`, bundlée dans l'APK) et ouvre un flux **RTSP** — `rtsp://192.168.49.207/xxx.mov` en mode P2P, `rtsp://192.168.169.1/h264` en mode AP — avec des options de lecture orientées faible latence (`:network-caching=1000`, `:live-caching=100`, `:drop-late-frames=true`, `:skip-frames=true`, `:rtsp-tcp`). Les lunettes font donc tourner leur propre **petit serveur RTSP** sur leur IP WiFi, sur les deux modes de connexion.
+4. À la fermeture de l'écran, l'app renvoie `fileDownloadFinish(WIFI_FILE_DOWNLOAD_FINISH, WIFI_FILE_DOWNLOAD_NOT_CLEAR)` (même commande de nettoyage/fin de session que pour l'import média WiFi, §9.5) pour signaler aux lunettes la fin de la session WiFi.
+
+🔍 **Anomalie de nommage** : comme `DEVICE_PHOTO_RECOGNITION` (§10.2), `APP_LIVE` (commandId 103) porte un nom suggérant une notification **lunettes→app** (convention `APP_` déjà observée ailleurs pour des commandes reçues), alors qu'elle est ici bien envoyée **app→lunettes** par `configSendCommand` — un nouvel exemple de cette convention de nommage incohérente dans le firmware/protocole d'origine.
+
+⚠️ **Non testé sur matériel réel** — cette section est une analyse de code source uniquement (cohérente avec la limitation déjà signalée au §13). Contrairement à l'aperçu photo (§15.8-15.9) ou au flux vocal (§15.13/§15.17), aucune capture réelle du flux RTSP n'a encore été tentée. Une piste de test naturelle pour `ble_probe` : envoyer `APP_LIVE`/103 avec `LIVE_TYPE_P2P` après une négociation WiFi P2P (réutilisant le code déjà écrit pour `OPEN_WIFI`/57), puis tenter d'ouvrir `rtsp://192.168.49.207/xxx.mov` avec un client RTSP (`ffplay`/`ffprobe` suffiraient sur macOS) pour confirmer que les lunettes exposent bien un flux vidéo lisible.
+
+---
+
+### Pour mémoire : deux autres pistes « streaming » explorées et écartées
+
+Deux autres indices repérés dans l'arborescence décompilée pointent vers du streaming, mais **aucun des deux ne concerne la caméra des lunettes** :
+
+- **`rtmp://` dans `im/zego/zegoexpress/entity/ZegoMixerOutput.java` et `ZegoAutoMixerTask.java`** : ce sont de simples commentaires Javadoc du SDK tiers **ZEGOCLOUD Express** (`im.zego.zegoexpress`, vendorisé intégralement dans l'APK), documentant un format de sortie générique (« si format URL, seul RTMP est supporté, ex: rtmp://xxxxxxxx »). Le SDK ZEGO est bien **réellement utilisé** dans l'app — mais pour une fonctionnalité totalement différente et sans rapport avec les lunettes : les écrans d'**appel vidéo téléphone-à-téléphone** (`com/watchfun/callvideo/activity/VideoChatActivity.java`, `com/watchfun/callvideo/base/BaseCallActivity.java`, `ZegoExpressEngine`/`useFrontCamera()`) — c'est la caméra **du téléphone** (avant/arrière) qui est diffusée à l'interlocuteur via l'infrastructure RTC de ZEGOCLOUD, pas celle des lunettes. Le lien avec les lunettes se limite au contrôle d'appel par BLE (`CONTROL_CALL`/0x33, `CONTROL_CALL_ANSWER`/`CONTROL_CALL_HANGUP`, déjà documenté au §10.2), qui pilote décroché/raccroché mais pas le flux vidéo lui-même.
+- **`"CMCD-Object"`/`"CMCD-Request"`/... dans `defpackage/u32.java`** : ce sont les constantes d'en-têtes **CMCD** (*Common Media Client Data*, norme CTA-5004 de reporting de métriques de lecture aux CDN), référencées depuis `androidx/media3/exoplayer/dash/DashMediaSource.java` — une fonctionnalité **standard de la bibliothèque AndroidX Media3/ExoPlayer** (bundlée pour la lecture DASH générique), sans rapport avec un flux propre à Eyevue ni avec les lunettes.
+
 ## 10. Assistant Vocal et Fonctions IA « Hi Luma »
 
 Cette section couvre à la fois le déclenchement BLE de l'assistant (déjà entrevu au §6) et l'intégralité de son architecture logicielle : décodage audio, protocole WebSocket vers le backend cloud, flux de description de photo, flux de conversation vocale, stockage local de l'historique, et identification du fournisseur d'IA réellement utilisé.
@@ -1844,7 +1889,7 @@ public class EyevueBleProtocol {
 
 ### 13.5 Limitations et Travaux Futurs
 
-📌 **Limitation 1** : plusieurs commandes n'ont pas été testées sur un appareil réel (`WIFI_OTA`, `APP_LIVE`, la famille `ACTION_SYNC_*`).
+📌 **Limitation 1** : plusieurs commandes n'ont pas été testées sur un appareil réel (`WIFI_OTA`, `APP_LIVE` — mécanisme complet analysé au §9.6 —, la famille `ACTION_SYNC_*`).
 
 📌 **Limitation 2** : le contenu exact des réponses `general_command`/`telephone` (§10.6) et l'ensemble des intentions reconnues côté serveur n'ont pas été exhaustivement catalogués.
 
