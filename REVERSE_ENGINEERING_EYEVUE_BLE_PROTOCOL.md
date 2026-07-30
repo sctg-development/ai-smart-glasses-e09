@@ -2,8 +2,10 @@
 
 **Target hardware:** Eyevue "Smart Glasses E09" (and OEM/rebrand variants)
 **Reference application:** Eyevue Glass App v1.0.65-gp (Android), cross-checked against the official iOS app where noted
-**Document version:** 2.0
+**Document version:** 2.1
 **Status:** Reverse-engineered reference, empirically validated against real hardware where marked ⭐. Read the [Disclaimer](#disclaimer) before relying on this for production integration.
+
+**v2.1 change note:** §8.1/§8.3 revised — a passive-listen capture during physical gesture testing showed real, spontaneous BLE notifications (`ACTION_SYNC`, `APP_RECEIVE_SOUND`, and a genuine `TAKE_PHOTO` execution + `APP_RECEIVE_THUMBNAIL_COUNT` push) correlated with gesture actions, with no classic-Bluetooth connection active. The v2.0 claim that gesture-triggered actions are entirely invisible to the custom BLE service and only observable via classic-Bluetooth AVRCP/HFP was too broad — corrected below, with the narrower claim (the gesture-*configuration* commandIds `0x07`–`0x11` themselves never notify) still standing.
 
 ---
 
@@ -66,7 +68,7 @@ flowchart TD
 **Key architectural facts every implementer should internalize before writing code:**
 
 - **The custom BLE GATT service never carries full-resolution media.** The photo transfer visible on the BLE photo-notify characteristic is a low-resolution preview (observed: 320×180) intended for a quick look, not for saving. Full-resolution photos/videos, and any voice memo recorded to local storage, are only retrievable over the WiFi channel (§10).
-- **Gesture-to-action wiring does not go through the custom BLE protocol at runtime.** The BLE gesture commands only *configure* which action a physical gesture triggers; the actual triggering happens over classic Bluetooth AVRCP/HFP once configured, entirely bypassing BLE (§8).
+- **The BLE gesture commands (`0x07`–`0x11`) only configure which action a physical gesture triggers — they never notify live.** But this does **not** mean gesture-triggered actions are invisible to BLE altogether: performing a gesture has been confirmed, via passive listening with no classic-Bluetooth connection active, to produce real spontaneous notifications on *other* commandIds — `ACTION_SYNC` (`0x45`) flag pulses, an `APP_RECEIVE_SOUND` (`0x69`) volume-value push, and in one observed case a genuine `TAKE_PHOTO` (`0x22`) execution plus an `APP_RECEIVE_THUMBNAIL_COUNT` (`0x42`) push (§8.1.1). Classic Bluetooth AVRCP/HFP (§8.3) is still believed to be how phone-side media-app control is delivered, but it is not the *only* channel through which a gesture's effect becomes observable.
 - **The wake-word voice assistant is not self-contained on the glasses.** Wake-word *detection* is on-device (glasses firmware), but everything after that — speech recognition, understanding, generating a reply, and synthesizing speech — happens in the cloud, reached via a WebSocket relay running in the phone app. The audio reply is played back through the *phone's* speaker, not the glasses (§11).
 - **The BLE CRC is a modulo-256 byte sum, not a polynomial CRC** (§2.4), and is inconsistently checked (never validated on the receive path for file transfers, §5).
 - **Two distinct hardware/provisioning variants exist** ("AP" and "P2P" WiFi modes), selected server-side per device/customer, not detected by the client at runtime (§10.1). On the unit used for empirical validation in this document, both variants converge to identical behavior — see the callout in §10.1.
@@ -406,7 +408,39 @@ Each of the first five is **bidirectional configuration**, not a live event stre
 - **Read the current assignment**: send `APP_GET_DEVICE_STATUS` (`0x48`, §6) — the glasses push back one notification per gesture, on that gesture's own commandId, with a 1-byte payload containing the currently-assigned action code (§8.2).
 - **Write a new assignment**: send the gesture's own commandId with a 1-byte payload containing the desired action code.
 
-⭐ **Confirmed on real hardware — critical finding**: physically performing every one of the 5 gestures on the glasses' touch surface, while passively listening on the BLE command-notify characteristic with nothing armed to request a read-back, produced **zero notifications**, for any gesture. **These commandIds are configuration-only. Performing a gesture does not, by itself, generate a BLE event.** If you need to react to gesture *events* in real time, you cannot do it via this custom BLE service at all — see §8.3 for where the actual event goes.
+⭐ **Confirmed on real hardware**: physically performing gestures on the glasses' touch surface, while passively listening on the BLE command-notify characteristic with nothing armed to request a read-back, produces **zero notifications on the gesture commandIds themselves (`0x07`–`0x11`)**, for any gesture. **These commandIds are configuration-only — they never notify live, regardless of what the assigned action does.**
+
+⚠️ **Revised in v2.1 — this does not mean gesture actions are invisible to BLE.** A later passive-listen capture (§8.1.1) showed that performing gestures *does* produce real, spontaneous notifications on other, already-documented commandIds — the gesture's *configuration* channel is silent, but its *effect* is not. See §8.1.1 before concluding you need classic Bluetooth (§8.3) to observe anything at all.
+
+### 8.1.1 Gesture effects ARE observable on BLE — just not on the gesture commandIds
+
+⭐ **Confirmed on real hardware**, via `app/tools/ble_probe`'s `validateGesturePassivePhysicalListen` test (§13) — a passive-listen window with **nothing sent over BLE and no classic-Bluetooth connection established** — while performing swipe/tap gestures on the touch surface:
+
+```
+Repeating, correlated with alternating swipe-forward/swipe-backward gestures:
+  APP_RECEIVE_SOUND (0x69): 0E 00 0F → 0F 00 0F → 0E 00 0F → 0D 00 0F → ...
+    (system volume actually incrementing/decrementing by 1 each time)
+  ACTION_SYNC (0x45): byte[3]=1 (isVolumeUp)  ⇄  byte[4]=1 (isVolumeDown)
+    (alternating in lockstep with the volume value above)
+
+Later, correlated with a tap gesture:
+  ACTION_SYNC (0x45): byte[7]=1 (isPlayMusic)
+
+Immediately followed by, correlated with a further tap gesture:
+  TAKE_PHOTO (0x22): payload 0x01 — a genuine command execution acknowledgement,
+    not a read-back; nothing requested this
+  ACTION_SYNC (0x45): byte[0]=1 (isTakePhoto) together with byte[7]=1 (isPlayMusic)
+  APP_RECEIVE_THUMBNAIL_COUNT (0x42): count incremented to 3 — confirms a photo
+    was actually captured and saved to the gallery, not just acknowledged
+```
+
+**What this establishes:**
+
+- Volume-assigned gestures (swipe forward/backward, per the default action vocabulary in §8.2) drive a real internal volume counter on the glasses, and that counter's changes are pushed live over BLE via the *same* `APP_RECEIVE_SOUND`/`ACTION_SYNC` channels already documented in §6/§7.4 for unrelated purposes — the document just hadn't previously connected them to gestures as a trigger source.
+- At least one gesture triggers a full `TAKE_PHOTO` execution (real capture + gallery save), confirmed by the thumbnail count increment. **This is a new finding**: `TAKE_PHOTO` is not one of the five documented assignable gesture-action values (§8.2 lists only volume up/down, pause/play, previous/next track) — either a specific gesture (most likely triple-click, a common default for "capture" on similar hardware) has a hardcoded, non-configurable camera action outside the app-visible assignment vocabulary, or the assignable-action vocabulary in §8.2 is incomplete. **Not yet isolated to a specific gesture** — this capture window exercised multiple gestures in sequence, so which exact gesture(s) produced the `TAKE_PHOTO` and `isPlayMusic` events is not yet pinned down.
+- None of this required a classic-Bluetooth (A2DP/AVRCP/HFP) connection — `ble_probe` never establishes one. So while §8.3's classic-Bluetooth mechanism may still be real and may still be how a *paired phone's own media app* (Spotify, a phone call) gets its play/pause/next/prev/answer/hangup signal, it is evidently not the *only* way a gesture's effect surfaces — the glasses' own local state (volume, camera) changes and reports itself over the custom BLE service regardless.
+
+**Open questions for follow-up testing** (recommended before relying on this for gesture-event detection in a client): run the same passive-listen test performing **exactly one gesture at a time, with a clear pause and a log marker between each**, to pin down: (1) which of the 5 physical gestures produces the `TAKE_PHOTO` effect, (2) whether previous-track/next-track gestures (if assigned) produce *any* BLE-observable signal or only affect classic-BT AVRCP with nothing visible here, and (3) whether the alternating volume pulses in the capture above came from repeated swipe-forward/backward gestures as instructed, or from some other source coincidentally correlated in time.
 
 `GESTURE_RECOVER` (`0x43`) resets all five assignments to factory defaults; treat it as a destructive action from a UX standpoint (it discards whatever the user has customized).
 
@@ -426,7 +460,9 @@ The action code written to (or read from) a gesture assignment is one of five va
 
 If you're implementing this and wondering how "next track" — an action whose state (what's playing, in what app) lives entirely on the phone — could possibly be executed by the glasses alone: **it isn't.** The reference app maintains a **separate classic Bluetooth (BR/EDR) A2DP connection** to the glasses, distinct from the BLE GATT link this whole document otherwise describes. `DEVICE_CONNECT_A2DP` (`0x68`) is the BLE command that triggers pairing that classic connection.
 
-Once that classic A2DP link is up, **AVRCP** (media remote control) and **HFP** (hands-free telephony) activate automatically as companion profiles — this is standard OS/Bluetooth-stack behavior, not app-specific code. When the user performs a physical gesture, the glasses' firmware sends the corresponding AVRCP (media) or HFP (call) command **directly over the classic Bluetooth link** — a completely different radio-level connection from the custom BLE GATT service. This is exactly why the custom BLE service never sees a live event for a physical gesture (§8.1): the event never goes there in the first place.
+Once that classic A2DP link is up, **AVRCP** (media remote control) and **HFP** (hands-free telephony) activate automatically as companion profiles — this is standard OS/Bluetooth-stack behavior, not app-specific code. The reference app's own design assumes the user-facing media/call key-press is delivered to the *phone's* media session and telephony stack this way, over a completely different radio-level connection from the custom BLE GATT service.
+
+⚠️ **Revised in v2.1**: this is not the *only* place a gesture's effect surfaces. §8.1.1 shows that with no classic-Bluetooth link established at all, a gesture still visibly changes the glasses' own local state (volume counter, camera) and reports that change over the custom BLE service (`ACTION_SYNC`, `APP_RECEIVE_SOUND`, `TAKE_PHOTO`/`APP_RECEIVE_THUMBNAIL_COUNT`). The likely full picture: the firmware applies the gesture's effect locally (and reports it over BLE) *and*, when a classic-BT link exists, additionally emits the corresponding AVRCP/HFP signal so a connected phone's own media/call session stays in sync — two parallel effects, not one gated behind the other. A client that only needs to react to *what changed on the glasses* (volume, photo capture) may not need classic-Bluetooth at all; a client that needs to control the *phone's own* media app or call state via the physical gesture still does.
 
 **Implementation implication**: to make gesture-triggered media/call control actually work, you must (a) pair classic Bluetooth A2DP with the glasses (in addition to the BLE GATT connection) and (b) implement standard OS-level AVRCP/HFP handling (media session key events, call state), the same way you would for any Bluetooth headset with physical buttons. The custom BLE protocol's only role in this feature is letting the user *configure* which action each gesture maps to, and reading that configuration back for display in a settings UI.
 
@@ -786,7 +822,7 @@ A consolidated list of behaviors that will surprise you if you assume "clean pro
 6. **Battery has two different wire encodings** depending on whether it's a query response (`0x17`, BCD-by-nibble) or a spontaneous push (`0x53`, raw byte, different field order) — using the wrong decoder silently produces a plausible-looking but wrong number.
 7. **`VoiceAssistantBean`'s bits are inverted** — `0` means the feature is *on* (§5).
 8. **`RECORD_AUDIO` (local voice memo) has zero relationship to the BLE microphone-streaming pipeline** despite superficially similar naming (§9) — don't assume they share code paths.
-9. **Gesture commandIds never fire on a real physical gesture** (§8.1) — confirmed by direct testing. If your UI needs to react to gestures live, you need classic-Bluetooth AVRCP/HFP handling, not this custom BLE service.
+9. **Gesture *commandIds* (`0x07`–`0x11`) never fire on a real physical gesture** (§8.1) — confirmed by direct testing. But a gesture's *effect* often does surface elsewhere on the same custom BLE service — `ACTION_SYNC`, `APP_RECEIVE_SOUND`, and even a genuine `TAKE_PHOTO` execution have all been observed as spontaneous, gesture-correlated notifications with no classic-Bluetooth connection active (§8.1.1). Don't assume you need classic-Bluetooth AVRCP/HFP just to know a gesture happened — you may only need it if you specifically need to drive the *phone's own* media/call session from that gesture.
 10. **`APP_LIVE` and `DEVICE_PHOTO_RECOGNITION` are sent app→glasses despite their names implying the opposite direction** (naming convention is not reliable for inferring who sends what).
 11. **No BLE-observable end-of-speech signal exists** for either voice-streaming trigger (§11.4) — plan your own silence/timeout heuristic if you're not also building the cloud backend.
 12. **Two hardware/WiFi provisioning "modes" (AP/P2P) may collapse to identical behavior** on some units (§10.1) — don't hardcode a single IP; try both.
