@@ -74,7 +74,7 @@ flutter run -d macos
 ## Documentation
 - Protocol: [REVERSE ENGINEERING_EYEVUE_BLE_PROTOCOL.md](REVERSE_ENGINEERING_EYEVUE_BLE_PROTOCOL.md)
 - BLE tool: [ble_probe README](https://github.com/sctg-development/ai-smart-glasses-e09-reverse/blob/main/README.md)
-- Flutter app: [eyevue_app README](app/eyevue_app/README.md)
+- Flutter app: [eyevue_app README](https://github.com/sctg-development/ai-smart-glasses-e09-flutter/blob/main/README.md)
 - Android source: `/reverse/com.eyevue.glassapp/`
 
 ## Contributing
