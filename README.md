@@ -4,6 +4,7 @@
 
 > **Explore. Document. Reimplement.**  
 >Open-source reverse engineering of EYEVUE (E09) smart glasses via BLE, with testing tools and alternatives.
+<img width="800" height="800" alt="image" src="https://github.com/user-attachments/assets/fb52bb38-689b-4a22-968f-11c5573cf396" />
 
 ## About
 Smart glasses market is dominated by closed systems. We document the complete BLE protocol, provide validation tools, and build open-source alternatives for experimentation.
