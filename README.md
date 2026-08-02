@@ -20,8 +20,9 @@ Smart glasses market is dominated by closed systems. We document the complete BL
 ## Components
 | Tool | Purpose |
 |------|---------|
-| [ble_probe](app/tools/ble_probe) | macOS CLI for BLE testing, voice demo |
-| [eyevue_app](app/eyevue_app) | Flutter app for BLE connection and AI |
+| [ble_probe](https://github.com/sctg-development/ai-smart-glasses-e09-reverse) | macOS CLI for BLE testing, voice demo |
+| [eyevue_app](https://github.com/sctg-development/ai-smart-glasses-e09-flutter) | Flutter app for BLE connection and AI |
+| [firmware_downloader](https://github.com/sctg-development/ai-smart-glasses-e09-firmware-downloader) | Eyevue Smart Glasses firmware downloader |
 | [Protocol Spec](REVERSE_ENGINEERING_EYEVUE_BLE_PROTOCOL.md) | Complete protocol documentation |
 | [Android Source](reverse/com.eyevue.glassapp) | Decompiled reference implementation |
 
