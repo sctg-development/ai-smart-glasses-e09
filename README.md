@@ -3,7 +3,7 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)[![GitHub Issues](https://img.shields.io/badge/github-issues-brightgreen.svg)](https://github.com/sctg-development/ai-smart-glasses-e09/issues)[![GitHub Stars](https://img.shields.io/github/stars/sctg-development/ai-smart-glasses-e09.svg?style=social)](https://github.com/sctg-development/ai-smart-glasses-e09)
 
 > **Explore. Document. Reimplement.**  
->Open-source reverse engineering of EYEVUE (E09) smart glasses via BLE, with testing tools and alternatives.
+>Open-source reverse engineering of EYEVUE (E09 and similar platforms) smart glasses via BLE, with testing tools and alternatives.
 <img width="800" height="800" alt="image" src="https://github.com/user-attachments/assets/fb52bb38-689b-4a22-968f-11c5573cf396" />
 
 ## About
