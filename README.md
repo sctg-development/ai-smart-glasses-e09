@@ -16,12 +16,18 @@ Smart glasses market is dominated by closed systems. We document the complete BL
 - WebSocket-to-cloud AI integration
 - BLE thumbnails + Wi-Fi full-resolution photos
 - Encrypted OTA firmware (read-only testing)
+- A physical button (photo / video / audio recording) whose actions are visible over BLE
+- Two `TAKE_PHOTO` styles: `0x30` (stored photo, used by the official app's button) and `0x31` (BLE preview for AI recognition, stores nothing)
+- The firmware sometimes re-sends a 500-byte block of a BLE photo (about 1 capture in 5): a client must detect and drop it
+- The glasses' Wi-Fi access point only starts beaconing about 18–20 s after the open command; live RTSP preview runs at ~22 fps
+- Classic Bluetooth audio (A2DP) coexists with BLE photos and the BLE microphone on macOS
 </details>
 
 ## Components
 | Tool | Purpose |
 |------|---------|
-| [ble_probe](https://github.com/sctg-development/ai-smart-glasses-e09-reverse) | macOS CLI for BLE testing, voice demo |
+| [ble_probe](https://github.com/sctg-development/ai-smart-glasses-e09-reverse) | macOS CLI for BLE testing, voice demo, and the MentraOS-integration measurement probes. Releases are Developer ID signed and notarized (universal `.app` and bare executables) |
+| [MentraOS integration analysis](README-MentraOS-integration.md) | Feasibility of a MentraOS "glass adapter" for the E09, with the measurements from real glasses |
 | [eyevue_app](https://github.com/sctg-development/ai-smart-glasses-e09-flutter) | Flutter app for BLE connection and AI |
 | [firmware_downloader](https://github.com/sctg-development/ai-smart-glasses-e09-firmware-downloader) | Eyevue Smart Glasses firmware downloader |
 | [Protocol Spec](REVERSE_ENGINEERING_EYEVUE_BLE_PROTOCOL.md) | Complete protocol documentation |
@@ -37,12 +43,14 @@ Smart glasses market is dominated by closed systems. We document the complete BL
 - "Hi Luma" wake word
 - Live mic streaming over BLE
 - On-device STT (Silero VAD + ONNX)
-- AI responses (Mistero, OpenAI, any API)
+- AI backends: Cohere, Gemini, OpenRouter and Mistral, each with a list of API keys (`<PROVIDER>_API_KEYS`, comma-separated) and automatic failover between keys and providers
+- Speech-to-text, text-to-speech, chat with tool calling and vision, routed to whichever provider has keys
 - Photo capture + AI description
 </details>
 <details><summary>🧪 Research Tools</summary>
 - BLE packet capture/validation
 - Hardware behavior characterization
+- Seven "blocker" probes (identity, microphone soak, BLE and Wi-Fi photo, gestures and button, A2DP coexistence, RTSP) that write JSON reports
 - OTA firmware testing (read-only)
 - Audio recording verification
 </details>
@@ -59,12 +67,19 @@ Prerequisites: macOS 12+, Git SSH, Swift 5.7+, Flutter 3.22+, Node.js
 
 ## Usage
 <details><summary>🔧 BLE Probe Tool</summary>
+
+Download the latest release of [ble_probe](https://github.com/sctg-development/ai-smart-glasses-e09-reverse/releases) (use the universal `BleProbe.app` if you need the Wi-Fi probes, because only an app bundle can obtain Location Services), or build it:
+
+```bash
 cd app/tools/ble_probe
-swift run
-- `probe` - Scan/connect to glasses
-- `validate-audio` - Test mic streaming
-- `validate-photo` - Test photo workflow
-- `demo` - Voice assistant with Mistral AI
+swift run e09_reverse --list                    # every test with its Swift name
+swift run e09_reverse --validate                # the regular validation tests
+swift run e09_reverse --blockers                # the MentraOS-integration probes (interactive, long)
+swift run e09_reverse --test validateBattery    # a single test
+./BleProbe.app/Contents/MacOS/BleProbe --blockers   # from the downloaded .app
+```
+
+The voice demo (`validateHiLumaDemo`) needs at least one API key per capability, for example `COHERE_API_KEYS`, `GEMINI_API_KEYS` and `OPENROUTER_API_KEYS` (see the tool's README). The blocker probes create a few photos, a video and an audio file on the glasses and never delete anything.
 </details>
 <details><summary>📱 Flutter App</summary>
 flutter run -d macos
@@ -75,6 +90,7 @@ flutter run -d macos
 
 ## Documentation
 - Protocol: [REVERSE ENGINEERING_EYEVUE_BLE_PROTOCOL.md](REVERSE_ENGINEERING_EYEVUE_BLE_PROTOCOL.md)
+- MentraOS integration (feasibility, measured results, plan): [README-MentraOS-integration.md](README-MentraOS-integration.md)
 - BLE tool: [ble_probe README](https://github.com/sctg-development/ai-smart-glasses-e09-reverse/blob/main/README.md)
 - Flutter app: [eyevue_app README](https://github.com/sctg-development/ai-smart-glasses-e09-flutter/blob/main/README.md)
 - Android source: `/reverse/com.eyevue.glassapp/`
@@ -83,6 +99,8 @@ flutter run -d macos
 Contributions welcome! Open issues before PRs.
 - Add BLE command implementations
 - Port Flutter app to iOS/Android
+- Run the blocker probes on other units and firmware versions and share the JSON reports
+- Test the open questions a Mac cannot answer: iOS Wi-Fi join prompt, iOS/Android A2DP pairing, HFP
 - Improve audio pipeline
 - Add unit tests
 - Extend AI assistant capabilities
