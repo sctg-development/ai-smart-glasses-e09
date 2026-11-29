@@ -1,6 +1,6 @@
 # EYEVUE E09 × MentraOS — "Glass Adapter" Feasibility Analysis
 
-**Revision 4 — 2026-11-29** — second hardware run: all seven probes now produced valid measurements (§7.1). Revision 3 (first hardware run) and revisions 1–2 were written the same day or the day before; see [§10 Revision history](#10-revision-history) for what changed and why
+**Revision 5 — 2026-11-29** — physical button identified, plan re-centred on iOS (the only phone available for testing). Revision 4 added the second hardware run (§7.1); see [§10 Revision history](#10-revision-history) for what changed and why
 **MentraOS version analysed:** 3.5.0 (`MentraOS/package.json`)
 **Glasses protocol reference:** [`REVERSE_ENGINEERING_EYEVUE_BLE_PROTOCOL.md`](REVERSE_ENGINEERING_EYEVUE_BLE_PROTOCOL.md) v2.1
 **Question:** can the E09 be driven by MentraOS (miniapp runtime, store, cloud services) through a "glass adapter", so that value comes from software rather than from the hardware?
@@ -22,10 +22,10 @@
 | Video recording | 🟡 Local only at first | Recorded on glasses, retrievable only over Wi-Fi |
 | Live streaming | 🟡 Feasible but slow to start, with a reusable seam | E09 serves RTSP/H.264 on its AP: 22 fps sustained, first frame 1.4 s once joined (6.9 s the first time), but ≈ 18–22 s before the AP can be joined. MentraOS has no RTSP, but already has a phone-side hotspot media receiver and a phone WHIP publisher (§5.3) |
 | Display / dashboard | 🔴 Not applicable | No display command exists in the 65-command table **[spec]** |
-| Touch gestures | 🟡 Partial, with a side-effect trap | Reproducible over two runs: swipe forward, swipe backward and single tap only, with swipe directions contradicting the configured assignment. Double/triple tap, long press, nod, shake and wear are not usable. Media-assigned gestures also control the phone's media session (§5.5) |
+| Touch gestures | 🟡 Partial, with a side-effect trap | The physical button is separate (photo / video / audio recording, §5.5.1). Touch surface, reproducible over two runs: swipe forward, swipe backward and single tap only, with swipe directions contradicting the configured assignment. Double/triple tap, long press, nod, shake and wear are not usable. Media-assigned gestures also control the phone's media session (§5.5) |
 | Wake word | 🟡 Different model | "Hi Luma" is firmware-owned and starts a mic stream by itself |
 
-**Recommended path:** build a native `Eyevue` SGC *inside* the MentraOS Bluetooth SDK, following the AR99 precedent (§4, Option A), keeping the E09 protocol logic in a transport-agnostic layer so it can later be rehosted behind the official `GlassesAdapter` API when it ships (Option B). The first milestone is an Android-only "connect + battery + microphone" build, **preceded by the measurement campaign of §8.1** (the `ble_probe` tool now has seven opt-in probes for it).
+**Recommended path:** build a native `Eyevue` SGC *inside* the MentraOS Bluetooth SDK, following the AR99 precedent (§4, Option A), keeping the E09 protocol logic in a transport-agnostic layer so it can later be rehosted behind the official `GlassesAdapter` API when it ships (Option B). **Start on iOS** (Swift `SGCManager`), because an iPhone is the only phone available for testing here; Android is a second step that needs a tester with a device. The first milestone is a "connect + battery + microphone" build, **preceded by the measurement campaign of §8.1** and an iPhone spike for what a Mac cannot show (§8.2, Phase 0).
 
 ---
 
@@ -218,15 +218,34 @@ The honest result from your own testing **[spec §8.1/§8.1.1]**: gesture comman
 |---|---|
 | `ACTION_SYNC` byte[3] / byte[4] + `APP_RECEIVE_SOUND` | Swipe forward / backward assigned to volume up / down |
 | `ACTION_SYNC` byte[7] (`isPlayMusic`) | Tap assigned to play/pause |
-| `TAKE_PHOTO` ack + `ACTION_SYNC` byte[0] + thumbnail count | A tap pattern (not yet isolated to a specific gesture) |
+| `TAKE_PHOTO` ack + `ACTION_SYNC` byte[0] + thumbnail count | Most likely the **physical button's single press** (photo), not a touch gesture (§5.5.1) **[inference]** |
 
 **Proposed mapping:** assign gestures to actions that are observable, then translate the flags into MentraOS button/touch events.
 
 **Side-effect trap (added in revision 2).** Media-assigned gestures also drive the *phone's* media session over AVRCP **[spec §8.3]**. MentraOS hit exactly this on Mentra Live: a double-tap's AVRCP *Play* resumed a finished TTS clip (#3528), and Mentra fixed it with a firmware-side per-gesture override that resets on disconnect (#4802) **[tracker]**. The E09 has no such override: its gesture assignment is a **persistent** device setting **[spec; ble_probe's `validateGestureSetAndRestore` treats it as one]**. A driver that reassigns gestures to make them observable must therefore save the user's assignment, restore it on disconnect/forget, and survive a crash that skips the restore (R14).
 
-- **[unknown]** Which physical gesture triggers the hard-coded photo. Two runs (§7.1) ruled out single, double and triple tap, long press, both swipes, nod, shake and wear toggle: none produced a `TAKE_PHOTO` ack or a thumbnail-count push.
+- **The hard-coded photo trigger is the physical button, not a touch gesture** (§5.5.1, owner's information). That is why two runs of touch-gesture windows never produced a `TAKE_PHOTO` ack. Whether the button's actions are visible over BLE is **[unknown]**; the button windows of `probeBlockerGestures` test it.
 - **Head gestures and wear detection are not usable.** A 30 s control window showed that `BATTERY_PUSH` arrives on its own (2 in 30 s), which explains the single `BATTERY_PUSH` in the nod/shake windows of the first run; neither run showed anything else (`isNod` and `isShakeHand` never appeared). The wear toggle produced a burst in run 1 and nothing in run 2, so it is not reproducible.
 - Result: a small, fixed set of events, not a full touchpad. Declare only the events you can prove.
+
+### 5.5.1 The physical button (revision 5, from the owner)
+
+The right temple carries a **physical button**, separate from the touch surface tested so far. Behaviour reported by the owner (an observation, **not yet measured over BLE**):
+
+| Glasses | Press | What the glasses do on their own |
+|---|---|---|
+| off | long | power on; a voice says "Power ON" |
+| on | short | take a photo; a reflex-camera shutter sound plays |
+| on | double | start video recording (two close notes); one press stops it (the notes reversed) |
+| on | triple | start audio recording (two close notes); one press stops it (the notes reversed) |
+
+What this changes:
+- **It answers an open question.** The hard-coded photo trigger is the button's short press, not a touch gesture, which is why two runs of touch-gesture windows never saw a `TAKE_PHOTO` ack. It also most likely explains the spec's old observation of `TAKE_PHOTO` ack + `ACTION_SYNC` byte[0] + thumbnail count, which was attributed to "a tap pattern" **[inference]**.
+- **The glasses act on their own.** Photo, video and audio recording, and their sounds, happen locally whatever the phone is doing. A MentraOS driver cannot own the button; at best it can observe it (if it notifies over BLE: **[unknown]**) and fetch the result.
+- **Likely mapping.** If the short press produces a `TAKE_PHOTO` ack and a thumbnail-count push, surface it as a "hardware photo button" event and pull the BLE preview. If nothing notifies, the button is invisible to the phone and only the Wi-Fi gallery shows its results.
+- **Side effects to design around.** Double and triple presses create video and audio files on the glasses; the Wi-Fi file list will contain them next to the photos, so photo identification must filter by file type. Whether the button actions can be disabled or reassigned is **[unknown]**.
+- **Sounds.** MentraOS' `PhotoRequest` carries a `sound` flag **[code]**; whether a `TAKE_PHOTO` sent over BLE also plays the shutter sound on the E09 is **[unknown]** and easy to check by ear.
+- **Not tested on purpose:** the long press while on (probably powers the glasses off).
 
 ### 5.6 Device management
 
@@ -274,7 +293,7 @@ Pulled from the E09 spec; each one is a likely source of bugs if missed.
 | R3 | **Photo over the glasses' Wi-Fi.** Latency unknown; on Mentra Live the equivalent path has needed continuous repair and ~10 % intermittent failures were reported **[tracker, §2.4]**; the iOS join prompt is unavoidable | High (UX, reliability) | `probeBlockerPhotoBle` (R3a), `probeBlockerPhotoWifi` (R3b) on macOS; **iOS still needs a separate test on a phone**. **Rev 4: R3a measured (WARN: thumbnail, re-sent chunks), R3b measured (WARN: 53 s cold path), see §7.1** |
 | R4 | `GlassesAdapter` may never expose camera/Wi-Fi media | Medium | Ask Mentra now; keep Option A viable |
 | R5 | Fork maintenance cost (MentraOS releases quickly: 3.5.0 already) | Medium | Isolate files; carry a small patch set; track upstream |
-| R6 | Gesture effects are coarse; one gesture's photo trigger unknown; head gestures/wear unvalidated | Medium | `probeBlockerGestures`. **Rev 4: measured twice, see §7.1** |
+| R6 | Gesture effects are coarse; the photo trigger is the physical button (BLE visibility untested); head gestures/wear unvalidated | Medium | `probeBlockerGestures`. **Rev 4: measured twice, see §7.1** |
 | R7 | Firmware variants (AP vs P2P Wi-Fi, "T" hardware) differ **[spec §10.1]** | Medium | Try both IPs; treat as per-unit |
 | R8 | **Classic A2DP vs BLE coexistence.** The same failure killed audio until reboot on Mentra Live (#1233); Android SDP-cache and iOS "Pair Audio" problems are documented **[tracker]**; E09 behaviour unknown | High | `probeBlockerA2dpCoexistence` on macOS; iOS routing still needs a phone test. **Rev 4: macOS run PASS (the first, invalid FAIL was withdrawn); Android, iOS and HFP untested, see §7.1** |
 | R9 | Reverse-engineered protocol may change in a firmware update | Medium | Pin tested firmware versions; read `0x55` and warn on unknown |
@@ -313,7 +332,7 @@ One unit (`E09-5DD9`), one Mac, one operator, two runs: run 1 with the bare rele
 | Shake | nothing | one `BATTERY_PUSH` | not usable |
 | Take off / put on | nothing | `isVolumeUp` + `isPlayMusic` + `BATTERY_PUSH` + `SOUND_VOLUME_PUSH` | not reproducible |
 
-What this means for the driver: only **swipe forward, swipe backward and single tap** are reproducible events. **The swipe directions contradict the assignment in both runs:** swipe forward (configured "volume down") reports `isVolumeUp`, and swipe backward (configured "volume up") reports `isVolumeDown`. Either the operator's "forward" is the glasses' "backward", or the `VOLUME_SMALL`/`VOLUME_BIG` labels do not mean down/up; a driver must calibrate the direction instead of trusting the labels. `isPlayMusic` rode along with the swipes in run 1 but not in run 2, so it behaves like a state flag and must not be used to recognise a tap. No gesture produced a `TAKE_PHOTO` ack: the photo trigger is still unknown.
+What this means for the driver: only **swipe forward, swipe backward and single tap** are reproducible events. **The swipe directions contradict the assignment in both runs:** swipe forward (configured "volume down") reports `isVolumeUp`, and swipe backward (configured "volume up") reports `isVolumeDown`. Either the operator's "forward" is the glasses' "backward", or the `VOLUME_SMALL`/`VOLUME_BIG` labels do not mean down/up; a driver must calibrate the direction instead of trusting the labels. `isPlayMusic` rode along with the swipes in run 1 but not in run 2, so it behaves like a state flag and must not be used to recognise a tap. No touch gesture produced a `TAKE_PHOTO` ack, as expected: the photo trigger is the physical button on the right arm (§5.5.1), which these windows did not include.
 
 **What this changes in the verdict.** The microphone is solid at the 10-minute level. The speaker path is better than feared: A2DP and BLE coexisted on macOS. The camera is the weak point: a 320×180 thumbnail in ≈ 3 s over BLE (with a firmware quirk the client must repair), or a 3200×2400 image in 0.3 s after ≈ 27 s of AP start-up and join, with no way to shoot while the AP is up. Live video works (22 fps) but also waits ≈ 20 s for the AP. What remains open is everything a Mac cannot show: the iOS join prompt, background joins, Android/iOS A2DP pairing and routing, and HFP.
 
@@ -352,21 +371,21 @@ E09_SOAK_SECONDS=3600 E09_UNIT_LABEL=unit-A swift run e09_reverse --test probeBl
 
 ### 8.2 Phases
 
-**Phase 0 — Spike (≈ 1 week).** Run §8.1 on at least two units; fill every **[unknown]** marked High in this document with a number; repeat R3/R8 on an iPhone.
+**Phase 0 — Spike (≈ 1 week).** Run §8.1 on at least two units, **including the new button windows**, and fill every **[unknown]** marked High with a number. **Build a throwaway iPhone app** (the Flutter client already has an iOS runner and `flutter_blue_plus`; Wi-Fi join needs a small native `NEHotspotConfiguration` channel, or a native SwiftUI app) and measure what a Mac cannot: (1) the "Join network?" prompt and the join time to the glasses' AP, which only beacons ≈ 20 s after the open command; (2) HTTP to `192.168.169.1` bound to the Wi-Fi interface while cellular stays up; (3) classic audio: pair the glasses once in Settings, then check whether `DEVICE_CONNECT_A2DP` (`0x68`) brings the link up by itself and what `AVAudioSession` reports **[inference: untested]**; (4) A2DP playback together with the BLE mic and a BLE photo; (5) BLE in the background (mic stream, reconnection). Requires an Apple developer account for the *Hotspot Configuration* capability **[inference]**.
 *Exit:* a short table of measured values replacing the unknowns, and a go / reduced-scope / no-go call per capability.
 
-**Phase 1 — Protocol core + minimal SGC (Android) (≈ 2–3 weeks).** Protocol library with unit tests (frame codec, CRC, decoders; reuse the ⭐ captured frames from the spec as golden vectors). `Eyevue.kt` implementing scan/connect/battery/version/mic. Register `DeviceTypes.EYEVUE`, capability profile, pairing screen. Run on a physical phone with `Simulated`-style no-ops for everything else.
+**Phase 1 — Protocol core + minimal SGC (iOS first) (≈ 2–3 weeks).** Protocol library with unit tests (frame codec, CRC, decoders; reuse the ⭐ captured frames from the spec as golden vectors, plus the photo-chunk repair of §5.3). Swift `Eyevue` driver implementing scan/connect/battery/version/mic in the iOS `SGCManager`. Register the device type and capability profile, add the pairing screen, and run on a physical iPhone with `Simulated`-style no-ops for everything else.
 *Exit:* a voice miniapp (for example captions) transcribes speech from E09 audio end to end.
 
 **Phase 2 — Camera (≈ 2–3 weeks, more if R3 comes back WARN/FAIL).** BLE preview path first, then Wi-Fi full-res path with a before/after file diff and `NOT_CLEAR` only, built on the existing hotspot network layer; wire `photo_response`.
 *Exit:* a vision miniapp returns a description of a photo taken from the glasses.
 
-**Phase 3 — Audio setup and iOS (≈ 3–4 weeks, more if R8 is WARN/FAIL).** `audioSetup` states for A2DP; Swift driver reusing the same protocol logic; iOS AP join.
+**Phase 3 — Audio setup, then Android (≈ 3–4 weeks, more if the iPhone spike gives WARN/FAIL for audio).** `audioSetup` states for A2DP on iOS (user-visible "Pair Audio" step); then the Kotlin driver and Android specifics (SDP cache, aggregated A2DP/HFP state, AP join), which **cannot be tested here without a modern Android phone**.
 *Exit:* TTS from a miniapp is heard on the glasses on both OSes, with a photo transfer running at the same time.
 
 **Phase 4 — Input, polish, optional (≈ 2+ weeks).** Observable-gesture mapping with save/restore (R14); wear detection if validated; video recording; decide on streaming (R12). Re-evaluate migrating the wrapper to `GlassesAdapter` once it ships.
 
-Estimated total to a useful audio + camera product on Android: **~5–7 weeks of focused work after the spike**, and ~3–4 more for iOS parity **[inference]**. The tracker evidence argues for the upper end of those ranges for camera and speaker work.
+Estimated total to a useful audio + camera product on iOS: **~5–7 weeks of focused work after the spike**, and ~3–4 more for Android parity once a test device exists **[inference]**. The tracker evidence argues for the upper end of those ranges for camera and speaker work.
 
 ### 8.3 Files to touch in MentraOS (Option A), from the AR99 footprint **[code]**
 
@@ -388,6 +407,15 @@ The premise holds: the E09's useful surface is a microphone, a camera and A2DP a
 ---
 
 ## 10. Revision history
+
+**Revision 5 (2026-11-29)** — physical button and iOS-only testing:
+
+| # | Change | Why |
+|---|---|---|
+| C25 | New §5.5.1: the physical button on the right arm (power, photo, video, audio recording); the photo trigger question is answered | Owner's information; two runs had only tested the touch surface |
+| C26 | §5.5 table, R6 and §7.1: the "photo trigger unknown" statements corrected (it is the button, which the windows did not include) | Revision 4 treated an untested input as a negative result |
+| C27 | `probeBlockerGestures` gains button windows (single, double, triple press; skippable; long press excluded) | To learn whether the button's actions are visible over BLE |
+| C28 | §1 recommended path and §8.2 re-planned iOS-first; Phase 0 gains an iPhone spike (join prompt, interface-bound HTTP, classic audio pairing and `0x68`, A2DP + BLE, background BLE); Android work marked as needing a test device | The owner has no modern Android phone |
 
 **Revision 4 (2026-11-29)** — second hardware run, with all seven probes valid:
 
