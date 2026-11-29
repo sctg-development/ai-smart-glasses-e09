@@ -1,6 +1,6 @@
 # EYEVUE E09 × MentraOS — "Glass Adapter" Feasibility Analysis
 
-**Revision 6 — 2026-11-29** — the physical button is observable over BLE (§5.5.1); a repair that did not work on real captures is fixed but unverified; Wi-Fi photo probe reworked. Revision 5 added the button and the iOS-first plan; see [§10 Revision history](#10-revision-history) for what changed and why
+**Revision 7 — 2026-11-29** — button start/stop events resolved; the glasses' clock can be set (`TIME`, `0x59`); the photo chunk repair still failed on real captures and was rewritten. Revision 6 added the button measurements; see [§10 Revision history](#10-revision-history) for what changed and why
 **MentraOS version analysed:** 3.5.0 (`MentraOS/package.json`)
 **Glasses protocol reference:** [`REVERSE_ENGINEERING_EYEVUE_BLE_PROTOCOL.md`](REVERSE_ENGINEERING_EYEVUE_BLE_PROTOCOL.md) v2.1
 **Question:** can the E09 be driven by MentraOS (miniapp runtime, store, cloud services) through a "glass adapter", so that value comes from software rather than from the hardware?
@@ -172,7 +172,7 @@ Modelled on `mentraLive` and declared conservatively, so miniapps that need a di
 
 | Path | Resolution | Transport | Latency |
 |---|---|---|---|
-| BLE preview (`0x36` + `0xAA15`) | 320×180 ⭐ (JPEG, 11–20 KB) | BLE, **500-byte payload per chunk** after a 4-byte offset (not 496), ≈ 20–26 KB/s | **measured: 2.7–3.2 s** shutter → complete preview (≈ 2.2 s until the first chunk, then 0.5–1 s of transfer; the ack comes in < 75 ms). **The firmware sometimes re-sends one chunk and keeps advancing the offset (4 of 15 compared captures): the image then holds a duplicated 500-byte block and is corrupt unless the client drops it (§7.1)** |
+| BLE preview (`0x36` + `0xAA15`) | 320×180 ⭐ (JPEG, 11–20 KB) | BLE, **500-byte payload per chunk** after a 4-byte offset (not 496), ≈ 20–26 KB/s | **measured: 2.7–3.2 s** shutter → complete preview (≈ 2.2 s until the first chunk, then 0.5–1 s of transfer; the ack comes in < 75 ms). **The firmware sometimes re-sends one chunk and keeps advancing the offset (8 of 37 compared captures, 22 %): the image then holds a duplicated 500-byte block and is corrupt unless the client drops it (§7.1)** |
 | Wi-Fi import (`/app/getfilelist` + `GET /<name>`) | 3200×2400 ⭐ (JPEG ≈ 673 KB) | Glasses AP `192.168.169.1`, password `12345678`; SSID (`DH-TwI-593BB8`) announced over BLE **2.5 s** after the open command, but the AP only starts **beaconing ≈ 18–20 s** after it; HTTP answers 27 s after the open command | **measured:** join 18–22 s, file list 0.1 s, download 0.3–0.4 s (1.6–2.1 MB/s), previous Wi-Fi and internet back 2–3 s after leaving; **cold open → downloaded: 53 s** |
 
 **Recommended design (two-tier):**
@@ -247,10 +247,10 @@ What this changes:
   | Button | BLE events seen in the window |
   |---|---|
   | single press | `ACTION_SYNC{isTakePhoto}`, `TAKE_PHOTO` ack (`0x22`), thumbnail-count push (`0x42`); **no preview transfer on `AA15`** |
-  | double press, then one press to stop | `ACTION_SYNC{isTakeVideo}`, `RECORD_VIDEO_EVENT` (`0x23`), thumbnail-count push, each **once** |
-  | triple press, then one press to stop | `ACTION_SYNC{isTakeAudio}`, `RECORD_AUDIO_EVENT` (`0x34`), thumbnail-count push, each **once** |
+  | double press, then one press to stop | `ACTION_SYNC{isTakeVideo}`, `RECORD_VIDEO_EVENT` (`0x23`), thumbnail-count push, each **once**: the event comes at the start of the recording; the stop press produces **no event of its own**, only a thumbnail-count push about 6 s later, when the file is saved (timestamps, run 4) |
+  | triple press, then one press to stop | `ACTION_SYNC{isTakeAudio}`, `RECORD_AUDIO_EVENT` (`0x34`), thumbnail-count push, each **once**, with the same pattern: start is announced, stop only shows as the thumbnail-count push when the file is saved |
 
-  The `ACTION_SYNC` byte-0 flags are named `isTakePhoto`, `isTakeVideo` and `isTakeAudio`. **[unknown]** whether the single event of a video or audio window is the start or the stop (the operator did both): the probe now records timestamps per event, to tell them apart. A recording therefore appears to produce one start-or-stop event and one thumbnail-count push, not a clean pair.
+  The `ACTION_SYNC` byte-0 flags are named `isTakePhoto`, `isTakeVideo` and `isTakeAudio`. **Start versus stop (revision 7, one press each, timestamps recorded):** a single press gave the `TAKE_PHOTO` ack and `isTakePhoto` at t = 2.8 s and the thumbnail-count push at 5.2 s (photo saved); the double press gave `RECORD_VIDEO_EVENT` and `isTakeVideo` at 4.2 s and the thumbnail-count push at 10.0 s; the triple press gave `RECORD_AUDIO_EVENT` and `isTakeAudio` at 2.6 s and the thumbnail-count push at 13.6 s. So a driver is told when a recording **starts**, and learns that it **ended** only from the new-file push; it cannot tell a start from a stop by the event alone, so it must keep its own recording state.
 - **Mapping.** All three are usable as driver events ("photo button", "video recording", "audio recording" on the glasses). The photo press only announces that a photo exists (count push); the preview is **not** pushed, so a driver that wants it must request it, or fetch the file over Wi-Fi.
 - **Not tested on purpose:** the long press while on (probably powers the glasses off).
 
@@ -352,6 +352,21 @@ What this means for the driver: only **swipe forward, swipe backward and single 
 | R12 | PASS | Join 18.5 s; time to first frame 4.4 s, then 1.4 s twice. |
 | R6 | PASS | Only the three button windows were run; see §5.5.1. |
 
+**Run 4 (release 0.2.6).** Same unit and Mac. All probes ran except most touch-gesture windows.
+
+| Probe | Outcome | New information |
+|---|---|---|
+| R2 | PASS | Fourth soak, 15 028 packets, no stall (≈ 20 minutes in total over four runs). |
+| R3a | WARN | 0 of 5 captures with the extra 500 bytes; 14.7–14.95 KB, 2.8–2.9 s. |
+| R3b | WARN | The BLE photo taken before opening the AP worked. AP join 18.3 s (five empty directed scans), open → downloaded 49 s. Download of a **3200×2400 JPEG of 596 KB in 0.44 s** (1.3 MB/s; the first download was slower, 1.5 s). `TAKE_PHOTO` again got no ack with the AP up. `getfilelist` returned **3 files**, not an empty list. **The newest file is stamped 2 407 s before the shot: the glasses' clock is 40 minutes behind this Mac** (the 7 s beyond 2 400 are the delay between the shutter and the moment the shot time was taken, so the newest file is very probably the photo just taken **[inference]**). The previous Wi-Fi (`SwissNet`) was **not restored within 90 s** this time, whereas it came back in 2–4 s in the other four measurements. |
+| R6 | PASS | Button windows again; with timestamps, the start/stop behaviour of §5.5.1. |
+| R8 | PASS | Baseline 3/3, median 2.74 s; with the tone 3/3, median 3.00 s (+9 %); throughput 22.7 → 15.9 KB/s (−30 %); mic 49.9 packets/s; no audible glitch; audio recovered. **Two of the three photos taken during playback arrived 500 bytes over the announced size** (0 of 3 in silence in the same run); over all runs 8 of 37 compared captures (22 %) show it, and with so few samples this gives no evidence that A2DP makes it more frequent. |
+| R12 | PASS | Join 18.7 s; first frame 1.7 s, 2.8 s, 1.8 s; previous Wi-Fi back after 4 s. |
+
+**The photo repair of release 0.2.6 did not work on real data either.** The two photos of the A2DP phase were 500 bytes over, and the tool printed no repair message. Offline, the same function repairs both saved real anomalous images, so the real stream differs from the model it assumed. The likely reason, **not verified**, is that the real chunks are smaller than 500 bytes, in which case the firmware re-sent a *window* of several chunks and a search for "a chunk equal to the previous one" can never succeed. The repair now ignores chunk boundaries and offsets entirely (it removes one copy of an immediately repeated block whose length is exactly the excess, and only if the result is a terminated JPEG and the repair is unambiguous). It repairs both real images whatever chunk size is assumed (500, 496, 250, 244, 100, 20). If it still does not trigger, the tool now prints why and writes `photo_chunk_trace_<time>.txt`, which will show the real chunk size and offsets.
+
+**The glasses' clock.** The spec has a clock-sync frame (`TIME`, `0x59`: year−2000, month, day, hour, minute, second, in the phone's local time, §12.3) that the tool never sent; the official app presumably sends it on connect. The Wi-Fi probe now sends it before the BLE shot (`E09_SYNC_CLOCK=0` skips it) and reports whether the newest file is then within seconds of the shot. Unverified on hardware.
+
 **What this changes in the verdict.** The microphone is solid at the 10-minute level. The speaker path is better than feared: A2DP and BLE coexisted on macOS. The camera is the weak point: a 320×180 thumbnail in ≈ 3 s over BLE (with a firmware quirk the client must repair), or a 3200×2400 image in 0.3 s after ≈ 27 s of AP start-up and join, with no way to shoot while the AP is up. Live video works (22 fps) but also waits ≈ 20 s for the AP. What remains open is everything a Mac cannot show: the iOS join prompt, background joins, Android/iOS A2DP pairing and routing, and HFP.
 
 ---
@@ -425,6 +440,16 @@ The premise holds: the E09's useful surface is a microphone, a camera and A2DP a
 ---
 
 ## 10. Revision history
+
+**Revision 7 (2026-11-29)** — button events resolved, repair rewritten, clock sync:
+
+| # | Change | Why |
+|---|---|---|
+| C34 | §5.5.1: with timestamps, a recording's start is announced and its stop is not (only the new-file push follows); a driver must keep its own recording state | Run 4 |
+| C35 | §7.1 run 4; compared captures with the extra 500 bytes now 8 of 37 (22 %) | Run 4 |
+| C36 | The photo repair of 0.2.6 failed again on real data; rewritten without any assumption on chunk size or offsets, plus console diagnosis and a chunk trace file | The two A2DP photos were not repaired |
+| C37 | The glasses' clock is 40 minutes behind and a `TIME` (`0x59`) frame exists; the Wi-Fi probe now sets it | Photo identification by timestamp needs a usable clock |
+| C38 | The Mac failed to rejoin its Wi-Fi within 90 s once (four other measurements: 2–4 s) | Run 4 |
 
 **Revision 6 (2026-11-29)** — button measured, photo repair corrected:
 
