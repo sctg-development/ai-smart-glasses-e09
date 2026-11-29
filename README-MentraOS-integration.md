@@ -1,6 +1,6 @@
 # EYEVUE E09 × MentraOS — "Glass Adapter" Feasibility Analysis
 
-**Revision 3 — 2026-11-29** — first measurements on real glasses (§7.1). Revisions 1 and 2 were written on 2026-11-28; see [§10 Revision history](#10-revision-history) for what changed and why
+**Revision 4 — 2026-11-29** — second hardware run: all seven probes now produced valid measurements (§7.1). Revision 3 (first hardware run) and revisions 1–2 were written the same day or the day before; see [§10 Revision history](#10-revision-history) for what changed and why
 **MentraOS version analysed:** 3.5.0 (`MentraOS/package.json`)
 **Glasses protocol reference:** [`REVERSE_ENGINEERING_EYEVUE_BLE_PROTOCOL.md`](REVERSE_ENGINEERING_EYEVUE_BLE_PROTOCOL.md) v2.1
 **Question:** can the E09 be driven by MentraOS (miniapp runtime, store, cloud services) through a "glass adapter", so that value comes from software rather than from the hardware?
@@ -16,13 +16,13 @@
 | Area | Verdict | One-line reason |
 |---|---|---|
 | Connection, battery, version | ✅ Direct | Simple request/response commands, validated on hardware |
-| Microphone → MentraOS STT/miniapps | ✅ Direct (5-min soak passed: 50 pkt/s, no stall; the 1 h run is still pending) | Opus over BLE → PCM16 16 kHz, which is what `handlePcm()` consumes |
-| Speaker / TTS | 🟡 Indirect and fragile | Audio goes phone → glasses over classic A2DP, not BLE; MentraOS needed many fixes for exactly this on Mentra Live |
-| Photo | 🟡 Degraded or slow | BLE gives only 320×180; full-res (3200×2400) needs the glasses' Wi-Fi AP, the area where MentraOS has the most field problems |
+| Microphone → MentraOS STT/miniapps | ✅ Direct (two 5-min soaks passed: 50 pkt/s, no stall; the 1 h run is still pending) | Opus over BLE → PCM16 16 kHz, which is what `handlePcm()` consumes |
+| Speaker / TTS | 🟡 Indirect; coexistence OK on macOS | Audio goes phone → glasses over classic A2DP, not BLE. A2DP, BLE photos and the BLE mic ran together without a glitch and audio recovered (macOS only); the Android/iOS pairing and routing problems MentraOS had on Mentra Live are not covered |
+| Photo | 🟡 Degraded or slow | BLE: 320×180 in ≈ 2.8 s, and the firmware sometimes re-sends a chunk that the client must drop. Full-res 3200×2400 (≈ 670 KB) downloads in 0.3 s, but only after ≈ 27 s of AP start-up and join (≈ 53 s cold), and the camera cannot be triggered while the AP is up |
 | Video recording | 🟡 Local only at first | Recorded on glasses, retrievable only over Wi-Fi |
-| Live streaming | 🔴 Gap, but with a reusable seam | E09 serves RTSP/H.264 on its AP; MentraOS has no RTSP, but already has a phone-side hotspot media receiver and a phone WHIP publisher (§5.3) |
+| Live streaming | 🟡 Feasible but slow to start, with a reusable seam | E09 serves RTSP/H.264 on its AP: 22 fps sustained, first frame 1.4 s once joined (6.9 s the first time), but ≈ 18–22 s before the AP can be joined. MentraOS has no RTSP, but already has a phone-side hotspot media receiver and a phone WHIP publisher (§5.3) |
 | Display / dashboard | 🔴 Not applicable | No display command exists in the 65-command table **[spec]** |
-| Touch gestures | 🟡 Partial, with a side-effect trap | Only the *effects* are observable **[spec §8.1.1]**; media-assigned gestures also control the phone's media session (§5.5) |
+| Touch gestures | 🟡 Partial, with a side-effect trap | Reproducible over two runs: swipe forward, swipe backward and single tap only, with swipe directions contradicting the configured assignment. Double/triple tap, long press, nod, shake and wear are not usable. Media-assigned gestures also control the phone's media session (§5.5) |
 | Wake word | 🟡 Different model | "Hi Luma" is firmware-owned and starts a mic stream by itself |
 
 **Recommended path:** build a native `Eyevue` SGC *inside* the MentraOS Bluetooth SDK, following the AR99 precedent (§4, Option A), keeping the E09 protocol logic in a transport-agnostic layer so it can later be rehosted behind the official `GlassesAdapter` API when it ships (Option B). The first milestone is an Android-only "connect + battery + microphone" build, **preceded by the measurement campaign of §8.1** (the `ble_probe` tool now has seven opt-in probes for it).
@@ -159,7 +159,7 @@ Modelled on `mentraLive` and declared conservatively, so miniapps that need a di
 **Reuse:** `Ar99OpusPcmDecoder` uses the `io.github.jaredmdobson` Opus library at 16 kHz mono, but its framing (8-byte header, 48-byte frames, `00 00 00 28` prefix) is AR99-specific and does not match E09's ~40-byte raw packets. Reuse the library, not the class **[code]**. On iOS, AR99 decodes with `AVAudioConverter` (`kAudioFormatOpus`) **[code]**; the Flutter/ble_probe projects already contain a working E09 Opus decoder to port from.
 
 **Risks:**
-- **Stability: 5 minutes measured, hours still unknown.** A 301 s soak delivered 15 016 packets with no stall, no decode error and no disconnect (§7.1). That is a smoke test; the decisive run is `E09_SOAK_SECONDS=3600` on at least two units.
+- **Stability: 10 minutes measured over two runs, hours still unknown.** Two 301 s soaks delivered 15 016 and 15 042 packets with no stall, no decode error and no disconnect (§7.1). They are smoke tests; the decisive run is `E09_SOAK_SECONDS=3600` on at least two units.
 - **Wake-word conflict.** With the firmware wake word enabled ("Hi Luma"), the glasses emit `0x97` and start their own stream **[spec §11.3]**. Disable it with `SET_VOICE_ASSISTANT_STATUS` (`0x72`, note the inverted bits) on connect, or ignore the event. Some units report `supportAiWakeWord=false` anyway (capability bit 7) **[spec §5]**. The soak probe counts `0x97/0x99` markers seen during the stream.
 - MentraOS' own wake-word detection (`WakeWordDetector`) runs on the phone from the PCM, so the "Hi Luma" firmware feature is redundant and can be turned off.
 - Mic and classic audio share a radio budget; see §5.4 and `probeBlockerA2dpCoexistence`.
@@ -172,8 +172,8 @@ Modelled on `mentraLive` and declared conservatively, so miniapps that need a di
 
 | Path | Resolution | Transport | Latency |
 |---|---|---|---|
-| BLE preview (`0x36` + `0xAA15`) | 320×180 ⭐ (JPEG, 12–20 KB) | BLE, 496 B/chunk, ≈ 20–26 KB/s | **measured: 2.7–3.2 s** shutter → complete preview (≈ 2.2 s until the first chunk, then 0.5–1 s of transfer; the ack comes in < 75 ms) |
-| Wi-Fi import (`/app/getfilelist` + `GET /<name>`) | 3200×2400 ⭐ | Glasses AP `192.168.169.1`, password `12345678`; SSID announced over BLE **2.5 s** after the open command | join, list and download times **[unknown]** (the first run could not join, §7.1) |
+| BLE preview (`0x36` + `0xAA15`) | 320×180 ⭐ (JPEG, 11–20 KB) | BLE, **500-byte payload per chunk** after a 4-byte offset (not 496), ≈ 20–26 KB/s | **measured: 2.7–3.2 s** shutter → complete preview (≈ 2.2 s until the first chunk, then 0.5–1 s of transfer; the ack comes in < 75 ms). **The firmware sometimes re-sends one chunk and keeps advancing the offset (4 of 15 compared captures): the image then holds a duplicated 500-byte block and is corrupt unless the client drops it (§7.1)** |
+| Wi-Fi import (`/app/getfilelist` + `GET /<name>`) | 3200×2400 ⭐ (JPEG ≈ 673 KB) | Glasses AP `192.168.169.1`, password `12345678`; SSID (`DH-TwI-593BB8`) announced over BLE **2.5 s** after the open command, but the AP only starts **beaconing ≈ 18–20 s** after it; HTTP answers 27 s after the open command | **measured:** join 18–22 s, file list 0.1 s, download 0.3–0.4 s (1.6–2.1 MB/s), previous Wi-Fi and internet back 2–3 s after leaving; **cold open → downloaded: 53 s** |
 
 **Recommended design (two-tier):**
 1. `TAKE_PHOTO` (`0x22`, param `0x31`). Validate the ack by commandId only (payload is always `0x01`) **[spec §7.1]**.
@@ -185,7 +185,7 @@ Modelled on `mentraLive` and declared conservatively, so miniapps that need a di
 - **Never send the `CLEAR` variant of `0x44` automatically.** It deletes media on the glasses **[spec §10.2]**. The adapter should always send `NOT_CLEAR` and leave retention to the user. (The measurement probes follow the same rule.)
 - 320×180 is too small for useful vision-LLM answers; treat BLE preview as thumbnail-only.
 - **The phone must join the glasses' AP, and that is where MentraOS has its most field problems (§2.4).** The reusable part is real: `glasses-media`/`GlassesHotspotNetwork` already joins a glasses hotspot on both platforms, keeps cellular for the uplink, and verifies the joined SSID/address **[code]**. What differs is the *protocol on top*: Mentra's gallery server is its own HTTP API on port 8089 **[tracker, #4106]**, the E09 serves a different HTTP API on the default HTTP port (spec base URL `http://192.168.169.1/`). Reuse the network ownership layer, write a small E09 media client. Do not underestimate the iOS prompt and the error classes in #2142/#4689; they will apply to us.
-- **[unknown]** Photo identification: after capture, which file is "the" photo? Safest is to diff `getfilelist` before/after the shot. `probeBlockerPhotoWifi` also tests whether a capture works *while the AP is up* and how long the file takes to appear.
+- **The camera cannot be triggered while the AP is up** (measured: no `TAKE_PHOTO` ack), so the order must be capture (BLE) → open AP → list → download. **[unknown]** Photo identification: with the AP up the probe could not take a photo, so it downloaded the newest *existing* file (`EVENT/<timestamp>.jpg`). How to tell that a listed file is the one just captured (diff the list, or compare timestamps; the glasses' clock was not checked against the Mac's) is still untested.
 
 **Video recording:** `RECORD_VIDEO` (`0x23`) / `STOP_RECORD` (`0x24`) record on the glasses; retrieval is Wi-Fi only. MentraOS' `stopVideoRecording(requestId, webhookUrl, authToken)` can be implemented as stop → Wi-Fi fetch → upload. Defer to a later phase.
 
@@ -207,7 +207,7 @@ MentraOS plays miniapp audio through `AudioPlaybackService` on the phone **[code
 
 - **Android** needs explicit handling of stale SDP caches (#4775: connect rejected with "Remote does not have A2DP Sink UUID" until SDP is refreshed), aggregated A2DP/HFP state (#3916, not hardware-tested), and teardown after BLE loss (#4778).
 - **iOS** has a "Pair Audio" step where the user connects in system Settings, and it has been seen to stay blocked while Settings reports "connected" (#4636). The accurate statement is: iOS cannot be assumed to attach classic audio on its own, and the E09's behaviour here (does its BLE bond bring up classic audio via cross-transport key derivation, as Mentra's firmware does, or does it need a separate classic pairing?) is **[unknown]**.
-- **Coexistence:** a BLE photo transfer during A2DP playback killed audio until reboot on Mentra Live (#1233). The E09 spec has never exercised A2DP and BLE together (`ble_probe` never opens a classic link), so the same failure class is **[unknown]** for the E09. `probeBlockerA2dpCoexistence` tests it.
+- **Coexistence (measured on macOS, one unit):** the Mentra Live failure (#1233, a BLE photo transfer silencing A2DP until reboot) was **not reproduced**. With a 440 Hz tone playing to the glasses, 3/3 BLE photos completed (median 3.2 s against 2.9 s in silence, 16 against 22 KB/s), the mic stream stayed at 49.9 packets/s, the operator heard no glitch, and a tone played afterwards was heard. One of three baseline photos failed in silence, before any audio: not attributable to A2DP and unexplained. HFP, Android and iOS are not covered.
 - **HFP vs the BLE mic:** keep the mic on the BLE Opus stream and make sure the phone does not also route its own mic to the glasses' HFP profile. **[unknown]** how iOS arbitrates when A2DP and the BLE stream are both active.
 
 ### 5.5 Input and gestures
@@ -224,8 +224,8 @@ The honest result from your own testing **[spec §8.1/§8.1.1]**: gesture comman
 
 **Side-effect trap (added in revision 2).** Media-assigned gestures also drive the *phone's* media session over AVRCP **[spec §8.3]**. MentraOS hit exactly this on Mentra Live: a double-tap's AVRCP *Play* resumed a finished TTS clip (#3528), and Mentra fixed it with a firmware-side per-gesture override that resets on disconnect (#4802) **[tracker]**. The E09 has no such override: its gesture assignment is a **persistent** device setting **[spec; ble_probe's `validateGestureSetAndRestore` treats it as one]**. A driver that reassigns gestures to make them observable must therefore save the user's assignment, restore it on disconnect/forget, and survive a crash that skips the restore (R14).
 
-- **[unknown]** Which physical gesture triggers the hard-coded photo. The first run (§7.1) ruled out single, double and triple tap, long press, both swipes, nod, shake and wear toggle: none produced a `TAKE_PHOTO` ack or a thumbnail-count push.
-- `isNod` and `isShakeHand` never appeared: nod and shake each produced a single `BATTERY_PUSH`, which is weak evidence (an idle link can emit one) and is **not** counted as a signal. `isWear` is not seen as such either, but taking the glasses off and putting them on produced a distinct burst (§7.1). Head gestures stay unproven.
+- **[unknown]** Which physical gesture triggers the hard-coded photo. Two runs (§7.1) ruled out single, double and triple tap, long press, both swipes, nod, shake and wear toggle: none produced a `TAKE_PHOTO` ack or a thumbnail-count push.
+- **Head gestures and wear detection are not usable.** A 30 s control window showed that `BATTERY_PUSH` arrives on its own (2 in 30 s), which explains the single `BATTERY_PUSH` in the nod/shake windows of the first run; neither run showed anything else (`isNod` and `isShakeHand` never appeared). The wear toggle produced a burst in run 1 and nothing in run 2, so it is not reproducible.
 - Result: a small, fixed set of events, not a full touchpad. Declare only the events you can prove.
 
 ### 5.6 Device management
@@ -270,50 +270,52 @@ Pulled from the E09 spec; each one is a likely source of bugs if missed.
 | # | Risk / unknown | Impact | How to resolve (probe) |
 |---|---|---|---|
 | R1 | **Scan identification.** The spec documents no stable BLE name prefix or advertised-service filter; both ble_probe and the Flutter client scan unfiltered and match by name **[code: `BleProbe.swift` scans with `withServices: nil`]** | High | `probeBlockerIdentity` on ≥3 units; MentraOS policy is to fail closed (§2.3). **Rev 3: one unit measured, see §7.1** |
-| R2 | Long-running mic stream stability/battery | High | `probeBlockerMicSoak` (`E09_SOAK_SECONDS=3600`). **Rev 3: 5-min run PASS, see §7.1; the 1 h run is pending** |
-| R3 | **Photo over the glasses' Wi-Fi.** Latency unknown; on Mentra Live the equivalent path has needed continuous repair and ~10 % intermittent failures were reported **[tracker, §2.4]**; the iOS join prompt is unavoidable | High (UX, reliability) | `probeBlockerPhotoBle` (R3a), `probeBlockerPhotoWifi` (R3b) on macOS; **iOS still needs a separate test on a phone**. **Rev 3: R3a measured (WARN), R3b inconclusive (no join), see §7.1** |
+| R2 | Long-running mic stream stability/battery | High | `probeBlockerMicSoak` (`E09_SOAK_SECONDS=3600`). **Rev 4: two 5-min runs PASS (§7.1); the 1 h run is pending** |
+| R3 | **Photo over the glasses' Wi-Fi.** Latency unknown; on Mentra Live the equivalent path has needed continuous repair and ~10 % intermittent failures were reported **[tracker, §2.4]**; the iOS join prompt is unavoidable | High (UX, reliability) | `probeBlockerPhotoBle` (R3a), `probeBlockerPhotoWifi` (R3b) on macOS; **iOS still needs a separate test on a phone**. **Rev 4: R3a measured (WARN: thumbnail, re-sent chunks), R3b measured (WARN: 53 s cold path), see §7.1** |
 | R4 | `GlassesAdapter` may never expose camera/Wi-Fi media | Medium | Ask Mentra now; keep Option A viable |
 | R5 | Fork maintenance cost (MentraOS releases quickly: 3.5.0 already) | Medium | Isolate files; carry a small patch set; track upstream |
-| R6 | Gesture effects are coarse; one gesture's photo trigger unknown; head gestures/wear unvalidated | Medium | `probeBlockerGestures`. **Rev 3: measured, see §7.1** |
+| R6 | Gesture effects are coarse; one gesture's photo trigger unknown; head gestures/wear unvalidated | Medium | `probeBlockerGestures`. **Rev 4: measured twice, see §7.1** |
 | R7 | Firmware variants (AP vs P2P Wi-Fi, "T" hardware) differ **[spec §10.1]** | Medium | Try both IPs; treat as per-unit |
-| R8 | **Classic A2DP vs BLE coexistence.** The same failure killed audio until reboot on Mentra Live (#1233); Android SDP-cache and iOS "Pair Audio" problems are documented **[tracker]**; E09 behaviour unknown | High | `probeBlockerA2dpCoexistence` on macOS; iOS routing still needs a phone test. **Rev 3: the first result was invalid and is withdrawn; rerun needed, see §7.1** |
+| R8 | **Classic A2DP vs BLE coexistence.** The same failure killed audio until reboot on Mentra Live (#1233); Android SDP-cache and iOS "Pair Audio" problems are documented **[tracker]**; E09 behaviour unknown | High | `probeBlockerA2dpCoexistence` on macOS; iOS routing still needs a phone test. **Rev 4: macOS run PASS (the first, invalid FAIL was withdrawn); Android, iOS and HFP untested, see §7.1** |
 | R9 | Reverse-engineered protocol may change in a firmware update | Medium | Pin tested firmware versions; read `0x55` and warn on unknown |
 | R10 | Mentra Cloud dependency (auth, STT/TTS) outside the adapter | Medium | Use the self-host/proxy path described in the OEM docs when available; on-device STT is the documented fallback |
 | R11 | No display → many store miniapps unusable | Product | Surface via hardware requirements; target voice/vision miniapps |
-| R12 | **RTSP bridge** (new): no MentraOS prior art; start-up time, frame rate, key-frame-on-demand and dual-network (AP + cellular) unknown | Medium (only if streaming is wanted) | `probeBlockerRtsp` (needs `ffmpeg`). **Rev 3: not run (no `ffmpeg`)** |
+| R12 | **RTSP bridge** (new): no MentraOS prior art; start-up time, frame rate, key-frame-on-demand and dual-network (AP + cellular) unknown | Medium (only if streaming is wanted) | `probeBlockerRtsp` (needs `ffmpeg`). **Rev 4: PASS, see §7.1** |
 | R13 | **Ownership/security** (new): open advertising and a shared Wi-Fi password; Mentra judged the equivalent a security problem and redesigned pairing **[tracker, #3131]** | Medium (product/legal) | Manual: connect a second central while the phone is connected; document the exposure to users |
 | R14 | **Persistent gesture reassignment** (new): making gestures observable changes a persistent setting; a crash can leave the user's gestures altered, and media-assigned gestures control the phone's player (§5.5) | Medium | Save/restore on connect/disconnect; manual crash-recovery test; keep a "restore my gestures" action in the UI |
 
-### 7.1 First hardware results (revision 3, 2026-11-29)
+### 7.1 Hardware results (revisions 3–4, 2026-11-29)
 
-One unit (`E09-5DD9`), one Mac, the release binary run from `~/Downloads` (bare executable, not an `.app`), one operator. Every number below comes from a `blocker_reports/*.json` file of that run. Treat them as one data point, not as a specification.
+One unit (`E09-5DD9`), one Mac, one operator, two runs: run 1 with the bare release binary (R3b and R12 could not run, R8 was invalid), run 2 about an hour later with the universal `.app` of release 0.2.3. Every number comes from a `blocker_reports/*.json` file. Treat them as one data point, not as a specification.
 
 | Probe | Outcome | What was measured |
 |---|---|---|
-| R1 `probeBlockerIdentity` | WARN | Local name `E09-5DD9` (`E09-` + 4 hex digits). **`AA12` is not advertised** (`advertisedServices` empty); the only static discriminators are the name and the manufacturer data, whose company ID is `0x05D6` (bytes `d6 05`). The 29 manufacturer bytes are not stable: **bytes 13, 14, 17 and 21–28 (0-based) differed between two reads** (the bytes right after the name suffix, and the tail; the first 13 bytes, including the company ID and the name suffix, were identical), so a matcher must not pin them. After connecting: services `AE00` (`AE01` write-without-response, `AE02` notify; purpose **[unknown]**), `AA12` (`AA13`, `AA14`, `AA15`) and the standard battery service `180F`. Identity: project `T1`, customer `0313` (the raw PID/VID field is `54 31 00 00 30 33 31 33`), device version 2, BT 1.5.4, ISP 1.3.4, capability mask `0x0000040A`. **Implication:** a fail-closed matcher is `name prefix "E09-"` **and** company ID `0x05D6`, then a mandatory post-connect check for `AA12` and `T1`. Single unit only. |
-| R2 `probeBlockerMicSoak` | PASS (smoke) | 301 s: 15 016 packets, **49–51 packets/s (median 50), 40 bytes each**, largest gap 46 ms (p95 30 ms), 0 stalls, 0 decode errors, 0 disconnects, no `0x97`/`0x99` wake-word marker, battery 82 % → 82 %. Battery drain cannot be extrapolated at 1 % resolution over 5 minutes. |
-| R3a `probeBlockerPhotoBle` | WARN | 10/10 captures succeeded over two runs. Always a **320×180** JPEG of 12.5–19.6 KB. Shutter → complete: **2.74–3.18 s**, of which ≈ **2.2 s is the glasses' own capture time** (first chunk), then 0.53–0.96 s of transfer at 19–26 KB/s. The ack arrives in 39–73 ms. **Anomaly:** in the second run two captures delivered **exactly 500 bytes more than announced** (17 764 → 18 264 and 17 736 → 18 236); 500 is not the 496-byte chunk size, so this is unexplained. The saved sample is a valid JPEG (SOI … EOI) followed by three zero bytes. |
-| R3b `probeBlockerPhotoWifi` | INCONCLUSIVE | The glasses announced the AP SSID `DH-TwI-593BB8` **2.53 s** after the open command. This SSID has no visible relation to the BLE name (`…593BB8` vs `…5DD9`), so a driver must learn the SSID from the glasses at run time. The join was not tested: the bare binary has no Location Services authorization (status stayed `notDetermined` after a 10 s wait), so CoreWLAN could not scan. Needs the `.app` bundle. |
-| R6 `probeBlockerGestures` | WARN | See the matrix below. |
-| R8 `probeBlockerA2dpCoexistence` | **withdrawn** | The tool printed FAIL, but the run was invalid: the Mac output was muted and the glasses were **not** the default output (`glassesIsDefaultOutput: false`), so the operator could not have heard anything, before or after the BLE activity. The probe has been fixed (§8.1) and must be rerun. What survives: the glasses **do** appear as a classic Bluetooth output, under the same name as their BLE name (`E09-5DD9`). The BLE-side numbers of that run (photos 2.78 s baseline, 2.90 s "during playback", mic 49.9 packets/s) are BLE-alone numbers, not coexistence data. |
-| R12 `probeBlockerRtsp` | INCONCLUSIVE | Not run: `ffmpeg` is not installed (`brew install ffmpeg`). |
+| R1 `probeBlockerIdentity` | WARN | Local name `E09-5DD9` (`E09-` + 4 hex digits). **`AA12` is not advertised** (`advertisedServices` empty); the static discriminators are the name and the manufacturer data, whose company ID is `0x05D6` (bytes `d6 05`). Of the 29 manufacturer bytes, the first 13 (company ID, fixed bytes, name suffix) were identical in all three reads; bytes 13, 14, 17 and 21–28 (0-based) varied. After connecting: services `AE00` (`AE01` write-without-response, `AE02` notify; purpose **[unknown]**), `AA12` (`AA13`, `AA14`, `AA15`) and the standard battery service `180F`. Identity: project `T1`, customer `0313` (raw PID/VID `54 31 00 00 30 33 31 33`), device version 2, BT 1.5.4, ISP 1.3.4, capability mask `0x0000040A`. **Implication:** a fail-closed matcher is name prefix `E09-` **and** company ID `0x05D6`, then a mandatory post-connect check for `AA12` and `T1`. Single unit. |
+| R2 `probeBlockerMicSoak` | PASS (smoke) ×2 | Two runs of 301 s: 15 016 and 15 042 packets, **49–51 packets/s (median 50), 40 bytes each** (≈ 16 kbit/s), largest gap 46 and 59 ms (p95 30 ms), 0 stalls, 0 decode errors, 0 disconnects, no wake-word marker. Battery 82 → 82 % and 66 → 65 %, which cannot be extrapolated at 1 % resolution. |
+| R3a `probeBlockerPhotoBle` | WARN | 20/20 captures succeeded over four runs. Always a **320×180** JPEG of 11–20 KB. Shutter → complete: **2.7–3.2 s (median 2.8)**, of which ≈ **2.2 s is the glasses' own capture time** (first chunk), then 0.5–1 s of transfer at ≈ 20–26 KB/s; ack in 36–73 ms. **Re-sent chunk:** in 4 of the 15 captures where announced and received sizes were compared, the received size was exactly 500 bytes above the announced one. In the saved capture two consecutive 500-byte blocks are byte-identical (208 distinct values each, so not padding): **the firmware re-sent one chunk and kept advancing the offset**, shifting everything after it. The image is then visibly corrupt (a band of noise and a displaced picture). Dropping the duplicate restores the announced size exactly and a clean image; the tool now does this. |
+| R3b `probeBlockerPhotoWifi` | WARN | SSID `DH-TwI-593BB8` announced **2.5 s** after the open command (no visible relation to the BLE name `…5DD9`, so it must be read from the glasses at run time). The first five directed scans found nothing: **the AP starts beaconing ≈ 18–20 s after the open command**; join total 21.7 s. HTTP ready 2.9 s after the join (27 s after the open command). File list 0.10 s; download of a **3200×2400 JPEG, 672 920 bytes, in 0.31–0.41 s (1.6–2.1 MB/s)**; the previous Wi-Fi and the internet came back 2 s after leaving. **Cold open → downloaded: 53 s.** `TAKE_PHOTO` got **no ack while the AP was up**, so a photo cannot be taken with the AP open and the "newest file" downloaded was an existing one: photo identification is untested. |
+| R6 `probeBlockerGestures` | PASS (3 usable) | See the matrix below. |
+| R8 `probeBlockerA2dpCoexistence` | PASS (macOS) | Pre-flight passed (Mac at 98 %, tone heard on the glasses before any BLE activity). Baseline photos: 2/3 ok (one failed in silence, unexplained), median 2.87 s. With a 440 Hz tone playing to the glasses: 3/3 photos, median 3.22 s (+12 %), throughput 16.4 against 22.3 KB/s; mic 49.9 packets/s; no audible glitch; a tone played afterwards was heard. The MentraOS #1233 failure class did **not** appear. The run-1 FAIL was invalid (Mac muted, glasses not selected) and is superseded. |
+| R12 `probeBlockerRtsp` | PASS | AP SSID announced after 2.55 s, joined in 18.2 s. Time to first frame: **6.9 s the first time, then 1.38 s twice**. **22 fps sustained** (323 frames over the window). BLE stayed responsive while video ran: battery queries answered in 21–28 ms, 0 timeouts. Previous Wi-Fi back after 3 s. Cold, from the open command to the first frame: 33.5 s. Glass-to-glass latency and dropped frames were not measured. |
 
-**Gesture matrix (R6).** Assignments read back: click = play/pause, double tap = next track, triple tap = previous track, swipe forward = "volume down", swipe backward = "volume up".
+**Gesture matrix (R6), run 2 / run 1.** Assignments read back: click = play/pause, double tap = next, triple tap = previous, swipe forward = "volume down", swipe backward = "volume up".
 
-| Physical gesture | Observed BLE events | Reading |
-|---|---|---|
-| Nothing (control, 10 s) | none | no noise in that window |
-| Swipe forward | `ACTION_SYNC{isVolumeUp}` + `SOUND_VOLUME_PUSH` ×4 (and one plain `isPlayMusic`) | observable |
-| Swipe backward | `ACTION_SYNC{isVolumeDown}` + `SOUND_VOLUME_PUSH` ×3 | observable |
-| Single tap | `ACTION_SYNC{isPlayMusic}` ×3 | observable |
-| Double tap | `ACTION_SYNC{isPlayMusic}` ×1 for three double taps | **same signature as a tap**, and only one event |
-| Triple tap, long press | nothing | invisible |
-| Nod, shake | one `BATTERY_PUSH` each | weak evidence only; not counted |
-| Take off / put on | `ACTION_SYNC{isVolumeUp, isPlayMusic}` + `BATTERY_PUSH` + `SOUND_VOLUME_PUSH` | observable (wear) |
+| Physical gesture | Run 2 (30 s control window) | Run 1 (10 s control window) | Reading |
+|---|---|---|---|
+| Nothing (control) | `BATTERY_PUSH` ×2 | nothing | `BATTERY_PUSH` is periodic noise |
+| Swipe forward | `isVolumeUp` ×3, `isVolumeDown` ×1, `SOUND_VOLUME_PUSH` ×4 | `isVolumeUp` ×4 (+ `isPlayMusic`) | reproducible; the stray event looks like the return motion |
+| Swipe backward | `isVolumeDown` ×4, `SOUND_VOLUME_PUSH` ×4 | `isVolumeDown` ×3 (+ `isPlayMusic`) | reproducible |
+| Single tap | `isPlayMusic` ×4 (3 requested) | `isPlayMusic` ×3 | reproducible; count not exact |
+| Double tap | nothing | `isPlayMusic` ×1 | not usable |
+| Triple tap | nothing | nothing | invisible |
+| Long press | one `BATTERY_PUSH` (noise) | nothing | invisible |
+| Nod | one `BATTERY_PUSH` (noise) | one `BATTERY_PUSH` | not usable |
+| Shake | nothing | one `BATTERY_PUSH` | not usable |
+| Take off / put on | nothing | `isVolumeUp` + `isPlayMusic` + `BATTERY_PUSH` + `SOUND_VOLUME_PUSH` | not reproducible |
 
-What this means for the driver: four events can be told apart (swipe forward, swipe backward, tap, wear toggle); double tap collides with tap; triple tap and long press cannot be used; head gestures are unproven. **Directions contradict the assignment:** the gesture configured as "volume down" (swipe forward) produced `isVolumeUp`, and vice versa. Either the operator's "forward" is the glasses' "backward", or the `VOLUME_SMALL`/`VOLUME_BIG` readback labels do not mean down/up. A driver must therefore calibrate the swipe direction (or assign gestures and read the resulting flag) instead of trusting the labels. `isPlayMusic` accompanies every volume event, so it looks like a state flag rather than a play/pause event **[inference]**; tap events are then told apart only by count and timing.
+What this means for the driver: only **swipe forward, swipe backward and single tap** are reproducible events. **The swipe directions contradict the assignment in both runs:** swipe forward (configured "volume down") reports `isVolumeUp`, and swipe backward (configured "volume up") reports `isVolumeDown`. Either the operator's "forward" is the glasses' "backward", or the `VOLUME_SMALL`/`VOLUME_BIG` labels do not mean down/up; a driver must calibrate the direction instead of trusting the labels. `isPlayMusic` rode along with the swipes in run 1 but not in run 2, so it behaves like a state flag and must not be used to recognise a tap. No gesture produced a `TAKE_PHOTO` ack: the photo trigger is still unknown.
 
-**What this changes in the verdict.** The microphone path is confirmed at the 5-minute level. The BLE photo is a ≈ 3 s, 320×180 thumbnail with an unexplained size anomaly, which confirms that vision miniapps need the Wi-Fi path, and R3b is therefore the next measurement that matters. Speaker/A2DP, the largest remaining unknown, has **no valid measurement yet**.
+**What this changes in the verdict.** The microphone is solid at the 10-minute level. The speaker path is better than feared: A2DP and BLE coexisted on macOS. The camera is the weak point: a 320×180 thumbnail in ≈ 3 s over BLE (with a firmware quirk the client must repair), or a 3200×2400 image in 0.3 s after ≈ 27 s of AP start-up and join, with no way to shoot while the AP is up. Live video works (22 fps) but also waits ≈ 20 s for the AP. What remains open is everything a Mac cannot show: the iOS join prompt, background joins, Android/iOS A2DP pairing and routing, and HFP.
 
 ---
 
@@ -346,7 +348,7 @@ E09_SOAK_SECONDS=3600 E09_UNIT_LABEL=unit-A swift run e09_reverse --test probeBl
 - **macOS only.** The iOS "Join network?" prompt, background joins and classic-audio pairing UX are not measurable on a Mac. R3 and R8 stay half-open until repeated on an iPhone (a throwaway app using `NEHotspotConfiguration`, or the Flutter app, would do).
 - **One unit / firmware / Mac per report.** Use `E09_UNIT_LABEL` and compare reports.
 - **A2DP audibility and gesture performance rely on the operator**; the probes ask and record the answers.
-- **Verification status (honest, revision 3):** the probes have now run once against real glasses (§7.1): R1, R2, R3a and R6 produced data; R3b and R12 were inconclusive for environmental reasons (bare binary without Location Services; no `ffmpeg`); R8 produced a **false FAIL** because the Mac was muted and not routed to the glasses, which exposed a flaw in the probe, since fixed (pre-flight volume check, a tone that must be heard on the glasses before any BLE activity, and INCONCLUSIVE instead of FAIL otherwise). The same run also showed that the console printed INCONCLUSIVE as "FAILED" (now shown as INCONCLUSIVE), that a lone `BATTERY_PUSH` inflated the gesture verdict, and that the mic-rate band (30–50) was centred on a wrong value (now 40–60). The ONNX dependency problem noted in revision 2 is resolved: the package is vendored in the tool repository since release 0.2.0.
+- **Verification status (honest, revision 4):** the probes have run twice against real glasses (§7.1). The first run produced a false A2DP FAIL (Mac muted and not routed to the glasses) and showed that INCONCLUSIVE was printed as "FAILED", that a lone `BATTERY_PUSH` inflated the gesture verdict and that the mic-rate band was centred on a wrong value; all fixed in release 0.2.3. The second run (the universal `.app`, which can obtain Location Services) gave valid results for all seven probes and exposed two more defects, fixed after it: the BLE photo reassembly could not detect a chunk re-sent by the firmware (now repaired using the announced size, verified on the real corrupted capture), and the Wi-Fi join message said "0 other network(s) seen" although the scan is directed and can only ever return the target. Remaining limits: one unit, one Mac, one operator; no iOS/Android/HFP; no glass-to-glass video latency; the 1 h soak is pending.
 
 ### 8.2 Phases
 
@@ -386,6 +388,17 @@ The premise holds: the E09's useful surface is a microphone, a camera and A2DP a
 ---
 
 ## 10. Revision history
+
+**Revision 4 (2026-11-29)** — second hardware run, with all seven probes valid:
+
+| # | Change | Why |
+|---|---|---|
+| C19 | §7.1 rewritten around two runs; R3b, R8 and R12 now have measurements | The universal `.app` can obtain Location Services, `ffmpeg` was installed, and the Mac was routed to the glasses |
+| C20 | §1 verdicts: speaker coexistence OK on macOS; photo path quantified; streaming 🔴 → 🟡; gestures reduced to what two runs reproduce | Measured |
+| C21 | §5.3: chunk payload is 500 bytes, not 496; new finding that the firmware re-sends a chunk in ≈ 27 % of captures (4 of 15 compared); Wi-Fi timeline filled in (AP beaconing ≈ 18–20 s after the open command, 673 KB image, 53 s cold); camera unusable while the AP is up; photo identification still open | Measured, and the corrupted image was inspected |
+| C22 | §5.4: coexistence measured (not reproduced on macOS); R8 FAIL withdrawn in revision 3 is now superseded by a valid PASS | Valid run |
+| C23 | §5.5: head gestures and wear detection declared unusable; `BATTERY_PUSH` is periodic noise; my revision-3 reading of `isPlayMusic` as accompanying every volume event was wrong (absent in run 2) | The 30 s control window and a second run |
+| C24 | §8.1: verification status rewritten; two tool defects found and fixed (re-sent chunk repair; directed-scan message) | Found by this run |
 
 **Revision 3 (2026-11-29)** — first run of the blocker probes on real glasses:
 
