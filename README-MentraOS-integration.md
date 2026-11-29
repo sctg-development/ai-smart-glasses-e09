@@ -1,6 +1,6 @@
 # EYEVUE E09 × MentraOS — "Glass Adapter" Feasibility Analysis
 
-**Revision 8 — 2026-11-29** — the photo chunk repair is confirmed on live captures; **two of my revision-7 statements are withdrawn** (the glasses' clock is *not* 40 minutes behind, and the Wi-Fi probe was downloading the last *button* photo, not its own shot); the app's two `TAKE_PHOTO` styles explain why. Revision 7 resolved the button start/stop events and rewrote the repair; see [§10 Revision history](#10-revision-history) for what changed and why
+**Revision 9 — 2026-11-29** — the two `TAKE_PHOTO` styles are confirmed on hardware and the photo can now be identified: `0x31` returns the BLE preview and stores nothing, `0x30` stores a photo (ack, thumbnail-count push, file stamped at the trigger). Revision 8 confirmed the chunk repair and withdrew two revision-7 claims; see [§10 Revision history](#10-revision-history) for what changed and why
 **MentraOS version analysed:** 3.5.0 (`MentraOS/package.json`)
 **Glasses protocol reference:** [`REVERSE_ENGINEERING_EYEVUE_BLE_PROTOCOL.md`](REVERSE_ENGINEERING_EYEVUE_BLE_PROTOCOL.md) v2.1
 **Question:** can the E09 be driven by MentraOS (miniapp runtime, store, cloud services) through a "glass adapter", so that value comes from software rather than from the hardware?
@@ -18,7 +18,7 @@
 | Connection, battery, version | ✅ Direct | Simple request/response commands, validated on hardware |
 | Microphone → MentraOS STT/miniapps | ✅ Direct (two 5-min soaks passed: 50 pkt/s, no stall; the 1 h run is still pending) | Opus over BLE → PCM16 16 kHz, which is what `handlePcm()` consumes |
 | Speaker / TTS | 🟡 Indirect; coexistence OK on macOS | Audio goes phone → glasses over classic A2DP, not BLE. A2DP, BLE photos and the BLE mic ran together without a glitch and audio recovered (macOS only); the Android/iOS pairing and routing problems MentraOS had on Mentra Live are not covered |
-| Photo | 🟡 Degraded or slow | BLE: 320×180 in ≈ 2.8 s, and the firmware sometimes re-sends a chunk that the client must drop. Full-res 3200×2400 (≈ 670 KB) downloads in 0.3 s, but only after ≈ 27 s of AP start-up and join (≈ 53 s cold), and the camera cannot be triggered while the AP is up |
+| Photo | 🟡 Degraded or slow | BLE: 320×180 in ≈ 2.8 s, and the firmware sometimes re-sends a chunk that the client must drop. Full-res 3200×2400 (≈ 400–670 KB, stored with `TAKE_PHOTO` `0x30`) downloads in 0.3 s, but only after ≈ 27 s of AP start-up and join (≈ 53 s cold), and the camera cannot be triggered while the AP is up |
 | Video recording | 🟡 Local only at first | Recorded on glasses, retrievable only over Wi-Fi |
 | Live streaming | 🟡 Feasible but slow to start, with a reusable seam | E09 serves RTSP/H.264 on its AP: 22 fps sustained, first frame 1.4 s once joined (6.9 s the first time), but ≈ 18–22 s before the AP can be joined. MentraOS has no RTSP, but already has a phone-side hotspot media receiver and a phone WHIP publisher (§5.3) |
 | Display / dashboard | 🔴 Not applicable | No display command exists in the 65-command table **[spec]** |
@@ -176,16 +176,16 @@ Modelled on `mentraLive` and declared conservatively, so miniapps that need a di
 | Wi-Fi import (`/app/getfilelist` + `GET /<name>`) | 3200×2400 ⭐ (JPEG ≈ 673 KB) | Glasses AP `192.168.169.1`, password `12345678`; SSID (`DH-TwI-593BB8`) announced over BLE **2.5 s** after the open command, but the AP only starts **beaconing ≈ 18–20 s** after it; HTTP answers 27 s after the open command | **measured:** join 18–22 s, file list 0.1 s, download 0.3–0.4 s (1.6–2.1 MB/s), previous Wi-Fi and internet back 2–3 s after leaving; **cold open → downloaded: 53 s** |
 
 **Recommended design (two-tier):**
-1. `TAKE_PHOTO` (`0x22`, param `0x31`). Validate the ack by commandId only (payload is always `0x01`) **[spec §7.1]**.
-2. Detect completion from `APP_RECEIVE_THUMBNAIL_COUNT` (`0x42`) incrementing, not from the ack.
-3. Fast path: if the miniapp asks for a small or "preview" size, pull the BLE preview and answer immediately.
-4. Full path: open the AP (`0x39`), join, list files, download the newest `EVENT/*.jpg`, finish with `fileDownloadFinish(FINISH, NOT_CLEAR)`, upload to `webhookUrl`.
+1. **Two styles, two purposes (confirmed, §7.1 run 7).** `TAKE_PHOTO` (`0x22`) with param `0x31` returns the 320×180 preview over BLE in ≈ 2.8 s and stores **nothing** (the thumbnail count does not move): this is the official app's path for AI photo recognition. With param `0x30` the glasses **store** a photo like the physical button: ack in ≈ 35 ms, thumbnail-count push (`0x42`) after ≈ 2.4 s, **no BLE preview**. Validate the ack by commandId only (payload is always `0x01`) **[spec §7.1]**.
+2. For a stored photo, detect completion from `APP_RECEIVE_THUMBNAIL_COUNT` (`0x42`) incrementing (the payload went `0006` → `0007`, apparently a 2-byte big-endian count of stored items **[inference]**), not from the ack. Read the count with `0x40` before the shot if it must be compared.
+3. Fast path: if the miniapp asks for a small or "preview" size, send `0x31` and answer from the BLE preview (the client must drop a re-sent block, §5.3 table).
+4. Full path: send `0x30`, then open the AP (`0x39`), join, list files, download the newest `EVENT/*.jpg` **(identified by its timestamp: the file name is stamped within ≈ 0.2 s of the trigger, and the glasses' clock is right)**, finish with `fileDownloadFinish(FINISH, NOT_CLEAR)`, upload to `webhookUrl`.
 
 **Hard constraints to design around:**
 - **Never send the `CLEAR` variant of `0x44` automatically.** It deletes media on the glasses **[spec §10.2]**. The adapter should always send `NOT_CLEAR` and leave retention to the user. (The measurement probes follow the same rule.)
 - 320×180 is too small for useful vision-LLM answers; treat BLE preview as thumbnail-only.
 - **The phone must join the glasses' AP, and that is where MentraOS has its most field problems (§2.4).** The reusable part is real: `glasses-media`/`GlassesHotspotNetwork` already joins a glasses hotspot on both platforms, keeps cellular for the uplink, and verifies the joined SSID/address **[code]**. What differs is the *protocol on top*: Mentra's gallery server is its own HTTP API on port 8089 **[tracker, #4106]**, the E09 serves a different HTTP API on the default HTTP port (spec base URL `http://192.168.169.1/`). Reuse the network ownership layer, write a small E09 media client. Do not underestimate the iOS prompt and the error classes in #2142/#4689; they will apply to us.
-- **The camera cannot be triggered while the AP is up** (measured: no `TAKE_PHOTO` ack), so the order must be capture (BLE) → open AP → list → download. **Photo identification (revision 8):** the files listed are the ones stored by the physical button and by `TAKE_PHOTO` style `0x30`; a `0x31` shot (the BLE preview path measured since revision 1) does **not** appear in the list (§7.1, run 6). The glasses' clock is right (the official app sets it on every connect and the file names match the shutter times), so a file's timestamp, together with the thumbnail count read before and after the shot, identifies the photo just taken.
+- **The camera cannot be triggered while the AP is up** (measured: no `TAKE_PHOTO` ack), so the order must be capture (BLE) → open AP → list → download. **Photo identification is solved (revision 9):** after a `0x30` shot the newest listed file is stamped 0.16 s after the trigger and is the photo just taken (checked by eye on the downloaded image); a `0x31` shot never appears in the list. The glasses' clock is right (the official app sets it on every connect and this tool sends the same `TIME` frame).
 
 **Video recording:** `RECORD_VIDEO` (`0x23`) / `STOP_RECORD` (`0x24`) record on the glasses; retrieval is Wi-Fi only. MentraOS' `stopVideoRecording(requestId, webhookUrl, authToken)` can be implemented as stop → Wi-Fi fetch → upload. Defer to a later phase.
 
@@ -367,11 +367,25 @@ What this means for the driver: only **swipe forward, swipe backward and single 
 
 **Run 6 (release 0.2.7, Wi-Fi probe): the image tested was not the one just shot.** The `TIME` frame was acknowledged in 49 ms, and the newest file, `EVENT/20261129194832736.jpg` (442 772 bytes), was stamped **2 957 s** before the BLE shot. Both numbers (2 407 s earlier, 2 957 s now) are the time elapsed since the **last photo taken with the physical button**, which the gesture probe takes at the end of its run (file stamped 19:05:28 and 19:48:32, i.e. the button presses of the two previous gesture runs to the second). The clock is therefore right, and **a BLE shot with `TAKE_PHOTO` `0x31` does not create a file in the list**: the list contained only what the button had produced. Every Wi-Fi download measured so far (673 KB, 596 KB, 443 KB) was a *button* photo; the timing figures (join, list, throughput) stay valid, the "this is the photo we shot" claim was never true.
 
-What the decompiled app shows (`Command.Param`): `TAKE_PHOTO_THUMBNAIL = 0x30`, used by its home-screen photo button and its voice command `take_photo`; `TAKE_PHOTO_HIGH_QUALITY = 0x31`, used by its AI photo recognition (`onDevicePhotoRecognition`, `onPhotoIdentify`). This tool has only ever sent `0x31`. **[Inference, to verify]:** `0x31` returns the 320×180 preview over BLE for the AI and saves nothing; `0x30` takes and stores a photo like the button (ack, `isTakePhoto`, thumbnail-count push). The Wi-Fi probe now takes both, reads the thumbnail count (`0x40` → `0x42`) before and after each, sends `0x30`, and identifies the stored photo by the count and by a file stamped within seconds of the trigger. Storage does **not** need to be erased for this (and this tool never sends the destructive variant of `0x44`).
+What the decompiled app shows (`Command.Param`): `TAKE_PHOTO_THUMBNAIL = 0x30`, used by its home-screen photo button and its voice command `take_photo`; `TAKE_PHOTO_HIGH_QUALITY = 0x31`, used by its AI photo recognition (`onDevicePhotoRecognition`, `onPhotoIdentify`). This tool has only ever sent `0x31`. **[Confirmed in run 7]:** `0x31` returns the 320×180 preview over BLE for the AI and saves nothing; `0x30` takes and stores a photo like the button (ack, `isTakePhoto`, thumbnail-count push). The Wi-Fi probe now takes both, reads the thumbnail count (`0x40` → `0x42`) before and after each, sends `0x30`, and identifies the stored photo by the count and by a file stamped within seconds of the trigger. Storage does **not** need to be erased for this (and this tool never sends the destructive variant of `0x44`).
 
 **The photo repair of release 0.2.6 did not work on real data either.** The two photos of the A2DP phase were 500 bytes over, and the tool printed no repair message. Offline, the same function repairs both saved real anomalous images, so the real stream differs from the model it assumed. The likely reason, **not verified**, is that the real chunks are smaller than 500 bytes, in which case the firmware re-sent a *window* of several chunks and a search for "a chunk equal to the previous one" can never succeed. The repair now ignores chunk boundaries and offsets entirely (it removes one copy of an immediately repeated block whose length is exactly the excess, and only if the result is a terminated JPEG and the repair is unambiguous). It repairs both real images whatever chunk size is assumed (500, 496, 250, 244, 100, 20). If it still does not trigger, the tool now prints why and writes `photo_chunk_trace_<time>.txt`, which will show the real chunk size and offsets.
 
 **The glasses' clock (corrected in revision 8).** Revision 7 said the clock was 40 minutes behind; that was a misreading (see run 6). The decompiled app sends the `TIME` frame (`0x59`: year−2000, month, day, hour, minute, second, in the phone's local time) on **every connect** (`HomeFragment`: `setTime(System.currentTimeMillis())`, right after the battery, customer, device-status and action-sync queries), and the frame this tool builds is identical. The glasses acknowledge it in 49 ms. A driver should send it on connect like the app does.
+
+**Run 7 (release 0.2.8, Wi-Fi probe): the two photo styles are confirmed, and the photo is identified.**
+
+| Measure | Result |
+|---|---|
+| `TIME` frame | acknowledged in 46 ms |
+| `TAKE_PHOTO` `0x31` (AI/preview) | BLE preview of 11 944 bytes; thumbnail count `0006` → `0006`: **nothing stored** |
+| `TAKE_PHOTO` `0x30` (stored) | ack in 34 ms, **thumbnail-count push after 2.45 s**, thumbnail count `0006` → `0007`, **no BLE preview frame** |
+| Wi-Fi AP | SSID announced after 2.54 s; five empty directed scans; joined in 18.4 s; HTTP answering 21.2 s after the open command; open → downloaded **47 s**; file list of 7 files |
+| Identification | newest file `EVENT/20261129205318736.jpg` stamped **+0.16 s after the `0x30` trigger**; the downloaded image is the scene the glasses were looking at (checked by eye) |
+| Download | **3200×2400 JPEG, 403 560 bytes, 0.20 s (1.9 MB/s)** |
+| Recovery | previous Wi-Fi back after 7 s, internet after 4 s |
+
+So the Wi-Fi photo path is: `TAKE_PHOTO` `0x30` → (count push ≈ 2.4 s) → open AP → join (≈ 18 s) → list → newest file by timestamp → download. The cost is almost entirely the AP start-up; the camera itself and the download are fast. Earlier Wi-Fi runs downloaded button photos, not these; their timing figures remain valid.
 
 **What this changes in the verdict.** The microphone is solid at the 10-minute level. The speaker path is better than feared: A2DP and BLE coexisted on macOS. The camera is the weak point: a 320×180 thumbnail in ≈ 3 s over BLE (with a firmware quirk the client must repair), or a 3200×2400 image in 0.3 s after ≈ 27 s of AP start-up and join, with no way to shoot while the AP is up. Live video works (22 fps) but also waits ≈ 20 s for the AP. What remains open is everything a Mac cannot show: the iOS join prompt, background joins, Android/iOS A2DP pairing and routing, and HFP.
 
@@ -446,6 +460,13 @@ The premise holds: the E09's useful surface is a microphone, a camera and A2DP a
 ---
 
 ## 10. Revision history
+
+**Revision 9 (2026-11-29)** — photo styles confirmed on hardware:
+
+| # | Change | Why |
+|---|---|---|
+| C44 | §7.1 run 7: `0x31` stores nothing, `0x30` stores a photo (count `0006` → `0007`, push at 2.45 s, no BLE preview); the newest file is stamped +0.16 s from the trigger and is the shot | Run 7, image checked by eye |
+| C45 | §5.3 recommended design rewritten around the two styles; photo identification declared solved; "[Inference, to verify]" in run 6 marked confirmed | Run 7 |
 
 **Revision 8 (2026-11-29)** — repair confirmed live; two revision-7 claims withdrawn:
 
