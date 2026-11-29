@@ -27,7 +27,7 @@ Smart glasses market is dominated by closed systems. We document the complete BL
 | Tool | Purpose |
 |------|---------|
 | [ble_probe](https://github.com/sctg-development/ai-smart-glasses-e09-reverse) | macOS CLI for BLE testing, voice demo, and the MentraOS-integration measurement probes. Releases are Developer ID signed and notarized (universal `.app` and bare executables) |
-| [MentraOS integration analysis](README-MentraOS-integration.md) | Feasibility of a MentraOS "glass adapter" for the E09, with the measurements from real glasses |
+| [MentraOS integration facts](README-MentraOS-integration.md) | What has been verified about driving the E09 from MentraOS (code reading, issue tracker, decompiled app, measurements on real glasses) and how each fact was verified |
 | [eyevue_app](https://github.com/sctg-development/ai-smart-glasses-e09-flutter) | Flutter app for BLE connection and AI |
 | [firmware_downloader](https://github.com/sctg-development/ai-smart-glasses-e09-firmware-downloader) | Eyevue Smart Glasses firmware downloader |
 | [Protocol Spec](REVERSE_ENGINEERING_EYEVUE_BLE_PROTOCOL.md) | Complete protocol documentation |
@@ -90,7 +90,7 @@ flutter run -d macos
 
 ## Documentation
 - Protocol: [REVERSE ENGINEERING_EYEVUE_BLE_PROTOCOL.md](REVERSE_ENGINEERING_EYEVUE_BLE_PROTOCOL.md)
-- MentraOS integration (feasibility, measured results, plan): [README-MentraOS-integration.md](README-MentraOS-integration.md)
+- MentraOS integration (verified facts and how they were verified): [README-MentraOS-integration.md](README-MentraOS-integration.md)
 - BLE tool: [ble_probe README](https://github.com/sctg-development/ai-smart-glasses-e09-reverse/blob/main/README.md)
 - Flutter app: [eyevue_app README](https://github.com/sctg-development/ai-smart-glasses-e09-flutter/blob/main/README.md)
 - Android source: `/reverse/com.eyevue.glassapp/`
