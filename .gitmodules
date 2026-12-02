@@ -13,3 +13,6 @@
 [submodule "app/tools/firmware_downloader"]
 	path = app/tools/firmware_downloader
 	url = git@github.com:sctg-development/ai-smart-glasses-e09-firmware-downloader.git
+[submodule "app/tools/e09_lab_ios"]
+	path = app/tools/e09_lab_ios
+	url = git@github.com:sctg-development/ai-smart-glasses-e09-ios.git
